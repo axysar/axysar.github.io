@@ -4,18 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Akshay Sarode - Creative Technologist</title>
-  <meta name="description" content="Robotics × XR × Interactive Art - digital twins, WebXR collaboration, computer vision, embedded sensing, real-time experiences." />
+  <meta name="description" content="Robotics × XR × Interactive Art. Digital twins, WebXR collaboration, computer vision, embedded sensing, and real-time experiences." />
   <style>
     :root {
-      --bg: #070a12;
-      --bg-alt: #0b1324;
-      --panel: #101a2d;
-      --text: #e8edf9;
-      --muted: #aab5cc;
-      --line: rgba(255, 255, 255, 0.12);
-      --accent: #40e0d0;
-      --accent-2: #ff9f5a;
-      --focus: #8ec5ff;
+      --bg: #050912;
+      --bg-2: #0b1428;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-strong: rgba(255, 255, 255, 0.09);
+      --text: #eef3ff;
+      --muted: #b4bfd6;
+      --line: rgba(255, 255, 255, 0.16);
+      --cyan: #52e6d4;
+      --amber: #ffb067;
+      --focus: #9dd0ff;
     }
 
     * {
@@ -28,14 +29,42 @@
 
     body {
       margin: 0;
+      min-height: 100vh;
       color: var(--text);
-      font-family: "Sora", "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+      font-family: "Avenir Next", "Montserrat", "Trebuchet MS", "Segoe UI", sans-serif;
       line-height: 1.55;
       background:
-        radial-gradient(1200px 500px at -5% -10%, rgba(64, 224, 208, 0.16), transparent 55%),
-        radial-gradient(1000px 500px at 110% 0%, rgba(255, 159, 90, 0.13), transparent 55%),
-        linear-gradient(155deg, var(--bg), var(--bg-alt));
-      min-height: 100vh;
+        radial-gradient(1200px 560px at -12% -20%, rgba(82, 230, 212, 0.22), transparent 56%),
+        radial-gradient(960px 520px at 120% -10%, rgba(255, 176, 103, 0.2), transparent 58%),
+        linear-gradient(160deg, var(--bg), var(--bg-2));
+      overflow-x: hidden;
+    }
+
+    .bg-shape {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 999px;
+      filter: blur(36px);
+      opacity: 0.4;
+      z-index: 0;
+      animation: drift 11s ease-in-out infinite;
+    }
+
+    .bg-a {
+      width: 280px;
+      height: 280px;
+      background: rgba(82, 230, 212, 0.45);
+      top: -40px;
+      left: -70px;
+    }
+
+    .bg-b {
+      width: 240px;
+      height: 240px;
+      background: rgba(255, 176, 103, 0.38);
+      right: -60px;
+      top: 130px;
+      animation-delay: -4s;
     }
 
     a {
@@ -48,110 +77,145 @@
       color: #ffffff;
     }
 
-    a:focus-visible,
-    button:focus-visible {
+    a:focus-visible {
       outline: 2px solid var(--focus);
       outline-offset: 2px;
       border-radius: 10px;
     }
 
     .wrap {
-      width: min(1060px, 100%);
+      position: relative;
+      z-index: 1;
+      width: min(1080px, 100%);
       margin: 0 auto;
-      padding: 44px 20px 66px;
+      padding: 30px 20px 70px;
+    }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f8fbff;
+      text-decoration: none;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .hero {
       border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 28px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
-      backdrop-filter: blur(7px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      border-radius: 26px;
+      padding: 30px;
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+      backdrop-filter: blur(8px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
+      animation: rise 0.8s ease both;
     }
 
-    .tag {
+    .chip {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       border: 1px solid var(--line);
       border-radius: 999px;
       padding: 7px 13px;
       color: var(--muted);
       font-size: 13px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
     }
 
-    .tag span {
-      width: 8px;
-      height: 8px;
+    .dot {
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: linear-gradient(120deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 16px rgba(64, 224, 208, 0.7);
+      background: linear-gradient(130deg, var(--cyan), var(--amber));
+      box-shadow: 0 0 18px rgba(82, 230, 212, 0.7);
     }
 
     h1 {
-      margin: 12px 0 10px;
-      font-size: clamp(2.1rem, 4vw, 3.45rem);
-      line-height: 1.06;
+      margin: 14px 0 8px;
+      font-size: clamp(2.2rem, 4.2vw, 3.7rem);
+      line-height: 1.03;
       letter-spacing: -0.02em;
       color: #ffffff;
     }
 
-    .subtitle {
+    .lead {
       margin: 0;
       color: var(--muted);
-      font-size: clamp(1.05rem, 2vw, 1.2rem);
-      max-width: 68ch;
+      font-size: clamp(1.04rem, 1.7vw, 1.22rem);
+      max-width: 66ch;
     }
 
-    .links {
+    .button-row {
       margin-top: 18px;
       display: flex;
-      flex-wrap: wrap;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-height: 42px;
       padding: 10px 13px;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
+      text-decoration: none;
+      font-weight: 700;
       font-size: 14px;
-      font-weight: 600;
-      min-height: 42px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.09);
+      text-decoration: none;
     }
 
     .btn.primary {
-      border-color: rgba(64, 224, 208, 0.35);
-      background: linear-gradient(120deg, rgba(64, 224, 208, 0.17), rgba(255, 159, 90, 0.11));
+      border-color: rgba(82, 230, 212, 0.45);
+      background: linear-gradient(120deg, rgba(82, 230, 212, 0.22), rgba(255, 176, 103, 0.16));
       color: #ffffff;
     }
 
     .grid {
       margin-top: 16px;
       display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
       gap: 16px;
     }
 
     .card {
       border: 1px solid var(--line);
       border-radius: 18px;
+      background: var(--card);
       padding: 18px;
-      background: rgba(255, 255, 255, 0.03);
+      animation: rise 0.9s ease both;
     }
 
-    h2 {
+    .card h2 {
       margin: 0 0 10px;
-      text-transform: uppercase;
       font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
       color: var(--muted);
-      letter-spacing: 0.16em;
-      font-weight: 700;
     }
 
     .card p {
@@ -160,27 +224,22 @@
       font-size: 15px;
     }
 
-    .pills {
-      margin-top: 14px;
+    .topic-row {
+      margin-top: 13px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .pill {
+    .topic {
+      font-size: 13px;
       border: 1px solid var(--line);
       border-radius: 999px;
       padding: 6px 11px;
-      font-size: 13px;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
     }
 
-    .section {
-      margin-top: 16px;
-    }
-
-    .items {
+    .stack {
       display: grid;
       gap: 10px;
     }
@@ -189,42 +248,86 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 13px;
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.03);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .item:hover {
+      border-color: rgba(255, 255, 255, 0.34);
+      transform: translateY(-1px);
     }
 
     .meta {
-      font-size: 12px;
-      color: #c0cae1;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      color: #c7d2ea;
     }
 
     .name {
       margin: 0 0 6px;
       font-size: 16px;
       line-height: 1.3;
+      color: #ffffff;
     }
 
     .desc {
       margin: 0;
-      color: var(--muted);
       font-size: 14px;
+      color: var(--muted);
+    }
+
+    .quicklinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .quicklinks a {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 11px;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 13px;
     }
 
     footer {
-      margin-top: 22px;
+      margin-top: 20px;
       display: flex;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      justify-content: space-between;
       color: var(--muted);
       font-size: 13px;
       border-top: 1px solid var(--line);
-      padding-top: 16px;
+      padding-top: 14px;
     }
 
-    @media (max-width: 920px) {
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes drift {
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+      50% {
+        transform: translate(12px, -14px);
+      }
+    }
+
+    @media (max-width: 900px) {
       .grid {
         grid-template-columns: 1fr;
       }
@@ -232,56 +335,78 @@
 
     @media (max-width: 620px) {
       .wrap {
-        padding: 28px 14px 54px;
+        padding: 16px 14px 54px;
       }
 
       .hero {
-        padding: 20px;
+        padding: 21px;
       }
 
       .btn {
         flex: 1 1 auto;
       }
+
+      .topnav {
+        font-size: 13px;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="bg-shape bg-a" aria-hidden="true"></div>
+  <div class="bg-shape bg-b" aria-hidden="true"></div>
+
   <main class="wrap">
+    <nav class="topnav" aria-label="Website sections">
+      <a class="brand" href="https://akshaysarode.com" target="_blank" rel="noopener noreferrer">akshaysarode.com</a>
+      <div class="navlinks">
+        <a href="https://akshaysarode.com/work/" target="_blank" rel="noopener noreferrer">🎬 Work</a>
+        <a href="https://akshaysarode.com/companies/" target="_blank" rel="noopener noreferrer">🏢 Companies</a>
+        <a href="https://akshaysarode.com/about/" target="_blank" rel="noopener noreferrer">👤 About</a>
+        <a href="https://akshaysarode.com/now/" target="_blank" rel="noopener noreferrer">🧭 Now</a>
+        <a href="https://akshaysarode.com/contact/" target="_blank" rel="noopener noreferrer">✉️ Contact</a>
+      </div>
+    </nav>
+
     <section class="hero" aria-labelledby="hero-title">
-      <p class="tag"><span aria-hidden="true"></span>Robotics × XR × Interactive Art</p>
-      <h1 id="hero-title">Akshay Sarode</h1>
-      <p class="subtitle">
-        Creative Technologist and roboticist in Sweden. I build systems that feel alive: digital twins,
-        WebXR collaboration, vision, embedded sensing, and performance-driven real-time experiences.
+      <p class="chip"><span class="dot" aria-hidden="true"></span>Robotics × XR × Interactive Art</p>
+      <h1 id="hero-title">Akshay Sarode 🤖</h1>
+      <p class="lead">
+        Creative Technologist and roboticist in Sweden. I build systems that feel alive:
+        digital twins, WebXR collaboration, vision, embedded sensing, and performance-driven real-time experiences.
       </p>
-      <nav class="links" aria-label="Primary links">
-        <a class="btn primary" href="https://akshaysarode.com" target="_blank" rel="noopener noreferrer">Website</a>
-        <a class="btn" href="mailto:akshay@akshaysarode.com">Email</a>
-        <a class="btn" href="https://www.linkedin.com/in/akshay-sarode/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn" href="https://www.instagram.com/akshaysarode/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a class="btn" href="https://x.com/AkshaySaro32394" target="_blank" rel="noopener noreferrer">X</a>
-      </nav>
+      <div class="button-row" aria-label="Primary links">
+        <a class="btn primary" href="https://akshaysarode.com" target="_blank" rel="noopener noreferrer">🌐 Main Website</a>
+        <a class="btn" href="mailto:akshay@akshaysarode.com">📫 Email</a>
+        <a class="btn" href="https://www.linkedin.com/in/akshay-sarode/" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+        <a class="btn" href="https://www.instagram.com/akshaysarode/" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+        <a class="btn" href="https://x.com/AkshaySaro32394" target="_blank" rel="noopener noreferrer">🐦 X</a>
+      </div>
     </section>
 
-    <section class="grid section" aria-label="Now and focus areas">
+    <section class="grid" aria-label="Now and companies">
       <article class="card">
-        <h2>Now</h2>
+        <h2>🎵 Now</h2>
         <p>
           Building <strong>YugmaXR</strong> and learning <strong>sitar</strong>. Focused on spatial
-          collaboration workflows, real-time pipelines, and daily Indian classical music because systems
-          should have rhythm.
+          collaboration workflows, real-time pipelines, and daily Indian classical music because systems should have rhythm.
         </p>
-        <div class="pills" aria-label="Focus topics">
-          <span class="pill">WebXR Collaboration</span>
-          <span class="pill">Digital Twins</span>
-          <span class="pill">Computer Vision</span>
-          <span class="pill">Embedded Sensing</span>
-          <span class="pill">Real-time 3D</span>
+        <div class="topic-row" aria-label="Focus topics">
+          <span class="topic">🥽 WebXR Collaboration</span>
+          <span class="topic">🧬 Digital Twins</span>
+          <span class="topic">👁️ Computer Vision</span>
+          <span class="topic">🔌 Embedded Sensing</span>
+          <span class="topic">⚙️ Real-time 3D</span>
+        </div>
+        <div class="quicklinks" aria-label="Quick links">
+          <a href="https://akshaysarode.com/now/" target="_blank" rel="noopener noreferrer">Read Now Page ↗</a>
+          <a href="https://www.yugmaxr.com" target="_blank" rel="noopener noreferrer">Visit YugmaXR ↗</a>
         </div>
       </article>
+
       <article class="card">
-        <h2>Companies</h2>
-        <div class="items">
+        <h2>🏢 Companies</h2>
+        <div class="stack">
           <div class="item">
             <h3 class="name">Anilata AB</h3>
             <p class="desc">Engineering AI/XR consulting.</p>
@@ -295,47 +420,50 @@
             <p class="desc">Interactive experiences connecting motion, music, and light.</p>
           </div>
         </div>
+        <div class="quicklinks">
+          <a href="https://akshaysarode.com/companies/" target="_blank" rel="noopener noreferrer">Explore companies ↗</a>
+        </div>
       </article>
     </section>
 
-    <section class="card section" aria-labelledby="work-title">
-      <h2 id="work-title">Selected Work</h2>
-      <div class="items">
-        <article class="item">
-          <div class="meta">YugmaXR - 2025</div>
-          <h3 class="name">YugmaXR - Web-Based XR Platform</h3>
-          <p class="desc">Full-featured WebXR collaboration platform for real-time 3D design review, digital twins, and industrial connectivity.</p>
-        </article>
-        <article class="item">
-          <div class="meta">Antaraal Studio - 2025</div>
-          <h3 class="name">The Swedish Laundry Room</h3>
-          <p class="desc">An immersive art and music experiment transforming the familiar laundry room into a portal for memory, identity, and reflection.</p>
-        </article>
-        <article class="item">
-          <div class="meta">Antaraal Studio - 2024</div>
-          <h3 class="name">Virtual Production System</h3>
-          <p class="desc">Real-time camera tracking system using Unreal Engine 5 and HTC Vive Tracker mounted on a physical camera.</p>
-        </article>
-        <article class="item">
-          <div class="meta">YugmaXR - 2024</div>
-          <h3 class="name">AI Factory Layout Planner</h3>
-          <p class="desc">AI-powered factory layout optimization integrated into YugmaXR platform.</p>
-        </article>
-        <article class="item">
-          <div class="meta">YugmaXR - 2024</div>
-          <h3 class="name">WebXR Design Review Room</h3>
-          <p class="desc">Immersive design review environment built on YugmaXR for remote team collaboration.</p>
-        </article>
-        <article class="item">
-          <div class="meta">Anilata AB - 2024</div>
-          <h3 class="name">Robotics Software Architecture Toolkit</h3>
+    <section class="card" aria-labelledby="work-title" style="margin-top: 16px;">
+      <h2 id="work-title">🎯 Selected Work</h2>
+      <div class="stack">
+        <a class="item" href="https://akshaysarode.com/work/yugmaxr-platform/" target="_blank" rel="noopener noreferrer">
+          <div class="meta">YugmaXR · 2025</div>
+          <h3 class="name">🥽 YugmaXR - Web-Based XR Platform</h3>
+          <p class="desc">Full-featured WebXR collaboration for real-time 3D design review, digital twins, and industrial connectivity.</p>
+        </a>
+        <a class="item" href="https://akshaysarode.com/work/swedish-laundry-room/" target="_blank" rel="noopener noreferrer">
+          <div class="meta">Antaraal Studio · 2025</div>
+          <h3 class="name">🎼 The Swedish Laundry Room</h3>
+          <p class="desc">Immersive art and music experiment transforming a familiar room into a portal for memory and reflection.</p>
+        </a>
+        <a class="item" href="https://akshaysarode.com/work/virtual-production-system/" target="_blank" rel="noopener noreferrer">
+          <div class="meta">Antaraal Studio · 2024</div>
+          <h3 class="name">🎥 Virtual Production System</h3>
+          <p class="desc">Real-time camera tracking using Unreal Engine 5 and HTC Vive Tracker mounted on a physical camera.</p>
+        </a>
+        <a class="item" href="https://akshaysarode.com/work/ai-factory-layout-planner/" target="_blank" rel="noopener noreferrer">
+          <div class="meta">YugmaXR · 2024</div>
+          <h3 class="name">🏭 AI Factory Layout Planner</h3>
+          <p class="desc">AI-powered factory layout optimization integrated into the YugmaXR platform.</p>
+        </a>
+        <a class="item" href="https://akshaysarode.com/work/webxr-design-review/" target="_blank" rel="noopener noreferrer">
+          <div class="meta">YugmaXR · 2024</div>
+          <h3 class="name">🧠 WebXR Design Review Room</h3>
+          <p class="desc">Immersive design review environment for remote team collaboration.</p>
+        </a>
+        <a class="item" href="https://akshaysarode.com/work/robotics-software-toolkit/" target="_blank" rel="noopener noreferrer">
+          <div class="meta">Anilata AB · 2024</div>
+          <h3 class="name">🛠️ Robotics Software Architecture Toolkit</h3>
           <p class="desc">Agent-based software architecture for flexible manufacturing with role-based resource allocation.</p>
-        </article>
+        </a>
       </div>
     </section>
 
-    <section class="card section" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
+    <section class="card" aria-labelledby="contact-title" style="margin-top: 16px;">
+      <h2 id="contact-title">📫 Contact</h2>
       <p>
         <a href="mailto:akshay@akshaysarode.com">akshay@akshaysarode.com</a> |
         <a href="https://akshaysarode.com" target="_blank" rel="noopener noreferrer">akshaysarode.com</a> |

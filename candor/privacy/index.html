@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How the Candor Chrome extension uses application questions, local profiles, and drafted answers.">
+  <link rel="canonical" href="https://axysar.github.io/candor/privacy/">
+  <title>Candor privacy policy</title>
+  <style>
+    html { color-scheme: light; background: #f4f5f1; color: #263832; }
+    body { margin: 0; font: 1rem/1.65 system-ui, sans-serif; }
+    main { max-width: 42rem; margin: auto; padding: 2.5rem 1.25rem 4rem; }
+    h1, h2 { color: #153f33; line-height: 1.15; }
+    h1 { font: 600 clamp(2.1rem, 7vw, 3.5rem)/1.1 Georgia, serif; margin: 0 0 .75rem; }
+    h2 { margin-top: 2rem; font-size: 1.3rem; }
+    a { color: #15564c; text-underline-offset: .18em; }
+    a:focus-visible { outline: 2px solid #15564c; outline-offset: 3px; }
+    li + li { margin-top: .55rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Candor privacy policy</h1>
+    <p>December 7, 2026 · Applies to the Candor 0.1.0 Chrome extension and its local companion server.</p>
+    <p>Candor helps you draft and review answers for job applications. It has no analytics or developer-operated backend. The extension talks to the Candor server you run on your own computer.</p>
+
+    <h2>What Candor handles</h2>
+    <ul>
+      <li>When you select <strong>Scan page</strong>, Candor reads the selected application page’s URL, question labels and choices, which fields are required or already filled, and the company name when available. The extension sends this information to your local Candor server to draft answers.</li>
+      <li>The local server uses the profile you keep in <code>profile.md</code>. When the optional answer library is enabled, a successful fill can save the reviewed answer and its question to the library on your computer.</li>
+      <li>The extension stores its server address, optional access token, model choice, preferences, and resume file names in Chrome’s local extension storage. It also stores drafts for the 20 most recent scanned application pages there.</li>
+      <li>When you choose <strong>Fill</strong>, Candor writes reviewed answers into the scanned page. You submit the application yourself. The site receiving it has its own privacy practices. <strong>Copy</strong> writes the selected answer to your device clipboard.</li>
+    </ul>
+
+    <h2>Who receives the data</h2>
+    <p>Your local Candor server calls the model provider you configure. The drafting prompt includes the question and choices, company when available, profile context, and any relevant prior answers or resume file names used for the task. With the answer library enabled, the configured embedding model also receives question text to match related answers.</p>
+    <p>When you use a local provider such as Ollama or LM Studio, the model runs on your computer. If you configure a hosted provider such as OpenAI or OpenRouter, that provider receives the requests and handles them under its own privacy practices. The Candor developer does not receive your profile, questions, or drafts.</p>
+
+    <h2>Your controls</h2>
+    <p>Choose a local model if you want model processing to stay on your computer. Use <strong>Settings → Clear saved draft answers</strong> to clear drafts from Chrome, or remove the extension to clear its local settings and drafts. To remove the separate profile, answer library, or server configuration, delete the corresponding local files.</p>
+
+    <h2>Contact</h2>
+    <p>For questions about this policy, use <a href="https://akshaysarode.com/contact/">Akshay Sarode’s public contact page</a>.</p>
+  </main>
+</body>
+</html>

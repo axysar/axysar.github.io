@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MidiStudio helps producers and sound designers prove what their DAW means by each note, channel, and byte — without fighting MIDI Monitor conventions.">
+  <meta name="theme-color" content="#7a66ff">
+  <meta property="og:title" content="MidiStudio — prove what MIDI is really saying">
+  <meta property="og:description" content="Connect, calibrate note labels to your DAW, verify the bytes, then build a control surface. Local-first browser MIDI studio.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>MidiStudio — prove what MIDI is really saying</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to studio</a>
+  <div class="app-shell">
+    <button id="sidebar-backdrop" class="sidebar-backdrop" aria-label="Close navigation"></button>
+
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Studio navigation">
+      <div class="sidebar-brand">
+        <p class="eyebrow">MidiStudio</p>
+        <h1 class="sidebar-title">MidiStudio</h1>
+        <p class="sidebar-copy">Prove what MIDI is really saying — then control it.</p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary">
+        <button class="nav-button active" data-nav-target="overview">
+          <span class="nav-label">Overview</span>
+          <span class="nav-meta">Connect and check studio readiness</span>
+        </button>
+        <button class="nav-button" data-nav-target="routing">
+          <span class="nav-label">Routing</span>
+          <span class="nav-meta">Ports, labels, and note verification</span>
+        </button>
+        <button class="nav-button" data-nav-target="composer">
+          <span class="nav-label">Composer</span>
+          <span class="nav-meta">Send messages without hanging notes</span>
+        </button>
+        <button class="nav-button" data-nav-target="dashboard">
+          <span class="nav-label">Dashboard</span>
+          <span class="nav-meta">Macros, faders, and live monitors</span>
+        </button>
+        <button class="nav-button" data-nav-target="timeline">
+          <span class="nav-label">Timeline</span>
+          <span class="nav-meta">Inspect, copy, resend, export traffic</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-summary" aria-label="Live studio stats">
+        <article class="sidebar-stat">
+          <span class="sidebar-stat-label">Inputs</span>
+          <span class="sidebar-stat-value" data-stat="inputsActive">0</span>
+        </article>
+        <article class="sidebar-stat">
+          <span class="sidebar-stat-label">Output</span>
+          <span class="sidebar-stat-value sidebar-stat-truncate" data-stat="activeOutput">-</span>
+        </article>
+        <article class="sidebar-stat">
+          <span class="sidebar-stat-label">Traffic</span>
+          <span class="sidebar-stat-value" data-stat="traffic">0 / 0</span>
+        </article>
+        <article class="sidebar-stat">
+          <span class="sidebar-stat-label">Widgets</span>
+          <span class="sidebar-stat-value" data-stat="widgetCount">0</span>
+        </article>
+      </div>
+    </aside>
+
+    <div class="app-frame">
+      <header class="app-topbar">
+        <div class="topbar-leading">
+          <button id="sidebar-toggle" class="ghost app-icon-button" aria-controls="app-sidebar" aria-expanded="false" aria-label="Open navigation menu">Menu</button>
+          <div>
+            <p class="eyebrow">MidiStudio</p>
+            <h2 id="app-view-title" class="topbar-title">Studio Overview</h2>
+          </div>
+        </div>
+        <div class="topbar-trailing">
+          <button type="button" class="danger panic-button" data-action="panic" disabled aria-keyshortcuts="P" aria-label="Panic unavailable. Connect MIDI and choose an active output first." title="Connect MIDI and choose an active output before Panic">Panic</button>
+          <div id="topbar-status" class="topbar-status chip muted" role="status" aria-live="polite">Waiting for MIDI access.</div>
+        </div>
+      </header>
+
+      <main id="main-content" class="app-content" tabindex="-1">
+        <section class="app-view active" data-app-view="overview" aria-labelledby="overview-heading">
+          <header class="hero hero-focus">
+            <div class="hero-copy">
+              <p class="eyebrow">MIDI truth studio</p>
+              <h1 id="overview-heading">Know what your DAW means by C4</h1>
+              <p class="hero-text">Connect ports, match note and channel labels to your software, and verify the bytes before you trust a route.</p>
+              <p class="hero-tip">Built for the moment a monitor says C3, your DAW says C4, and you need the truth in under a minute.</p>
+              <div class="hero-actions">
+                <button id="overview-connect" class="primary" data-action="connect-midi">Connect MIDI</button>
+                <button class="secondary" data-nav-target="routing">Calibrate &amp; Verify</button>
+              </div>
+              <p class="hero-proof">Local-first · Chromium Web MIDI · No account · Settings stay in this browser</p>
+              <ol id="activation-path" class="activation-path" aria-label="Activation path"></ol>
+            </div>
+          </header>
+
+          <section class="panel overview-next" id="overview-next-step" aria-live="polite">
+            <div class="next-step-copy">
+              <p class="panel-kicker">Next step</p>
+              <h3 class="next-step-title">Connect MIDI</h3>
+              <p class="next-step-detail">Grant browser access so ports appear. This stays local in your browser.</p>
+            </div>
+            <button class="primary" data-action="connect-midi">Connect MIDI</button>
+          </section>
+
+          <section class="panel overview-dock" aria-labelledby="readiness-heading">
+            <div class="panel-head wide">
+              <div>
+                <p class="panel-kicker">First session</p>
+                <h2 id="readiness-heading">Studio Readiness</h2>
+              </div>
+              <div id="overview-readiness-chip" class="chip muted">Waiting for MIDI</div>
+            </div>
+            <div id="overview-readiness" class="readiness-list" aria-live="polite"></div>
+            <p class="helper-copy shortcuts-hint">Shortcuts: <kbd>1</kbd>–<kbd>5</kbd> views · <kbd>C</kbd> connect · <kbd>P</kbd> panic · <kbd>Enter</kbd>/<kbd>R</kbd> send &amp; release · <kbd>Esc</kbd> cancel learn</p>
+          </section>
+        </section>
+
+        <section class="app-view" data-app-view="routing">
+          <div class="view-grid view-grid-routing">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Ports</p>
+                  <h2>Connection Hub</h2>
+                </div>
+              </div>
+              <div class="button-row">
+                <label class="toggle">
+                  <input id="sysex-enabled" type="checkbox">
+                  <span>Enable SysEx</span>
+                </label>
+                <button id="connect-button" class="primary">Connect MIDI</button>
+                <button id="refresh-button" class="ghost" disabled>Refresh</button>
+                <button type="button" class="danger" data-action="panic" disabled aria-keyshortcuts="P" aria-label="Panic unavailable. Connect MIDI and choose an active output first." title="Connect MIDI and choose an active output before Panic">Panic</button>
+              </div>
+              <div class="field-stack">
+                <label>
+                  Active Output
+                  <select id="active-output-select" disabled></select>
+                </label>
+              </div>
+              <div class="subpanel">
+                <div class="subpanel-head">
+                  <h3>Watched Inputs</h3>
+                  <div class="mini-actions">
+                    <button id="arm-all-inputs" class="ghost mini">All</button>
+                    <button id="mute-all-inputs" class="ghost mini">None</button>
+                  </div>
+                </div>
+                <div id="input-list" class="check-list"></div>
+              </div>
+              <div id="connection-status" class="status-banner" role="status">Connect MIDI to see ports. Use Chrome or Edge for the most reliable Web MIDI support.</div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Calibrate</p>
+                  <h2>Compatibility</h2>
+                </div>
+              </div>
+              <div class="field-grid tight">
+                <label>
+                  Quick Match
+                  <select id="compatibility-preset">
+                    <option value="manual">Manual</option>
+                    <option value="c3hex">C3 Labels / 1-16 / Hex</option>
+                    <option value="c4hex">C4 Labels / 1-16 / Hex</option>
+                    <option value="c5hex">C5 Labels / 1-16 / Hex</option>
+                    <option value="tech0">C4 Labels / 0-15 / Hex</option>
+                    <option value="decimal">C4 Labels / 1-16 / Decimal</option>
+                  </select>
+                </label>
+                <label>
+                  Raw Byte View
+                  <select id="byte-display-mode">
+                    <option value="hex">Hex</option>
+                    <option value="dec">Decimal</option>
+                  </select>
+                </label>
+              </div>
+              <div class="field-grid tight">
+                <label>
+                  Note Labels
+                  <select id="note-name-profile">
+                    <option value="c3">Middle C = C3</option>
+                    <option value="c4">Middle C = C4</option>
+                    <option value="c5">Middle C = C5</option>
+                    <option value="custom">Custom Offset</option>
+                  </select>
+                </label>
+                <label>
+                  Channel Labels
+                  <select id="channel-display-base">
+                    <option value="1">Show 1-16</option>
+                    <option value="0">Show 0-15</option>
+                  </select>
+                </label>
+              </div>
+              <div class="field-grid tight">
+                <label>
+                  Custom Octave Shift
+                  <input id="custom-octave-shift" type="number" min="-3" max="3" step="1">
+                </label>
+              </div>
+              <p class="helper-copy">Quick Match lines up note names, channel numbering, and byte display with your DAW or hardware monitor — so C4 here means C4 there.</p>
+              <div class="check-list compact-list">
+                <label class="check-item">
+                  <input id="treat-note-on-zero-as-off" type="checkbox">
+                  <span class="check-copy">
+                    <span class="check-title">Treat Note On velocity 0 as Note Off</span>
+                    <span class="check-meta">Useful when software reports note releases with different event types.</span>
+                  </span>
+                </label>
+                <label class="check-item">
+                  <input id="show-alternate-note-labels" type="checkbox">
+                  <span class="check-copy">
+                    <span class="check-title">Show alternate note labels while verifying</span>
+                    <span class="check-meta">Compare common C3, C4, and C5 naming styles side by side.</span>
+                  </span>
+                </label>
+              </div>
+            </section>
+
+            <section class="panel view-span-full">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Verify</p>
+                  <h2>Input Verifier</h2>
+                </div>
+              </div>
+              <div id="input-verifier" class="inspector-body"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="app-view" data-app-view="composer">
+          <div class="view-grid view-grid-composer">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Composer</p>
+                  <h2>Message Lab</h2>
+                </div>
+              </div>
+              <div class="field-stack">
+                <label>
+                  Message Type
+                  <select id="message-type-select"></select>
+                </label>
+              </div>
+              <div id="message-fields" class="field-grid"></div>
+              <div id="quick-preview" class="preview-box">Preview: --</div>
+              <div class="field-grid tight">
+                <label>
+                  Release Pulse (ms)
+                  <input id="message-pulse-ms" type="number" min="0" max="5000" step="10" value="180">
+                </label>
+              </div>
+              <div class="button-row">
+                <button id="send-quick-release" class="primary">Send &amp; Release</button>
+                <button id="send-quick" class="secondary">Send Quick</button>
+                <button id="copy-quick" class="ghost">Copy to Raw</button>
+              </div>
+              <p class="helper-copy"><strong>Send &amp; Release</strong> is the default path (also <kbd>Enter</kbd>) so Note On cannot hang. Pulse length also applies to Control Change and Pitch Bend when a release can be inferred. Use Panic (<kbd>P</kbd>) if something still sticks.</p>
+              <label class="field-stack">
+                Raw MIDI Bytes
+                <textarea id="raw-bytes" spellcheck="false" placeholder="Examples:
+90 54 64
+F0 7E 7F 09 01 F7
+d144 d84 d100"></textarea>
+              </label>
+              <p class="helper-copy">Hex is the default in raw mode. Prefix with <code>d</code> for decimal values when you want the raw field to match another app's numeric view.</p>
+              <div class="button-row">
+                <button id="send-raw" class="primary">Send Raw</button>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Build</p>
+                  <h2>Widget Kit</h2>
+                </div>
+              </div>
+              <div class="widget-actions">
+                <button data-add-widget="macro" class="ghost widget-action">Add Macro Button</button>
+                <button data-add-widget="ccFader" class="ghost widget-action">Add CC Fader</button>
+                <button data-add-widget="monitor" class="ghost widget-action">Add Monitor Tile</button>
+              </div>
+              <div class="widget-actions compact">
+                <button id="duplicate-widget" class="ghost">Duplicate Selected</button>
+                <button id="copy-layout" class="ghost">Copy Layout JSON</button>
+                <button id="import-layout" class="ghost">Import Layout</button>
+                <button id="reset-layout" class="danger">Reset Layout</button>
+              </div>
+              <p class="helper-copy">Macro buttons send reusable raw messages, CC faders become live controls, and monitor tiles let you watch selected traffic on the dashboard.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="app-view" data-app-view="dashboard">
+          <div class="view-grid view-grid-dashboard">
+            <section class="panel canvas-panel">
+              <div class="panel-head wide">
+                <div>
+                  <p class="panel-kicker">Workspace</p>
+                  <h2>Custom Dashboard</h2>
+                </div>
+                <div class="canvas-caption">Select a widget to edit it in the inspector.</div>
+              </div>
+              <div id="dashboard-grid" class="dashboard-grid"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Edit</p>
+                  <h2>Widget Inspector</h2>
+                </div>
+                <div id="selected-widget-chip" class="chip muted">No widget</div>
+              </div>
+              <div id="inspector-body" class="inspector-body"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="app-view" data-app-view="timeline">
+          <div class="view-grid view-grid-timeline">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Monitor</p>
+                  <h2>Live MIDI Timeline</h2>
+                </div>
+              </div>
+              <div class="field-grid tight">
+                <label>
+                  Direction
+                  <select id="filter-direction">
+                    <option value="all">All</option>
+                    <option value="in">Incoming</option>
+                    <option value="out">Outgoing</option>
+                  </select>
+                </label>
+                <label>
+                  Type
+                  <select id="filter-type">
+                    <option value="all">All</option>
+                    <option value="noteon">Note On</option>
+                    <option value="noteoff">Note Off</option>
+                    <option value="controlchange">Control Change</option>
+                    <option value="programchange">Program Change</option>
+                    <option value="pitchbend">Pitch Bend</option>
+                    <option value="channelaftertouch">Channel Pressure</option>
+                    <option value="keyaftertouch">Poly Aftertouch</option>
+                    <option value="songposition">Song Position</option>
+                    <option value="songselect">Song Select</option>
+                    <option value="sysex">SysEx</option>
+                    <option value="clock">Clock</option>
+                    <option value="start">Start</option>
+                    <option value="continue">Continue</option>
+                    <option value="stop">Stop</option>
+                    <option value="reset">Reset</option>
+                    <option value="raw">Raw</option>
+                  </select>
+                </label>
+              </div>
+              <div class="field-stack">
+                <label>
+                  Search
+                  <input id="filter-search" type="text" placeholder="Search bytes, port, note, controller...">
+                </label>
+              </div>
+              <div class="button-row compact-row">
+                <button id="export-events" class="ghost">Export Filtered</button>
+                <button id="clear-events" class="ghost">Clear Timeline</button>
+              </div>
+              <div id="event-list" class="event-list"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <nav class="mobile-nav" aria-label="Bottom navigation">
+        <button class="mobile-nav-button active" data-nav-target="overview">
+          <span>Overview</span>
+        </button>
+        <button class="mobile-nav-button" data-nav-target="routing">
+          <span>Routing</span>
+        </button>
+        <button class="mobile-nav-button" data-nav-target="composer">
+          <span>Composer</span>
+        </button>
+        <button class="mobile-nav-button" data-nav-target="dashboard">
+          <span>Dashboard</span>
+        </button>
+        <button class="mobile-nav-button" data-nav-target="timeline">
+          <span>Timeline</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/webmidi@3.1.16/dist/iife/webmidi.iife.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

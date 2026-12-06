@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Middle C labels and MIDI note 60 | MidiStudio</title>
+  <meta name="description" content="Find out why your DAW and MIDI monitor disagree on middle C, then check the note number and channel in MidiStudio.">
+  <link rel="canonical" href="https://axysar.github.io/midistudio/middle-c/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    html { color-scheme: light; background: #f4f0ff; color: #17142a; }
+    body { margin: 0; font: 1rem/1.65 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+    article { max-width: 42rem; margin: auto; padding: 2.5rem 1.25rem 4rem; }
+    h1, h2 { line-height: 1.15; letter-spacing: -.02em; }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 1.4rem 0 1rem; }
+    h2 { margin: 2rem 0 .5rem; font-size: 1.5rem; }
+    a { color: #4930cc; text-underline-offset: .18em; }
+    a:focus-visible { outline: 2px solid #4930cc; outline-offset: 3px; }
+    li + li { margin-top: .55rem; }
+    code { font: .94em "SFMono-Regular", Menlo, Consolas, monospace; }
+    dl { border: 1px solid #d7ccf6; border-radius: .75rem; padding: .75rem 1rem; background: #fbf9ff; }
+    dt { font-weight: 650; }
+    dd { margin: 0 0 .6rem; }
+    dd:last-child { margin-bottom: 0; }
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #d7ccf6; }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <nav aria-label="MidiStudio"><a href="../">MidiStudio</a></nav>
+      <h1>Why middle C shows up as C3 or C4</h1>
+      <p>Middle C is MIDI note <strong>60</strong>, or <code>3C</code> in hexadecimal. Your DAW and MIDI monitor can show different octave labels for the same note. Compare the note number before changing any transpose settings.</p>
+
+      <h2>Check the note in MidiStudio</h2>
+      <ol>
+        <li>Open <a href="../">MidiStudio</a> in Chrome or Edge. In <strong>Routing</strong>, choose <strong>Connect MIDI</strong> and arm the input you want to watch.</li>
+        <li>In <strong>Compatibility</strong>, set <strong>Note Labels</strong> to the middle C label your DAW uses. Use <strong>Channel Labels</strong> to match its channel display.</li>
+        <li>In <strong>Input Verifier</strong>, choose <strong>Learn Next Note</strong> and play middle C on your controller or send it from your DAW. Check that the event shows note 60. The <strong>Timeline</strong> lets you review the note and release messages together.</li>
+      </ol>
+      <p>If both tools report 60, the octave names are a display difference. If one reports 48 or 72, inspect the controller&rsquo;s octave buttons and any transpose effect or routing in your DAW.</p>
+
+      <h2>Read the three bytes</h2>
+      <p>For a middle C Note On at velocity 100 on MIDI channel 1, the bytes are <code>90 3C 64</code>.</p>
+      <dl>
+        <dt><code>90</code> · Status</dt>
+        <dd>Note On. The low nibble is zero, which represents channel 1 in a 1–16 display.</dd>
+        <dt><code>3C</code> · Note</dt>
+        <dd>Hexadecimal for 60. Changing from C3 to C4 labels leaves this byte the same.</dd>
+        <dt><code>64</code> · Velocity</dt>
+        <dd>Hexadecimal for 100. A received <code>90 3C 00</code> releases the note.</dd>
+      </dl>
+      <footer>
+        <a href="https://midi.org/summary-of-midi-1-0-messages">MIDI 1.0 message reference</a> ·
+        <a href="https://developer.apple.com/documentation/audiotoolbox/audiounitparameterunit/midinotenumber">MIDI note numbers</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

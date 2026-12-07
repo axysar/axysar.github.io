@@ -1,0 +1,308 @@
+[
+  {
+    "id": "teental",
+    "name": "Teental (Tintal)",
+    "hindi_name": "तीनताल",
+    "matras": 16,
+    "vibhags": [4, 4, 4, 4],
+    "claps": [1, 5, 13],
+    "waves": [9],
+    "sam": 1,
+    "bols": [
+      "Dha", "Dhin", "Dhin", "Dha",
+      "Dha", "Dhin", "Dhin", "Dha",
+      "Dha", "Tin", "Tin", "Ta",
+      "Ta", "Dhin", "Dhin", "Dha"
+    ],
+    "description": "The king of all Taals in Hindustani classical music. 16 beats with symmetrical 4-beat vibhags. Perfect foundation for Kaydas, Relas, and Peshkars.",
+    "default_bpm": 120,
+    "category": "Classical"
+  },
+  {
+    "id": "jhaptal",
+    "name": "Jhaptal",
+    "hindi_name": "झपताल",
+    "matras": 10,
+    "vibhags": [2, 3, 2, 3],
+    "claps": [1, 3, 8],
+    "waves": [6],
+    "sam": 1,
+    "bols": [
+      "Dhi", "Na",
+      "Dhi", "Dhi", "Na",
+      "Ti", "Na",
+      "Dhi", "Dhi", "Na"
+    ],
+    "description": "A profound 10-beat asymmetrical taal (2-3-2-3 structure) commonly used in Khayal, Sadra, and solo tabla performances.",
+    "default_bpm": 100,
+    "category": "Classical"
+  },
+  {
+    "id": "rupak",
+    "name": "Rupak",
+    "hindi_name": "रूपक",
+    "matras": 7,
+    "vibhags": [3, 2, 2],
+    "claps": [4, 6],
+    "waves": [1],
+    "sam": 1,
+    "is_sam_khali": true,
+    "bols": [
+      "Tin", "Tin", "Na",
+      "Dhin", "Na",
+      "Dhin", "Na"
+    ],
+    "description": "Unique 7-beat taal where the Sam (beat 1) is a Khali (wave). Widely used in semi-classical, Ghazals, and Khayal.",
+    "default_bpm": 90,
+    "category": "Light Classical"
+  },
+  {
+    "id": "ektal",
+    "name": "Ektal",
+    "hindi_name": "एकताल",
+    "matras": 12,
+    "vibhags": [2, 2, 2, 2, 2, 2],
+    "claps": [1, 5, 9, 11],
+    "waves": [3, 7],
+    "sam": 1,
+    "bols": [
+      "Dhin", "Dhin",
+      "DhaGe", "Tirakita",
+      "Tu", "Na",
+      "Kat", "Ta",
+      "DhaGe", "Tirakita",
+      "Dhi", "Na"
+    ],
+    "description": "12-beat classical heavyweight used in both Ati-Vilambit (super slow) Bada Khayal and ultra-fast Drut solos.",
+    "default_bpm": 80,
+    "category": "Classical"
+  },
+  {
+    "id": "keherwa",
+    "name": "Keherwa",
+    "hindi_name": "कहरवा",
+    "matras": 8,
+    "vibhags": [4, 4],
+    "claps": [1],
+    "waves": [5],
+    "sam": 1,
+    "bols": [
+      "Dha", "Ge", "Na", "Ti",
+      "Na", "Ka", "Dhi", "Na"
+    ],
+    "description": "Lively 8-beat rhythm ubiquitous in folk music, Bhajans, Ghazals, and Bollywood. Rich in syncopated variations (Laggis).",
+    "default_bpm": 140,
+    "category": "Folk / Light"
+  },
+  {
+    "id": "dadra",
+    "name": "Dadra",
+    "hindi_name": "दादरा",
+    "matras": 6,
+    "vibhags": [3, 3],
+    "claps": [1],
+    "waves": [4],
+    "sam": 1,
+    "bols": [
+      "Dha", "Dhi", "Na",
+      "Dha", "Tu", "Na"
+    ],
+    "description": "Swinging 6-beat light classical rhythm (3+3) standard in Thumri, Dadra, Ghazal, and folk songs.",
+    "default_bpm": 130,
+    "category": "Light Classical"
+  },
+  {
+    "id": "deepchandi",
+    "name": "Deepchandi (Chachar)",
+    "hindi_name": "दीपचंदी",
+    "matras": 14,
+    "vibhags": [3, 4, 3, 4],
+    "claps": [1, 4, 11],
+    "waves": [8],
+    "sam": 1,
+    "bols": [
+      "Dha", "Dhin", "-",
+      "Dha", "Dha", "Tin", "-",
+      "Ta", "Tin", "-",
+      "Dha", "Dha", "Dhin", "-"
+    ],
+    "description": "14-beat expressive romantic taal characterized by rhythmic pauses (-), quintessential for Thumri and Holi songs.",
+    "default_bpm": 85,
+    "category": "Semi-Classical"
+  },
+  {
+    "id": "dhamar",
+    "name": "Dhamar",
+    "hindi_name": "धमार",
+    "matras": 14,
+    "vibhags": [5, 2, 3, 4],
+    "claps": [1, 6, 11],
+    "waves": [8],
+    "sam": 1,
+    "bols": [
+      "Ka", "Dhi", "Ta", "Dhi", "Ta",
+      "Dha", "-",
+      "Ge", "Ti", "Ta",
+      "Ti", "Ta", "Ta", "-"
+    ],
+    "description": "Ancient 14-beat Dhrupad-style rhythmic structure (5-2-3-4) played with heavy Pakhawaj strokes.",
+    "default_bpm": 75,
+    "category": "Dhrupad"
+  },
+  {
+    "id": "chautal",
+    "name": "Chautal (Char Taal)",
+    "hindi_name": "चौताल",
+    "matras": 12,
+    "vibhags": [2, 2, 2, 2, 2, 2],
+    "claps": [1, 5, 9, 11],
+    "waves": [3, 7],
+    "sam": 1,
+    "bols": [
+      "Dha", "Dha",
+      "Dhin", "Ta",
+      "Ki", "Ta",
+      "Dha", "Dha",
+      "Dhin", "Ta",
+      "Ti", "Te"
+    ],
+    "description": "A dominant 12-beat Pakhawaj & Tabla taal standard in Dhrupad singing and classical solo recitals.",
+    "default_bpm": 85,
+    "category": "Dhrupad"
+  },
+  {
+    "id": "tilwada",
+    "name": "Tilwada",
+    "hindi_name": "तिलवाड़ा",
+    "matras": 16,
+    "vibhags": [4, 4, 4, 4],
+    "claps": [1, 5, 13],
+    "waves": [9],
+    "sam": 1,
+    "bols": [
+      "Dha", "Tirakita", "Dhin", "Dhin",
+      "Dha", "Dha", "Tin", "Tin",
+      "Ta", "Tirakita", "Dhin", "Dhin",
+      "Dha", "Dha", "Dhin", "Dhin"
+    ],
+    "description": "16-beat slow Vilambit taal popular in Bada Khayal vocal music, featuring deep resonant bayan modulation.",
+    "default_bpm": 60,
+    "category": "Classical"
+  },
+  {
+    "id": "jhoomra",
+    "name": "Jhoomra",
+    "hindi_name": "झूमरा",
+    "matras": 14,
+    "vibhags": [3, 4, 3, 4],
+    "claps": [1, 4, 11],
+    "waves": [8],
+    "sam": 1,
+    "bols": [
+      "Dhin", "-", "DhaTirakita",
+      "Dhin", "Dhin", "DhaGe", "Tirakita",
+      "Tin", "-", "TaTirakita",
+      "Dhin", "Dhin", "DhaGe", "Tirakita"
+    ],
+    "description": "Hypnotic, swinging 14-beat vilambit taal used exclusively for grand Khayal compositions.",
+    "default_bpm": 55,
+    "category": "Classical"
+  },
+  {
+    "id": "adachautal",
+    "name": "Ada Chautal",
+    "hindi_name": "आड़ा चौताल",
+    "matras": 14,
+    "vibhags": [2, 2, 2, 2, 2, 2, 2],
+    "claps": [1, 3, 7, 11],
+    "waves": [5, 9, 13],
+    "sam": 1,
+    "bols": [
+      "Dhin", "Tirakita",
+      "Dhi", "Na",
+      "Tu", "Na",
+      "Kat", "Ta",
+      "Tirakita", "Dhi",
+      "Na", "Dhin",
+      "Dhin", "Na"
+    ],
+    "description": "Intricate 14-beat taal with 7 two-beat vibhags, testing precision in laya and finger dexterity.",
+    "default_bpm": 95,
+    "category": "Classical"
+  },
+  {
+    "id": "mattataal",
+    "name": "Matta Taal",
+    "hindi_name": "मत्त ताल",
+    "matras": 9,
+    "vibhags": [2, 2, 2, 3],
+    "claps": [1, 3, 7],
+    "waves": [5],
+    "sam": 1,
+    "bols": [
+      "Dhi", "Na",
+      "Dhi", "Dhi",
+      "Na", "Ti",
+      "Na", "Dhi", "Na"
+    ],
+    "description": "Rare, exhilarating 9-beat odd-meter cycle favored by masters for virtuosic solo layakari displays.",
+    "default_bpm": 110,
+    "category": "Complex / Rare"
+  },
+  {
+    "id": "pancham_sawari",
+    "name": "Pancham Sawari",
+    "hindi_name": "पंचम सवारी",
+    "matras": 15,
+    "vibhags": [4, 4, 4, 3],
+    "claps": [1, 5, 13],
+    "waves": [9],
+    "sam": 1,
+    "bols": [
+      "Dhin", "Na", "Dhin", "Dha",
+      "Dhin", "Na", "Tin", "Ta",
+      "Ta", "Na", "Dhin", "Dha",
+      "Tirakita", "Dhin", "Na"
+    ],
+    "description": "Majestic 15-beat cycle with an asymmetrical finish (4-4-4-3), revered in instrumental and solo repertoire.",
+    "default_bpm": 105,
+    "category": "Complex / Rare"
+  },
+  {
+    "id": "sooltaal",
+    "name": "Sooltaal",
+    "hindi_name": "सूलताल",
+    "matras": 10,
+    "vibhags": [2, 2, 2, 2, 2],
+    "claps": [1, 5, 7],
+    "waves": [3, 9],
+    "sam": 1,
+    "bols": [
+      "Dha", "Dha",
+      "Din", "Ta",
+      "Ki", "Te",
+      "Dha", "Te",
+      "Ti", "Te"
+    ],
+    "description": "Fast-paced 10-beat Pakhawaj & Tabla taal traditionally used in Dhrupad and Tarana compositions.",
+    "default_bpm": 150,
+    "category": "Dhrupad"
+  },
+  {
+    "id": "bhajani",
+    "name": "Bhajani Theka",
+    "hindi_name": "भजनी",
+    "matras": 8,
+    "vibhags": [4, 4],
+    "claps": [1],
+    "waves": [5],
+    "sam": 1,
+    "bols": [
+      "Dha", "Dhina", "Dha", "Dha",
+      "Ti", "Na", "Dhi", "Na"
+    ],
+    "description": "Devotional 8-beat rhythm giving deep emotional groove to Bhajans, Kirtans, and Sufi music.",
+    "default_bpm": 125,
+    "category": "Devotional"
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "lehra_yaman_teental",
+    "raga": "Yaman",
+    "taal_id": "teental",
+    "matras": 16,
+    "tonic": "C",
+    "swaras": [
+      "N.", "R", "G", "M\u0027",
+      "P", "D", "N", "S\u0027",
+      "N", "D", "P", "M\u0027",
+      "G", "R", "S", "N."
+    ],
+    "midi_notes": [59, 62, 64, 66, 67, 69, 71, 72, 71, 69, 67, 66, 64, 62, 60, 59],
+    "description": "Lyrical evening raga Lehra with sharp Ma (Teevra Ma) flowing effortlessly over 16 beats of Teental."
+  },
+  {
+    "id": "lehra_bhairav_teental",
+    "raga": "Bhairav",
+    "taal_id": "teental",
+    "matras": 16,
+    "tonic": "C",
+    "swaras": [
+      "S", "r", "G", "M",
+      "P", "d", "N", "S\u0027",
+      "S\u0027", "N", "d", "P",
+      "M", "G", "r", "S"
+    ],
+    "midi_notes": [60, 61, 64, 65, 67, 68, 71, 72, 72, 71, 68, 67, 65, 64, 61, 60],
+    "description": "Solemn morning raga Lehra featuring Komal Re and Komal Dha with gentle andolan (oscillations)."
+  },
+  {
+    "id": "lehra_bhupali_teental",
+    "raga": "Bhupali",
+    "taal_id": "teental",
+    "matras": 16,
+    "tonic": "C",
+    "swaras": [
+      "S", "R", "G", "P",
+      "D", "S\u0027", "D", "P",
+      "G", "R", "S", "D.",
+      "S", "R", "G", "P"
+    ],
+    "midi_notes": [60, 62, 64, 67, 69, 72, 69, 67, 64, 62, 60, 57, 60, 62, 64, 67],
+    "description": "Pentatonic Kalyan-thaat Lehra radiating peace and majesty."
+  },
+  {
+    "id": "lehra_kafi_jhaptal",
+    "raga": "Kafi",
+    "taal_id": "jhaptal",
+    "matras": 10,
+    "tonic": "C",
+    "swaras": [
+      "S", "R",
+      "g", "M", "P",
+      "D", "n",
+      "S\u0027", "n", "D"
+    ],
+    "midi_notes": [60, 62, 63, 65, 67, 69, 70, 72, 70, 69],
+    "description": "Romantic 10-beat Nagma in Raga Kafi with Komal Ga and Komal Ni tailored for Jhaptal riyaz."
+  },
+  {
+    "id": "lehra_khamaj_rupak",
+    "raga": "Khamaj",
+    "taal_id": "rupak",
+    "matras": 7,
+    "tonic": "C",
+    "swaras": [
+      "G", "M", "P",
+      "D", "n",
+      "D", "P"
+    ],
+    "midi_notes": [64, 65, 67, 69, 70, 69, 67],
+    "description": "Playful 7-beat Rupak nagma in Raga Khamaj."
+  },
+  {
+    "id": "lehra_darbari_ektal",
+    "raga": "Darbari Kanhada",
+    "taal_id": "ektal",
+    "matras": 12,
+    "tonic": "C",
+    "swaras": [
+      "n.", "S", "d.", "n.",
+      "R", "S", "g", "M",
+      "P", "d", "n", "P"
+    ],
+    "midi_notes": [58, 60, 56, 58, 62, 60, 63, 65, 67, 68, 70, 67],
+    "description": "Profound midnight raga Lehra with regal resonance for slow and medium Ektal riyaz."
+  }
+]

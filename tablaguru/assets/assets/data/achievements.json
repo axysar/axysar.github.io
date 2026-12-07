@@ -1,0 +1,74 @@
+[
+  {
+    "id": "first_strike",
+    "title": "First Strike",
+    "description": "Played your first bol on the interactive Tabla pad.",
+    "icon": "drum",
+    "category": "Practice",
+    "target": 1
+  },
+  {
+    "id": "teental_master",
+    "title": "Teental Titan",
+    "description": "Completed 10 full cycles of Teental without dropping a beat.",
+    "icon": "circle",
+    "category": "Taal",
+    "target": 10
+  },
+  {
+    "id": "sam_sniper",
+    "title": "Sam Sniper",
+    "description": "Hit Sam with 98%+ microsecond timing accuracy 20 times.",
+    "icon": "target",
+    "category": "Precision",
+    "target": 20
+  },
+  {
+    "id": "tirakita_speed",
+    "title": "Tirakita Lightning",
+    "description": "Maintained clean Tirakita at over 160 BPM for 2 minutes.",
+    "icon": "bolt",
+    "category": "Speed",
+    "target": 120
+  },
+  {
+    "id": "dugun_champion",
+    "title": "Dugun Conqueror",
+    "description": "Mastered 2x speed transition across all 16 matras.",
+    "icon": "gauge",
+    "category": "Layakari",
+    "target": 5
+  },
+  {
+    "id": "chaugun_wizard",
+    "title": "Chaugun Virtuoso",
+    "description": "Flawlessly executed 4x quad-speed without rushing.",
+    "icon": "rocket",
+    "category": "Layakari",
+    "target": 3
+  },
+  {
+    "id": "riyaz_streak_7",
+    "title": "7-Day Riyaz Sadhana",
+    "description": "Practiced Tabla 7 consecutive days in a row.",
+    "icon": "flame",
+    "category": "Dedication",
+    "target": 7
+  },
+  {
+    "id": "riyaz_1000_mins",
+    "title": "Sahasra Riyaz (1,000 Mins)",
+    "description": "Accumulated 1,000 minutes of active studio practice.",
+    "icon": "trophy",
+    "category": "Milestone",
+    "target": 1000
+  },
+  {
+    "id": "all_gharanas",
+    "title": "Gharana Connoisseur",
+    "description": "Practiced compositions from all 6 foundational Gharanas.",
+    "icon": "crown",
+    "category": "Repertoire",
+    "target": 6
+  }
+]

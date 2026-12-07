@@ -1,0 +1,111 @@
+[
+  {
+    "id": "delhi_kayda_1",
+    "title": "Delhi Gharana Dha-Ti-Dha Kayda",
+    "hindi_title": "दिल्ली घराना धातीधा कायदा",
+    "gharana": "Delhi",
+    "taal_id": "teental",
+    "type": "Kayda",
+    "theme": "Dha Ti Dha Ge Na Tin Ke Na / Ta Ti Ta Ke Na Tin Ke Na / Dha Ti Dha Ge Na Dhi Ge Na / Dha Ti Dha Ge Dha Ti Dha Ge Dha",
+    "description": "The foundational Kayda of Delhi Gharana (Do Ungli ka Baaj). Focuses on crisp articulation of Dha-Ti-Dha using index and middle fingers.",
+    "paltas": [
+      "Dha Ti Dha Ge Dha Ti Dha Ge / Dha Ti Dha Ge Na Tin Ke Na / Ta Ti Ta Ke Ta Ti Ta Ke / Ta Ti Ta Ke Na Tin Ke Na",
+      "Dha Ti Dha Ge Na Dhi Ge Na / Dha Ti Dha Ge Na Dhi Ge Na / Ta Ti Ta Ke Na Tin Ke Na / Dha Ti Dha Ge Na Dhi Ge Na",
+      "Dha Ti Dha Ge Dha Ti Dha Ge / Dha Ti Dha Ge Dha Ti Dha Ge / Ta Ti Ta Ke Ta Ti Ta Ke / Ta Ti Ta Ke Ta Ti Ta Ke"
+    ],
+    "tihai": "Dha Ti Dha Ge Na Dha (S) / Dha Ti Dha Ge Na Dha (S) / Dha Ti Dha Ge Na Dha"
+  },
+  {
+    "id": "delhi_tirakita_kayda",
+    "title": "Delhi Tirakita Theme Kayda",
+    "hindi_title": "दिल्ली तिरकिट कायदा",
+    "gharana": "Delhi",
+    "taal_id": "teental",
+    "type": "Kayda",
+    "theme": "Dha Ge Na Ti Dha Ge Tin Na / Ta Ke Na Ti Ta Ke Tin Na / Dha Ge Na Ti Dha Ge Dhi Na / Dha Tirakita Dha Ge Dhi Na Dha",
+    "description": "Rapid rolling Kayda exercising smooth transitions between open bass (DhaGe) and delicate treble (NaTi/Tirakita).",
+    "paltas": [
+      "Dha Ge Na Ti Dha Ge Na Ti / Dha Ge Na Ti Dha Ge Tin Na / Ta Ke Na Ti Ta Ke Na Ti / Ta Ke Na Ti Ta Ke Tin Na",
+      "Dha Tirakita Dha Ge Na Ti / Dha Tirakita Dha Ge Tin Na / Ta Tirakita Ta Ke Na Ti / Dha Tirakita Dha Ge Dhi Na"
+    ],
+    "tihai": "Dha Tirakita Dha Ge Dhi Na Dha (S) / Dha Tirakita Dha Ge Dhi Na Dha (S) / Dha Tirakita Dha Ge Dhi Na Dha"
+  },
+  {
+    "id": "ajrara_tisra_kayda",
+    "title": "Ajrara Tisra Jati Chhand Kayda",
+    "hindi_title": "अजराड़ा तिस्र जाति कायदा",
+    "gharana": "Ajrara",
+    "taal_id": "teental",
+    "type": "Kayda",
+    "theme": "Dhin Na Ghe Na Dha Ti Dha Ge / Tin Na Ke Na Ta Ti Ta Ke / Dhin Na Ghe Na Dha Ti Dha Ge / Dha Ge Na Tin Dha Ge Dhi Na",
+    "description": "Classic Ajrara composition built upon triplet and 6/8 syncopations (Tisra Chhand), heavily highlighting nuanced left-hand Bayan slides.",
+    "paltas": [
+      "Dhin Na Ghe Na Dhin Na Ghe Na / Dhin Na Ghe Na Dha Ti Dha Ge / Tin Na Ke Na Tin Na Ke Na / Tin Na Ke Na Ta Ti Ta Ke",
+      "Dha Ti Dha Ge Dhin Na Ghe Na / Dha Ti Dha Ge Dhin Na Ghe Na / Ta Ti Ta Ke Tin Na Ke Na / Dha Ti Dha Ge Dhin Na Ghe Na"
+    ],
+    "tihai": "Dhin Na Ghe Na Dha (S) / Dhin Na Ghe Na Dha (S) / Dhin Na Ghe Na Dha"
+  },
+  {
+    "id": "farrukhabad_gat_1",
+    "title": "Farrukhabad Khula Baaj Gat",
+    "hindi_title": "फर्रुखाबाद खुला बाज गत",
+    "gharana": "Farrukhabad",
+    "taal_id": "teental",
+    "type": "Gat",
+    "theme": "Dha Dha Tirakita Dha Ge Dhi Na / Ta Ta Tirakita Ta Ke Tin Na / Dha Dha Tirakita Dha Ge Dhi Na / Ge Na Dha Ge Tirakita Dha",
+    "description": "Graceful Gat composition originating from Ustad Haji Vilayat Ali Khan, blending expansive resonance with melodious bol phrases.",
+    "paltas": [],
+    "tihai": "Dha Dha Tirakita Dha (S) / Dha Dha Tirakita Dha (S) / Dha Dha Tirakita Dha"
+  },
+  {
+    "id": "lucknow_kathak_paran",
+    "title": "Lucknow Kathak Bhava Paran",
+    "hindi_title": "लखनऊ कथक भाव परण",
+    "gharana": "Lucknow",
+    "taal_id": "teental",
+    "type": "Paran",
+    "theme": "Dha Kradha Dha Kradha Dha Dha / Ta Krata Ta Krata Ta Ta / Dha Gherenag Dha Gherenag Dha / Gadi Gana Dha Kat Dha",
+    "description": "Dramatic, stage-filling Paran steeped in the Kathak dance courts of Nawab Wajid Ali Shah. Uses forceful Pakhawaj-rooted strokes.",
+    "paltas": [],
+    "tihai": "Dha Kradha Dha (S) / Dha Kradha Dha (S) / Dha Kradha Dha"
+  },
+  {
+    "id": "benares_banaras_farad",
+    "title": "Benares Damdar Farad",
+    "hindi_title": "बनारस दमदार फर्द",
+    "gharana": "Benares",
+    "taal_id": "teental",
+    "type": "Farad",
+    "theme": "Dha Ge Dha Ge Dha Ge Dha / Ka Ta Ka Ta Ka Ta Ta / Dha Ge Dha Ge Dha Ge Dha / Dha Tirakita Dha Dha Dha",
+    "description": "Mighty Benares Gharana Farad (unique solo structure created by Pandit Ram Sahai) emphasizing open-handed ring and relentless momentum.",
+    "paltas": [],
+    "tihai": "Dha Ge Dha (S S) / Dha Ge Dha (S S) / Dha Ge Dha"
+  },
+  {
+    "id": "punjab_alla_rakha_rela",
+    "title": "Punjab Speed Rela (Ustad Alla Rakha)",
+    "hindi_title": "पंजाब स्पीड रेला",
+    "gharana": "Punjab",
+    "taal_id": "teental",
+    "type": "Rela",
+    "theme": "Dher Dher Kitatak Dher Dher Kitatak / Tirakita Kitatak Tirakita Kitatak / Dher Dher Kitatak Dher Dher Kitatak / Dha Tirakita Dha Ge Dhi Na Dha",
+    "description": "Blisteringly fast flowing Rela from the Punjab Gharana, creating the auditory sensation of a rolling locomotive.",
+    "paltas": [
+      "Dher Dher Kitatak Tirakita Kitatak / Dher Dher Kitatak Tirakita Kitatak / Ter Ter Kitatak Tirakita Kitatak / Dher Dher Kitatak Tirakita Kitatak",
+      "Kitatak Kitatak Dher Dher Kitatak / Kitatak Kitatak Dher Dher Kitatak / Kitatak Kitatak Ter Ter Kitatak / Kitatak Kitatak Dher Dher Kitatak"
+    ],
+    "tihai": "Dher Dher Kitatak Dha (S) / Dher Dher Kitatak Dha (S) / Dher Dher Kitatak Dha"
+  },
+  {
+    "id": "bedam_chakradhar_tihai",
+    "title": "Bedam Nav-Dha Chakradhar Tihai",
+    "hindi_title": "बेदम नव-धा चक्रधार तिहाई",
+    "gharana": "All Gharanas",
+    "taal_id": "teental",
+    "type": "Chakradhar",
+    "theme": "Dha Tirakita Dha Ge Dhi Na Dha / Dha Tirakita Dha Ge Dhi Na Dha / Dha Tirakita Dha Ge Dhi Na Dha",
+    "description": "Intricate Bedam (breathless, no pause) 3x3 repetition mathematical formula that lands with surgical precision on the final Sam.",
+    "paltas": [],
+    "tihai": "Dha (1), Dha (2), Dha (3)... LAND ON SAM"
+  }
+]

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "generated_at": "2026-04-16",
+  "criteria_schema": {
+    "type": "string — one of: streak | total_minutes | session_count | lessons_completed | ragas_learned | thaats_explored | taals_practiced | accuracy_session | accuracy_average | recordings_made | sustain_seconds | bandish_composed | early_bird | night_owl | weekend_warrior | first_action | perfect_week | tan_speed_bpm",
+    "threshold": "number (or string for non-numeric criteria)",
+    "extra": "optional object for criteria-specific config"
+  },
+  "achievements": [
+    {
+      "id": "ACH001",
+      "name": "First Sa",
+      "description": "You sang your very first Sa with the drone. The journey of a thousand ragas begins with one note.",
+      "icon_name": "graphic_eq",
+      "criteria": {"type": "first_action", "threshold": "first_pitch_recorded"},
+      "rarity": "common"
+    },
+    {
+      "id": "ACH002",
+      "name": "Range Found",
+      "description": "Completed the voice range test and chose your personal Sa.",
+      "icon_name": "tune",
+      "criteria": {"type": "first_action", "threshold": "voice_range_complete"},
+      "rarity": "common"
+    },
+    {
+      "id": "ACH003",
+      "name": "Spark",
+      "description": "Practiced 3 days in a row. The flame is lit.",
+      "icon_name": "local_fire_department",
+      "criteria": {"type": "streak", "threshold": 3},
+      "rarity": "common"
+    },
+    {
+      "id": "ACH004",
+      "name": "Weeklong Riyaz",
+      "description": "Maintained a 7-day practice streak. Habit forming.",
+      "icon_name": "whatshot",
+      "criteria": {"type": "streak", "threshold": 7},
+      "rarity": "rare"
+    },
+    {
+      "id": "ACH005",
+      "name": "Monthlong Devotion",
+      "description": "30 consecutive days of riyaz. The guru is pleased.",
+      "icon_name": "auto_awesome",
+      "criteria": {"type": "streak", "threshold": 30},
+      "rarity": "epic"
+    },
+    {
+      "id": "ACH006",
+      "name": "Centurion",
+      "description": "100-day streak. You are now part of an elite few.",
+      "icon_name": "military_tech",
+      "criteria": {"type": "streak", "threshold": 100},
+      "rarity": "legendary"
+    },
+    {
+      "id": "ACH007",
+      "name": "Hour One",
+      "description": "Logged your first 60 minutes of total practice.",
+      "icon_name": "schedule",
+      "criteria": {"type": "total_minutes", "threshold": 60},
+      "rarity": "common"
+    },
+    {
+      "id": "ACH008",
+      "name": "Ten-Hour Pupil",
+      "description": "Logged 10 hours of total practice time.",
+      "icon_name": "hourglass_top",
+      "criteria": {"type": "total_minutes", "threshold": 600},
+      "rarity": "rare"
+    },
+    {
+      "id": "ACH009",
+      "name": "100-Hour Sadhak",
+      "description": "100 hours of practice. Mastery is forged here.",
+      "icon_name": "diamond",
+      "criteria": {"type": "total_minutes", "threshold": 6000},
+      "rarity": "epic"
+    },
+    {
+      "id": "ACH010",
+      "name": "Shishya Graduate",
+      "description": "Completed all 10 Beginner lessons. The foundation is set.",
+      "icon_name": "school",
+      "criteria": {"type": "lessons_completed", "threshold": 10, "extra": {"track": "beginner"}},
+      "rarity": "rare"
+    },
+    {
+      "id": "ACH011",
+      "name": "Madhyama Reached",
+      "description": "Completed all 10 Intermediate lessons. The middle path mastered.",
+      "icon_name": "psychology",
+      "criteria": {"type": "lessons_completed", "threshold": 10, "extra": {"track": "intermediate"}},
+      "rarity": "epic"
+    },
+    {
+      "id": "ACH012",
+      "name": "Pandit Path",
+      "description": "Completed all 10 Advanced lessons. You walk among the masters.",
+      "icon_name": "workspace_premium",
+      "criteria": {"type": "lessons_completed", "threshold": 10, "extra": {"track": "advanced"}},
+      "rarity": "legendary"
+    },
+    {
+      "id": "ACH013",
+      "name": "First Raga",
+      "description": "Learned your first raga (Yaman). The door opens.",
+      "icon_name": "music_note",
+      "criteria": {"type": "ragas_learned", "threshold": 1},
+      "rarity": "common"
+    },
+    {
+      "id": "ACH014",
+      "name": "Raga Explorer",
+      "description": "Practiced 10 different ragas across multiple thaats.",
+      "icon_name": "explore",
+      "criteria": {"type": "ragas_learned", "threshold": 10},
+      "rarity": "rare"
+    },
+    {
+      "id": "ACH015",
+      "name": "Raga Sangrahalaya",
+      "description": "Practiced 25 ragas. A living catalogue of sound.",
+      "icon_name": "library_music",
+      "criteria": {"type": "ragas_learned", "threshold": 25},
+      "rarity": "epic"
+    },
+    {
+      "id": "ACH016",
+      "name": "Ten Thaats",
+      "description": "Sung the scale of every Bhatkhande thaat.",
+      "icon_name": "view_module",
+      "criteria": {"type": "thaats_explored", "threshold": 10},
+      "rarity": "epic"
+    },
+    {
+      "id": "ACH017",
+      "name": "Taal Tactician",
+      "description": "Practiced clap-along in 8 different taals.",
+      "icon_name": "drum",
+      "criteria": {"type": "taals_practiced", "threshold": 8},
+      "rarity": "rare"
+    },
+    {
+      "id": "ACH018",
+      "name": "Dead-on Sur",
+      "description": "Achieved 95% pitch accuracy in a single session.",
+      "icon_name": "center_focus_strong",
+      "criteria": {"type": "accuracy_session", "threshold": 95},
+      "rarity": "epic"
+    },
+    {
+      "id": "ACH019",
+      "name": "Steady Hand",
+      "description": "Average pitch accuracy of 85% across the last 10 sessions.",
+      "icon_name": "trending_up",
+      "criteria": {"type": "accuracy_average", "threshold": 85, "extra": {"window_sessions": 10}},
+      "rarity": "rare"
+    },
+    {
+      "id": "ACH020",
+      "name": "Recordist",
+      "description": "Saved your first recording in the Riyaz Studio.",
+      "icon_name": "mic",
+      "criteria": {"type": "recordings_made", "threshold": 1},
+      "rarity": "common"
+    },
+    {
+      "id": "ACH021",
+      "name": "Studio Resident",
+      "description": "Saved 25 recordings. Your archive is growing.",
+      "icon_name": "library_add",
+      "criteria": {"type": "recordings_made", "threshold": 25},
+      "rarity": "rare"
+    },
+    {
+      "id": "ACH022",
+      "name": "Lamba Sur",
+      "description": "Held a single Sa in tune for 30 seconds without a break.",
+      "icon_name": "air",
+      "criteria": {"type": "sustain_seconds", "threshold": 30, "extra": {"tolerance_cents": 15}},
+      "rarity": "rare"
+    },
+    {
+      "id": "ACH023",
+      "name": "Composer",
+      "description": "Wrote and saved your first original bandish.",
+      "icon_name": "edit_note",
+      "criteria": {"type": "bandish_composed", "threshold": 1},
+      "rarity": "epic"
+    },
+    {
+      "id": "ACH024",
+      "name": "Brahma Muhurta",
+      "description": "Practiced before 6 am — joining the dawn riyaz tradition.",
+      "icon_name": "wb_twilight",
+      "criteria": {"type": "early_bird", "threshold": 1, "extra": {"before_hour_local": 6}},
+      "rarity": "rare"
+    },
+    {
+      "id": "ACH025",
+      "name": "Tan Tornado",
+      "description": "Executed a clean sapat tan at 180 BPM or faster.",
+      "icon_name": "bolt",
+      "criteria": {"type": "tan_speed_bpm", "threshold": 180},
+      "rarity": "legendary"
+    }
+  ]
+}

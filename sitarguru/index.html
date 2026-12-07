@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/sitarguru/">
+
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="SitarGuru helps Hindustani students hold sur and taal in daily riyaz — offline, with a real drone and live pitch.">
+  <meta name="theme-color" content="#6C3BFF">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SitarGuru">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>SitarGuru — Daily riyaz. Real sur.</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #0a0817;
+    }
+
+    #sitar-guru-boot {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 42%, #1e1a3a 0, #0a0817 62%);
+      color: #f5f3ff;
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    #sitar-guru-boot .mark {
+      width: 88px;
+      height: 88px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6c3bff, #1e5fff);
+      box-shadow: 0 16px 40px rgb(108 59 255 / 28%);
+      font-size: 44px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      #sitar-guru-boot .mark { animation: breathe 1.4s ease-in-out infinite alternate; }
+      @keyframes breathe { to { transform: scale(1.04); } }
+    }
+  </style>
+</head>
+<body>
+  <div id="sitar-guru-boot" role="status" aria-label="Opening SitarGuru">
+    <div class="mark" aria-hidden="true">ॐ</div>
+  </div>
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      document.getElementById('sitar-guru-boot')?.remove();
+    }, { once: true });
+  </script>
+</body>
+</html>

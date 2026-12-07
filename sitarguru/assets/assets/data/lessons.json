@@ -1,0 +1,703 @@
+{
+  "version": 1,
+  "generated_at": "2026-04-16",
+  "notation_legend": {
+    "S": "Shadja (Sa)",
+    "r": "Komal Rishabh",
+    "R": "Shuddh Rishabh",
+    "g": "Komal Gandhar",
+    "G": "Shuddh Gandhar",
+    "m": "Shuddh Madhyam",
+    "M": "Teevra Madhyam",
+    "P": "Pancham",
+    "d": "Komal Dhaivat",
+    "D": "Shuddh Dhaivat",
+    "n": "Komal Nishad",
+    "N": "Shuddh Nishad",
+    "S'": "Taar Saptak Sa",
+    ".S": "Mandra Saptak Sa",
+    "-": "Note hold / extension",
+    "|": "Vibhag (bar) divider",
+    "X": "Sam (beat 1, accent)",
+    "0": "Khali (empty / wave)"
+  },
+  "lessons": [
+    {
+      "id": "B01",
+      "track": "beginner",
+      "order": 1,
+      "title": "What is Sargam? The Seven Swaras",
+      "duration_minutes": 12,
+      "description": "Meet the seven core swaras of Indian classical music — Sa, Re, Ga, Ma, Pa, Dha, Ni — and learn why they are not the same as Do-Re-Mi. We sing each swara once and listen to its harmonium tone.",
+      "objectives": [
+        "Name all 7 swaras of the saptak",
+        "Distinguish swara names from Western solfege",
+        "Recognize Sa as the tonic and Pa as the perfect fifth",
+        "Sing each swara along with the harmonium reference"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Origins of Sargam", "content": "Sargam comes from the first syllables of Shadja, Rishabh, Gandhar, Madhyam, Pancham, Dhaivat, Nishad. Unlike fixed-pitch Do-Re-Mi, Sa is movable — you choose your Sa based on your voice.", "duration": 3},
+        {"type": "listen", "title": "Hear the seven swaras", "notation": "S R G M P D N S'", "duration": 3},
+        {"type": "practice", "title": "Sing each swara", "notation": "S - R - G - M - P - D - N - S' -", "duration": 4},
+        {"type": "drill", "title": "Call & response", "notation": "S | R | G | M | P | D | N | S'", "duration": 2}
+      ],
+      "prerequisites": [],
+      "skills_gained": ["sargam-naming", "swara-recognition", "pitch-awareness"]
+    },
+    {
+      "id": "B02",
+      "track": "beginner",
+      "order": 2,
+      "title": "Saptak — Mandra, Madhya, Taar",
+      "duration_minutes": 12,
+      "description": "Learn the three octave registers used in Indian classical music: lower (mandra), middle (madhya), and upper (taar). Discover where your natural voice sits.",
+      "objectives": [
+        "Identify mandra, madhya, and taar saptak",
+        "Understand the dot notation (.S = mandra Sa, S' = taar Sa)",
+        "Sing Sa in two registers an octave apart",
+        "Locate your comfortable middle register"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Three saptaks", "content": "A saptak spans seven swaras. Mandra is the lowest, Madhya is the middle (where most singing happens), and Taar is the upper. Notation marks them with a dot below (mandra), no dot (madhya), or apostrophe/dot above (taar).", "duration": 3},
+        {"type": "listen", "title": "Hear all three Sas", "notation": ".S - S - S'", "duration": 3},
+        {"type": "practice", "title": "Octave jumps", "notation": "S - S' - S - .S - S", "duration": 4},
+        {"type": "drill", "title": "Find your octave", "notation": "S - - - S' - - -", "duration": 2}
+      ],
+      "prerequisites": ["B01"],
+      "skills_gained": ["saptak-awareness", "octave-control", "register-mapping"]
+    },
+    {
+      "id": "B03",
+      "track": "beginner",
+      "order": 3,
+      "title": "Finding Your Sa",
+      "duration_minutes": 15,
+      "description": "Discover your personal Sa using the voice range test. Once your Sa is set, every drone, lesson, and exercise will be tuned to your voice.",
+      "objectives": [
+        "Complete the voice range test",
+        "Identify your lowest comfortable note and highest comfortable note",
+        "Choose a Sa pitch (C, C#, D, D#, E, F, F#, G, G#, A, A#, B)",
+        "Tune the tanpura drone to your Sa"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Why a personal Sa?", "content": "Indian classical music is movable-do. Choosing the right Sa makes your voice resonate without strain. Most adult male voices land near C-E; adult female voices near G-B.", "duration": 3},
+        {"type": "practice", "title": "Sing your lowest note", "notation": ".S", "duration": 4},
+        {"type": "practice", "title": "Sing your highest note", "notation": "S'", "duration": 4},
+        {"type": "drill", "title": "Hold Sa with the drone for 60 seconds", "notation": "S - - - - - - -", "duration": 4}
+      ],
+      "prerequisites": ["B02"],
+      "skills_gained": ["voice-range-mapping", "sa-selection", "drone-anchoring", "pitch-accuracy"]
+    },
+    {
+      "id": "B04",
+      "track": "beginner",
+      "order": 4,
+      "title": "Pronunciation & Open-Mouth Singing",
+      "duration_minutes": 10,
+      "description": "Indian classical singing uses pure vowel openings (aa, ee, oo) on each swara. Learn the correct mouth shape and breath for clarity.",
+      "objectives": [
+        "Pronounce each swara as a single open vowel",
+        "Maintain consistent volume across the saptak",
+        "Avoid nasal or throat tension",
+        "Use diaphragmatic breath support"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Aakar singing", "content": "Aakar means singing on 'aa'. It is the foundational vowel because it opens the throat fully. We sing every swara on aa first, then on the swara name itself.", "duration": 2},
+        {"type": "listen", "title": "Reference aakar across saptak", "notation": "S R G M P D N S' (on aa)", "duration": 3},
+        {"type": "practice", "title": "Sing aakar slowly", "notation": "S - R - G - M - P - D - N - S' -", "duration": 3},
+        {"type": "drill", "title": "Sing each swara name clearly", "notation": "S R G M P D N S'", "duration": 2}
+      ],
+      "prerequisites": ["B03"],
+      "skills_gained": ["aakar-technique", "vowel-clarity", "breath-control"]
+    },
+    {
+      "id": "B05",
+      "track": "beginner",
+      "order": 5,
+      "title": "Your First Alankar",
+      "duration_minutes": 15,
+      "description": "Alankars are pre-composed swara patterns that build agility and pitch memory. Learn the canonical first alankar and its mirror.",
+      "objectives": [
+        "Sing the ascending alankar Sa Re Ga Ma | Re Ga Ma Pa | Ga Ma Pa Dha | Ma Pa Dha Ni | Pa Dha Ni Sa'",
+        "Sing the descending mirror",
+        "Maintain steady tempo with the metronome",
+        "Match each note with the harmonium reference"
+      ],
+      "sections": [
+        {"type": "theory", "title": "What is an alankar", "content": "Alankar literally means ornament. In riyaz, alankars are the equivalent of scales and arpeggios — repeating patterns that train muscle memory and pitch precision.", "duration": 2},
+        {"type": "listen", "title": "Reference recording", "notation": "S R G M | R G M P | G M P D | M P D N | P D N S'", "duration": 3},
+        {"type": "practice", "title": "Ascending slow", "notation": "S R G M | R G M P | G M P D | M P D N | P D N S'", "duration": 5},
+        {"type": "practice", "title": "Descending slow", "notation": "S' N D P | N D P M | D P M G | P M G R | M G R S", "duration": 5}
+      ],
+      "prerequisites": ["B04"],
+      "skills_gained": ["alankar-agility", "pitch-accuracy", "tempo-discipline"]
+    },
+    {
+      "id": "B06",
+      "track": "beginner",
+      "order": 6,
+      "title": "Introduction to Taal & Beat",
+      "duration_minutes": 12,
+      "description": "Meet the rhythmic backbone of Indian classical music — taal. Learn the concept of matra (beat), vibhag (section), sam (beat 1), and khali (empty beat).",
+      "objectives": [
+        "Define matra, vibhag, sam, khali, tali",
+        "Count beats out loud with the metronome",
+        "Recognize the sam as the rhythmic resolution point",
+        "Distinguish a clap (tali) from a wave (khali)"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Anatomy of a taal", "content": "A taal is a cyclical rhythm. Matras are individual beats. Vibhags group matras into sections. Sam (beat 1) is the most important arrival; khali is a wave (no clap) marking a structural break.", "duration": 4},
+        {"type": "listen", "title": "Hear a 4-beat cycle", "notation": "X 2 3 4 | X 2 3 4", "duration": 3},
+        {"type": "practice", "title": "Count to four with the metronome", "notation": "X 2 3 4", "duration": 3},
+        {"type": "drill", "title": "Clap on 1, wave on 3", "notation": "X 2 0 4", "duration": 2}
+      ],
+      "prerequisites": ["B01"],
+      "skills_gained": ["taal-awareness", "matra-counting", "sam-recognition"]
+    },
+    {
+      "id": "B07",
+      "track": "beginner",
+      "order": 7,
+      "title": "Clapping Teental — The 16-Beat Cycle",
+      "duration_minutes": 15,
+      "description": "Teental is the most common taal in Hindustani classical music: 16 matras in 4 vibhags of 4. Learn the clap-clap-wave-clap pattern.",
+      "objectives": [
+        "Recite Teental: dha dhin dhin dha | dha dhin dhin dha | dha tin tin ta | ta dhin dhin dha",
+        "Clap on beats 1, 5, 13 (tali) and wave on 9 (khali)",
+        "Land precisely on the sam at beat 1 of next cycle",
+        "Maintain tempo at 60 BPM"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Teental structure", "content": "16 matras, 4 vibhags of 4. Talis (claps) on 1, 5, 13. Khali (wave) on 9. The bols are the spoken syllables of the tabla theka.", "duration": 3},
+        {"type": "listen", "title": "Tabla theka of Teental", "notation": "Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Dha Tin Tin Ta | Ta Dhin Dhin Dha", "duration": 4},
+        {"type": "practice", "title": "Recite the bols slowly", "notation": "Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Dha Tin Tin Ta | Ta Dhin Dhin Dha", "duration": 5},
+        {"type": "drill", "title": "Clap-along at 60 BPM", "notation": "X 2 3 4 | 2 2 3 4 | 0 2 3 4 | 3 2 3 4", "duration": 3}
+      ],
+      "prerequisites": ["B06"],
+      "skills_gained": ["teental-mastery", "clap-pattern", "sam-landing", "taal-awareness"]
+    },
+    {
+      "id": "B08",
+      "track": "beginner",
+      "order": 8,
+      "title": "Your First Raga — Yaman (Aaroh & Avroh)",
+      "duration_minutes": 18,
+      "description": "Yaman is the perfect first raga: a complete heptatonic scale, evening prahar, peaceful mood. Learn its aaroh (ascent) and avroh (descent).",
+      "objectives": [
+        "Sing the aaroh of Yaman: N R G M D N S'",
+        "Sing the avroh: S' N D P M G R S",
+        "Identify the teevra Madhyam (M) — Yaman's signature swara",
+        "Recognize Yaman as a Kalyan thaat raga performed in the evening"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Raga Yaman intro", "content": "Yaman uses all shuddh swaras except for teevra Ma (M). Vadi is Ga, samvadi is Ni. Time of day is sandhi-prakash sandhya (early evening). Mood is shanta (peaceful) and bhakti.", "duration": 4},
+        {"type": "listen", "title": "Aaroh and avroh", "notation": ".N R G M D N S' | S' N D P M G R S", "duration": 4},
+        {"type": "practice", "title": "Aaroh slow", "notation": ".N - R - G - M - D - N - S' -", "duration": 5},
+        {"type": "practice", "title": "Avroh slow", "notation": "S' - N - D - P - M - G - R - S -", "duration": 5}
+      ],
+      "prerequisites": ["B05"],
+      "skills_gained": ["raga-yaman-aaroh", "raga-yaman-avroh", "teevra-ma", "raga-mood-recognition"]
+    },
+    {
+      "id": "B09",
+      "track": "beginner",
+      "order": 9,
+      "title": "Breath Control & Long Sustain",
+      "duration_minutes": 12,
+      "description": "Sustained swaras (lamba sur) are the cornerstone of riyaz. Build diaphragmatic breath capacity to hold Sa for 30+ seconds without wavering.",
+      "objectives": [
+        "Hold Sa steady for 20 seconds within ±10 cents",
+        "Use diaphragmatic breath (belly expands, shoulders still)",
+        "Build to 30-second sustain over the lesson",
+        "Avoid pitch drift on long notes"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Diaphragmatic breath", "content": "The diaphragm is a dome-shaped muscle below the lungs. When you inhale deeply, the belly expands outward. This is the foundation of long sustained singing — chest and shoulder breathing tires you out fast.", "duration": 3},
+        {"type": "drill", "title": "Belly-breath warmup", "notation": "S - - - - - - -", "duration": 3},
+        {"type": "practice", "title": "Hold Sa 15 seconds", "notation": "S - - - - - - - - - - - - - -", "duration": 3},
+        {"type": "practice", "title": "Hold Sa, Pa, Sa' each 20 seconds", "notation": "S | P | S'", "duration": 3}
+      ],
+      "prerequisites": ["B04"],
+      "skills_gained": ["breath-control", "sustained-pitch", "pitch-accuracy"]
+    },
+    {
+      "id": "B10",
+      "track": "beginner",
+      "order": 10,
+      "title": "Active Listening — Hearing the Drone",
+      "duration_minutes": 15,
+      "description": "The tanpura drone is the silent guru. Learn to hear its harmonics, internalize the Sa-Pa relationship, and tune your voice continuously to it.",
+      "objectives": [
+        "Identify the four strings of the tanpura (Pa-Sa-Sa-Sa)",
+        "Hear the harmonic overtones (Ga, the third)",
+        "Sing along with the drone for 5 minutes without losing pitch",
+        "Recognize when your voice goes off pitch and self-correct"
+      ],
+      "sections": [
+        {"type": "theory", "title": "The tanpura's secret", "content": "A tanpura sounds like one note but is actually a rich harmonic spectrum. The Pa-Sa-Sa-Sa strings reinforce both the tonic and the fifth, and your ear naturally hears the third (Ga) emerge from the overtones.", "duration": 4},
+        {"type": "listen", "title": "Sit with the drone in silence", "notation": "(drone only)", "duration": 4},
+        {"type": "practice", "title": "Sing Sa with the drone", "notation": "S - - - - - - -", "duration": 4},
+        {"type": "drill", "title": "Sing Sa-Pa-Sa with the drone", "notation": "S - P - S' -", "duration": 3}
+      ],
+      "prerequisites": ["B03", "B09"],
+      "skills_gained": ["drone-listening", "harmonic-awareness", "pitch-accuracy", "self-correction"]
+    },
+    {
+      "id": "I01",
+      "track": "intermediate",
+      "order": 1,
+      "title": "The Thaat System — 10 Parent Scales",
+      "duration_minutes": 18,
+      "description": "Vishnu Narayan Bhatkhande organized Hindustani ragas into 10 parent scales called thaats. Learn all ten and the swara composition of each.",
+      "objectives": [
+        "Name all 10 thaats: Bilawal, Khamaj, Kafi, Asavari, Bhairavi, Bhairav, Kalyan, Marwa, Poorvi, Todi",
+        "Recite the swara composition of each thaat",
+        "Map a familiar raga to its thaat (Yaman → Kalyan)",
+        "Sing the Bilawal scale (all shuddh) and the Bhairavi scale (all komal)"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Bhatkhande's classification", "content": "10 thaats organize 100s of ragas. Each thaat is a 7-note scale. Bilawal is all shuddh; Kalyan adds teevra Ma; Bhairavi has all komal swaras. A raga inherits its thaat but may add or omit notes.", "duration": 5},
+        {"type": "listen", "title": "Hear all 10 thaats in sequence", "notation": "Bilawal: S R G m P D N S' | Kalyan: S R G M P D N S' | Khamaj: S R G m P D n S' | Bhairav: S r G m P d N S' | Asavari: S R g m P d n S' | Bhairavi: S r g m P d n S' | Kafi: S R g m P D n S' | Marwa: S r G M P D N S' | Poorvi: S r G M P d N S' | Todi: S r g M P d N S'", "duration": 7},
+        {"type": "practice", "title": "Sing Bilawal aaroh and avroh", "notation": "S R G m P D N S' | S' N D P m G R S", "duration": 3},
+        {"type": "practice", "title": "Sing Bhairavi aaroh and avroh", "notation": "S r g m P d n S' | S' n d P m g r S", "duration": 3}
+      ],
+      "prerequisites": ["B08"],
+      "skills_gained": ["thaat-system", "scale-recognition", "raga-classification"]
+    },
+    {
+      "id": "I02",
+      "track": "intermediate",
+      "order": 2,
+      "title": "Komal, Shuddh & Teevra — Microtonal Variations",
+      "duration_minutes": 15,
+      "description": "Indian classical music uses 12 notes per saptak. Learn which swaras can be flattened (komal), which can be sharpened (teevra), and how to sing them precisely.",
+      "objectives": [
+        "Identify swaras that can be komal: re, ga, dha, ni",
+        "Identify the only swara that can be teevra: Ma",
+        "Recognize Sa and Pa as fixed (achal)",
+        "Sing all 12 chromatic swaras in order"
+      ],
+      "sections": [
+        {"type": "theory", "title": "12 notes, 7 names", "content": "Sa and Pa are fixed. Re, Ga, Dha, Ni each have a komal (flat) and shuddh (natural) form. Ma has a shuddh and a teevra (sharp) form. Lowercase = komal, uppercase = shuddh, M = teevra Ma.", "duration": 4},
+        {"type": "listen", "title": "Chromatic ascent", "notation": "S r R g G m M P d D n N S'", "duration": 4},
+        {"type": "practice", "title": "Sing chromatic ascent slowly", "notation": "S - r - R - g - G - m - M - P - d - D - n - N - S' -", "duration": 4},
+        {"type": "drill", "title": "Sing pairs (shuddh then komal)", "notation": "R r | G g | D d | N n", "duration": 3}
+      ],
+      "prerequisites": ["I01"],
+      "skills_gained": ["komal-recognition", "teevra-recognition", "chromatic-singing", "pitch-precision"]
+    },
+    {
+      "id": "I03",
+      "track": "intermediate",
+      "order": 3,
+      "title": "Raga Bhairav — The Dawn Raga",
+      "duration_minutes": 20,
+      "description": "Bhairav is a sandhi-prakash raga sung at dawn. Its komal Re and komal Dha give it a solemn, devotional character. Learn aaroh, avroh, pakad, and a short bandish.",
+      "objectives": [
+        "Sing aaroh: S r G m P d N S'",
+        "Sing avroh: S' N d P m G r S",
+        "Recall the pakad: G m d - P, m G r - S",
+        "Identify Vadi (Dha) and Samvadi (Re)",
+        "Place Bhairav in early morning prahar"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Raga Bhairav profile", "content": "Bhairav is the parent raga of the Bhairav thaat. Komal Re and komal Dha; rest are shuddh. Vadi is Dha (komal), samvadi is Re (komal). Performed in the first prahar of the day (5–7 am). Mood: serious, devotional, gambhir.", "duration": 4},
+        {"type": "listen", "title": "Aaroh, avroh, pakad", "notation": "Aaroh: S r G m P d N S' | Avroh: S' N d P m G r S | Pakad: G m d - P m G r S", "duration": 5},
+        {"type": "practice", "title": "Aaroh and avroh in vilambit", "notation": "S - r - G - m - P - d - N - S' - | S' - N - d - P - m - G - r - S -", "duration": 6},
+        {"type": "practice", "title": "Pakad loop", "notation": "G m d - P m G r S | G m d - P m G r S", "duration": 5}
+      ],
+      "prerequisites": ["I02"],
+      "skills_gained": ["raga-bhairav", "komal-re", "komal-dha", "pakad-recognition", "raga-time-theory"]
+    },
+    {
+      "id": "I04",
+      "track": "intermediate",
+      "order": 4,
+      "title": "Raga Bhairavi — The Universal Closer",
+      "duration_minutes": 18,
+      "description": "Bhairavi uses all komal swaras and is traditionally sung as the final raga of any concert. Learn its full scale and the famous bhajan-style cadence.",
+      "objectives": [
+        "Sing aaroh: S r g m P d n S'",
+        "Sing avroh: S' n d P m g r S",
+        "Recall pakad: m g r S, n. d. n. S",
+        "Understand why Bhairavi can use all 12 swaras in light styles (mishra)"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Raga Bhairavi profile", "content": "Bhairavi is the parent of the Bhairavi thaat. All 5 komal swaras: re, ga, dha, ni; with shuddh ma. Late morning prahar but also concert closer. Mood: karuna (compassion), devotional. In mishra Bhairavi, all 12 swaras may be used.", "duration": 4},
+        {"type": "listen", "title": "Aaroh, avroh, pakad", "notation": "Aaroh: S r g m P d n S' | Avroh: S' n d P m g r S | Pakad: m g r S", "duration": 4},
+        {"type": "practice", "title": "Aaroh and avroh", "notation": "S - r - g - m - P - d - n - S' - | S' - n - d - P - m - g - r - S -", "duration": 5},
+        {"type": "drill", "title": "Pakad with sustain", "notation": "m g r S - - | m g r S - -", "duration": 5}
+      ],
+      "prerequisites": ["I03"],
+      "skills_gained": ["raga-bhairavi", "all-komal-scale", "concert-closer-recognition"]
+    },
+    {
+      "id": "I05",
+      "track": "intermediate",
+      "order": 5,
+      "title": "Raga Malkauns — The Pentatonic Midnight Raga",
+      "duration_minutes": 18,
+      "description": "Malkauns is an audava (5-note) raga sung in late night. It omits Re and Pa, giving it a hypnotic, meditative quality.",
+      "objectives": [
+        "Sing aaroh: S g m d n S'",
+        "Sing avroh: S' n d m g S",
+        "Recall pakad: m g m d - n d - m g S",
+        "Recognize Malkauns as audava-audava (5 notes both ways) without Re and Pa",
+        "Place it in the third prahar of night (12–3 am)"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Raga Malkauns profile", "content": "Bhairavi thaat. Omits Re and Pa entirely. Komal ga, ma shuddh, komal dha, komal ni. Vadi is Ma, samvadi is Sa. Late night, deep and meditative. Associated with Lord Shiva.", "duration": 4},
+        {"type": "listen", "title": "Aaroh, avroh, pakad", "notation": "Aaroh: S g m d n S' | Avroh: S' n d m g S | Pakad: m g m d - n d - m g S", "duration": 4},
+        {"type": "practice", "title": "Aaroh and avroh slow", "notation": "S - g - m - d - n - S' - | S' - n - d - m - g - S -", "duration": 5},
+        {"type": "drill", "title": "Pakad loop with drone", "notation": "m g m d - n d - m g S | m g m d - n d - m g S", "duration": 5}
+      ],
+      "prerequisites": ["I04"],
+      "skills_gained": ["raga-malkauns", "audava-jati", "no-re-no-pa", "meditative-singing"]
+    },
+    {
+      "id": "I06",
+      "track": "intermediate",
+      "order": 6,
+      "title": "Raga Bhimpalasi — Late Afternoon Romance",
+      "duration_minutes": 18,
+      "description": "Bhimpalasi is an afternoon raga in Kafi thaat. Its sweet, longing character makes it popular for both classical and semi-classical compositions.",
+      "objectives": [
+        "Sing aaroh: .n S g m P n S'",
+        "Sing avroh: S' n D P m g R S",
+        "Recall pakad: m P g - m g R S",
+        "Identify the use of komal ga and komal ni",
+        "Place in late-afternoon prahar (3–6 pm)"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Raga Bhimpalasi profile", "content": "Kafi thaat. Aaroh omits Re and Dha (audava), avroh uses all 7 swaras (sampoorna). Komal ga and komal ni. Vadi is ma, samvadi is Sa. Mood: shringara, vipralambha (love-in-separation).", "duration": 4},
+        {"type": "listen", "title": "Aaroh, avroh, pakad", "notation": "Aaroh: .n S g m P n S' | Avroh: S' n D P m g R S | Pakad: m P g - m g R S", "duration": 4},
+        {"type": "practice", "title": "Aaroh and avroh", "notation": ".n - S - g - m - P - n - S' - | S' - n - D - P - m - g - R - S -", "duration": 5},
+        {"type": "drill", "title": "Pakad with bandish phrase", "notation": "m P g - m g R S | m P g - m g R S", "duration": 5}
+      ],
+      "prerequisites": ["I05"],
+      "skills_gained": ["raga-bhimpalasi", "audava-sampoorna", "komal-ga-komal-ni", "afternoon-prahar"]
+    },
+    {
+      "id": "I07",
+      "track": "intermediate",
+      "order": 7,
+      "title": "Raga Desh — The Monsoon Raga",
+      "duration_minutes": 18,
+      "description": "Desh is a Khamaj thaat raga of the monsoon and the night, famous for thumri and patriotic compositions like Vande Mataram.",
+      "objectives": [
+        "Sing aaroh: S R m P N S'",
+        "Sing avroh: S' n D P m G R - .N S",
+        "Recall pakad: R m P n D P, D m G R",
+        "Recognize Desh as audava-sampoorna (5 in aaroh, 7 in avroh)",
+        "Identify komal ni in avroh"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Raga Desh profile", "content": "Khamaj thaat. Aaroh skips Ga and Dha; avroh uses all 7 with komal ni. Vadi is Re, samvadi is Pa. Late night and rainy season. Used in Vande Mataram and many bhajans.", "duration": 4},
+        {"type": "listen", "title": "Aaroh, avroh, pakad", "notation": "Aaroh: S R m P N S' | Avroh: S' n D P m G R .N S | Pakad: R m P n D P D m G R", "duration": 4},
+        {"type": "practice", "title": "Aaroh and avroh", "notation": "S - R - m - P - N - S' - | S' - n - D - P - m - G - R - .N - S -", "duration": 5},
+        {"type": "drill", "title": "Pakad with sam", "notation": "R m P n D P | D m G R - S", "duration": 5}
+      ],
+      "prerequisites": ["I06"],
+      "skills_gained": ["raga-desh", "khamaj-thaat", "monsoon-raga", "vande-mataram-recognition"]
+    },
+    {
+      "id": "I08",
+      "track": "intermediate",
+      "order": 8,
+      "title": "Beyond Teental — Jhaptal, Ektal, Rupak, Dadra",
+      "duration_minutes": 22,
+      "description": "Expand your taal vocabulary with Jhaptal (10), Ektal (12), Rupak (7), and Dadra (6). Each has a distinct cycle, vibhag pattern, and emotional flavor.",
+      "objectives": [
+        "Recite Jhaptal: 2+3+2+3 = 10 matras",
+        "Recite Ektal: 2+2+2+2+2+2 = 12 matras",
+        "Recite Rupak: 3+2+2 = 7 matras (starts on khali!)",
+        "Recite Dadra: 3+3 = 6 matras",
+        "Clap each taal once with the metronome"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Cycle structures", "content": "Jhaptal (10): Dhi Na | Dhi Dhi Na | Ti Na | Dhi Dhi Na. Ektal (12): Dhin Dhin | Dha Ge Tirakita Tu Na | Kat Ta | Dha Ge Tirakita Dhi Na. Rupak (7): Tin Tin Na | Dhin Na | Dhin Na — uniquely starts on khali. Dadra (6): Dha Dhin Na | Dha Tin Na — light, used in thumri.", "duration": 6},
+        {"type": "listen", "title": "Hear all four thekas", "notation": "Jhaptal | Ektal | Rupak | Dadra", "duration": 5},
+        {"type": "practice", "title": "Clap Jhaptal at 60 BPM", "notation": "X 2 | 2 3 4 | 0 2 | 3 3 4", "duration": 4},
+        {"type": "practice", "title": "Clap Rupak at 80 BPM (start on khali!)", "notation": "0 2 3 | X 2 | 3 2", "duration": 4},
+        {"type": "drill", "title": "Switch between Dadra and Teental", "notation": "X 2 3 | 2 2 3 || X 2 3 4 | 2 2 3 4 | 0 2 3 4 | 3 2 3 4", "duration": 3}
+      ],
+      "prerequisites": ["B07"],
+      "skills_gained": ["jhaptal", "ektal", "rupak", "dadra", "multi-taal-fluency"]
+    },
+    {
+      "id": "I09",
+      "track": "intermediate",
+      "order": 9,
+      "title": "Bandish Structure — Sthayi & Antara",
+      "duration_minutes": 20,
+      "description": "A bandish is a fixed composition with two main sections: sthayi (refrain in the lower octave) and antara (counter-melody venturing into the upper octave). Learn the architecture and a simple Yaman bandish.",
+      "objectives": [
+        "Define sthayi, antara, mukhda, and tihai",
+        "Identify the mukhda (catch phrase) that returns to sam",
+        "Sing a 16-matra Yaman sthayi",
+        "Sing a 16-matra Yaman antara",
+        "Land the sam at the end of the cycle"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Anatomy of a bandish", "content": "Sthayi sits in mandra/madhya saptak and is the home base. Antara explores madhya/taar saptak and provides contrast. Mukhda is the catch-phrase ending that loops back to sam. Tihai is a 3x repetition that lands on sam.", "duration": 4},
+        {"type": "listen", "title": "Yaman sthayi reference", "notation": "Sthayi: G - R G | M G R S | .N R G M | D N D P | M G R S | R G - M | G R - S | .N R G - || Sam", "duration": 6},
+        {"type": "practice", "title": "Sing the sthayi", "notation": "G R G M G R S .N | R G M D N D P M | G R S R G M G R | S .N R G - - - X", "duration": 5},
+        {"type": "practice", "title": "Sing the antara", "notation": "M D N S' | S' N D P | M D N D | P M G R | S R G M | D N D P | M G R S | .N R G - X", "duration": 5}
+      ],
+      "prerequisites": ["B08"],
+      "skills_gained": ["bandish-structure", "sthayi", "antara", "mukhda", "sam-landing"]
+    },
+    {
+      "id": "I10",
+      "track": "intermediate",
+      "order": 10,
+      "title": "Tihai Basics & Voice Culture",
+      "duration_minutes": 18,
+      "description": "Learn to construct simple tihais (3-fold cadences that land on sam) and develop voice culture techniques: aakar, sustained sur, dynamic control.",
+      "objectives": [
+        "Construct a 3-matra tihai in Teental",
+        "Construct a 5-matra tihai in Teental",
+        "Land the third repetition exactly on sam",
+        "Practice messa di voce (crescendo-decrescendo) on a single swara",
+        "Sing aakar across the saptak with even tone"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Tihai math", "content": "A tihai repeats a phrase 3 times, ending on sam. In Teental (16 matras), to land sam after a tihai you must place 3x phrase + 2 connector beats = 16. Example: 'Tak ti ta - tak ti ta - tak ti ta - sam' = 5x3 + 1 = 16.", "duration": 4},
+        {"type": "practice", "title": "3-matra tihai", "notation": "P D N | P D N | P D N || X (sam)", "duration": 4},
+        {"type": "practice", "title": "5-matra tihai", "notation": "G M D N S' | G M D N S' | G M D N S' || X (sam)", "duration": 5},
+        {"type": "drill", "title": "Voice culture: messa di voce on Sa", "notation": "S (soft → loud → soft, 10 sec)", "duration": 5}
+      ],
+      "prerequisites": ["I09", "B09"],
+      "skills_gained": ["tihai-construction", "voice-culture", "dynamic-control", "sam-landing"]
+    },
+    {
+      "id": "A01",
+      "track": "advanced",
+      "order": 1,
+      "title": "Raga Darbari Kanada — The Royal Raga",
+      "duration_minutes": 25,
+      "description": "Darbari Kanada is a serious, profound late-night raga associated with the court of Akbar and Tansen. Master its andolan (oscillation) on komal Ga and komal Dha.",
+      "objectives": [
+        "Sing aaroh: .N S R g - R S, m P d - n P, S'",
+        "Sing avroh: S' d n P, m P g - m R S",
+        "Apply andolan (slow oscillation) on komal ga and komal dha",
+        "Identify Darbari as Asavari thaat with a unique komal ga oscillation",
+        "Place in the second prahar of night (9 pm – 12 am)"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Raga Darbari profile", "content": "Asavari thaat. Komal ga, komal dha, komal ni. Vadi is Re, samvadi is Pa. The signature is the heavy andolan on komal ga and komal dha — slow, weighty oscillation that gives Darbari its gambhir (grave) character. Tansen is credited with its creation.", "duration": 5},
+        {"type": "listen", "title": "Aaroh, avroh, pakad", "notation": "Aaroh: .N S R g - R S, m P d - n P, S' | Avroh: S' d n P, m P g - m R S | Pakad: g - R S, .d .n .R S", "duration": 6},
+        {"type": "practice", "title": "Andolan on komal ga", "notation": "g~ g~ g~ R S (slow oscillation)", "duration": 7},
+        {"type": "practice", "title": "Andolan on komal dha", "notation": "d~ d~ n P (slow oscillation)", "duration": 7}
+      ],
+      "prerequisites": ["I07"],
+      "skills_gained": ["raga-darbari", "andolan-technique", "asavari-thaat-mastery", "gambhir-mood"]
+    },
+    {
+      "id": "A02",
+      "track": "advanced",
+      "order": 2,
+      "title": "Raga Todi — The Morning Marvel",
+      "duration_minutes": 25,
+      "description": "Todi is a complex morning raga with komal Re, komal Ga, teevra Ma, and komal Dha. Its emotional intensity demands precise pitch control.",
+      "objectives": [
+        "Sing aaroh: S r g M P d N S'",
+        "Sing avroh: S' N d P M g r S",
+        "Recall pakad: d N S' r' N d P, M g r g r S",
+        "Identify Todi as the parent raga of the Todi thaat",
+        "Place in the second prahar of day (9 am – 12 pm)"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Raga Todi profile", "content": "Todi thaat. Komal re, komal ga, teevra Ma, komal dha, shuddh Ni. Vadi is dha (komal), samvadi is ga (komal). Mood: karuna (pathos), gambhir. The combination of komal swaras with teevra Ma creates Todi's distinctive aching beauty.", "duration": 5},
+        {"type": "listen", "title": "Aaroh, avroh, pakad", "notation": "Aaroh: S r g M P d N S' | Avroh: S' N d P M g r S | Pakad: d N S' r' N d P M g r g r S", "duration": 7},
+        {"type": "practice", "title": "Aaroh in vilambit", "notation": "S - r - g - M - P - d - N - S' -", "duration": 7},
+        {"type": "practice", "title": "Pakad loop", "notation": "d N S' r' N d P | M g r g r S", "duration": 6}
+      ],
+      "prerequisites": ["A01"],
+      "skills_gained": ["raga-todi", "todi-thaat", "teevra-ma-with-komal", "morning-prahar-2"]
+    },
+    {
+      "id": "A03",
+      "track": "advanced",
+      "order": 3,
+      "title": "Raga Marwa — The Twilight Mystery",
+      "duration_minutes": 25,
+      "description": "Marwa omits Pa and emphasizes komal Re, creating a tension that resolves to Sa only at the end. A sandhi-prakash raga of the evening twilight.",
+      "objectives": [
+        "Sing aaroh: .N r G M D N S' (Pa varjit — omitted)",
+        "Sing avroh: S' N D M G r S",
+        "Recall pakad: D M G r G - r S",
+        "Recognize the unusual omission of Pa and the heavy use of komal Re",
+        "Place in the fourth prahar of day (3–6 pm, sunset)"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Raga Marwa profile", "content": "Marwa thaat. Komal re, shuddh Ga, teevra Ma, shuddh Dha, shuddh Ni. Pa is varjit (omitted) entirely. Vadi is Re (komal), samvadi is Dha. Sandhi-prakash sandhya. Mood: vipralambha (separation), introspective. The absence of Pa creates a floating, unresolved quality.", "duration": 5},
+        {"type": "listen", "title": "Aaroh, avroh, pakad", "notation": "Aaroh: .N r G M D N S' | Avroh: S' N D M G r S | Pakad: D M G r - G r S", "duration": 6},
+        {"type": "practice", "title": "Aaroh slow", "notation": ".N - r - G - M - D - N - S' -", "duration": 7},
+        {"type": "practice", "title": "Pakad with sam landing", "notation": "D M G r G r S | D M G r G r S", "duration": 7}
+      ],
+      "prerequisites": ["A02"],
+      "skills_gained": ["raga-marwa", "marwa-thaat", "pa-varjit", "twilight-raga", "komal-re-emphasis"]
+    },
+    {
+      "id": "A04",
+      "track": "advanced",
+      "order": 4,
+      "title": "Advanced Taals — Jhoomra (14) & Ada Chautal (14)",
+      "duration_minutes": 25,
+      "description": "Jhoomra is a 14-beat vilambit taal used for slow khayal. Ada Chautal is a different 14-beat with distinct vibhag structure. Master both.",
+      "objectives": [
+        "Recite Jhoomra: 3+4+3+4 = 14 matras",
+        "Recite Ada Chautal: 2+4+4+2+2 = 14 matras",
+        "Identify the unique 'Dhin Dhin Dhage Tirakita' opening of Jhoomra",
+        "Clap each taal at 30 BPM (vilambit)",
+        "Switch between Jhoomra and Ada Chautal without losing the cycle"
+      ],
+      "sections": [
+        {"type": "theory", "title": "14-matra taals compared", "content": "Jhoomra: Dhin Dhin Dha Ge Tirakita | Tu Na Kat Ta | Dhin Dhin Dha Ge Tirakita | Dhi Na — bhari pattern. Ada Chautal: Dhin Tirakita | Dhin Dhin Na | Tu Na Kat Ta | Tirakita Dhin Dhin Na — used in faster compositions.", "duration": 6},
+        {"type": "listen", "title": "Jhoomra theka at 30 BPM", "notation": "X 2 3 | 2 2 3 4 | 0 2 3 | 3 2 3 4", "duration": 6},
+        {"type": "listen", "title": "Ada Chautal theka", "notation": "X 2 | 2 3 4 0 | 2 2 3 4 | 0 2 | 3 2", "duration": 6},
+        {"type": "practice", "title": "Clap Jhoomra slow", "notation": "Dhin Dhin Dha Ge Tirakita | Tu Na Kat Ta | Dhin Dhin Dha Ge Tirakita | Dhi Na", "duration": 7}
+      ],
+      "prerequisites": ["I08"],
+      "skills_gained": ["jhoomra", "ada-chautal", "vilambit-laya", "advanced-taal-fluency"]
+    },
+    {
+      "id": "A05",
+      "track": "advanced",
+      "order": 5,
+      "title": "Gamak — The Heavy Oscillation",
+      "duration_minutes": 22,
+      "description": "Gamak is a heavy, forceful oscillation between two swaras, often a whole tone or more apart. It is the technical hallmark of dhrupad and serious khayal.",
+      "objectives": [
+        "Produce a clean gamak between Sa and Re (whole tone)",
+        "Produce a wider gamak between Sa and Ga (third)",
+        "Apply gamak to a Yaman phrase (G~M~G~R~S)",
+        "Distinguish gamak (rapid, heavy) from andolan (slow, gentle)",
+        "Use diaphragmatic pulse to drive the oscillation"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Gamak technique", "content": "Gamak is produced by a rapid abdominal/diaphragmatic pulse that re-articulates the throat between two pitches. Different gharanas favor different gamak styles — Agra and Dagarvani use heavy chest-driven gamaks; Gwalior is lighter.", "duration": 4},
+        {"type": "drill", "title": "Sa-Re gamak warmup", "notation": "S~R~S~R~S~R~S", "duration": 6},
+        {"type": "practice", "title": "Yaman with gamak", "notation": "G~M~G~R~S - | G~M~G~R~S -", "duration": 6},
+        {"type": "practice", "title": "Bhairav gamak phrase", "notation": "G~m~G~r~S | G~m~G~r~S", "duration": 6}
+      ],
+      "prerequisites": ["A03", "I10"],
+      "skills_gained": ["gamak-technique", "diaphragmatic-pulse", "ornamentation-mastery", "dhrupad-style"]
+    },
+    {
+      "id": "A06",
+      "track": "advanced",
+      "order": 6,
+      "title": "Meend — The Continuous Glide",
+      "duration_minutes": 22,
+      "description": "Meend is a smooth, unbroken slide between two swaras, often spanning 3-4 notes. It is the signature ornament of Hindustani vocal and sitar.",
+      "objectives": [
+        "Produce a clean meend from Sa to Pa (5 swaras)",
+        "Produce a meend across an octave from Sa to Sa'",
+        "Apply meend in a Bhimpalasi phrase (P~m~g)",
+        "Maintain pitch precision at start and end of glide",
+        "Use breath continuity (no gulps) across the meend"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Meend mechanics", "content": "Unlike portamento, meend traverses every pitch continuously with no discrete steps. The throat (or sitar string) bends smoothly. The skill is in the precision of the endpoints — the start and end pitches must lock perfectly to swara.", "duration": 4},
+        {"type": "drill", "title": "Sa to Pa meend", "notation": "S~~~~~P (4 sec glide)", "duration": 6},
+        {"type": "practice", "title": "Octave meend", "notation": "S~~~~~~~~~S' (6 sec glide)", "duration": 6},
+        {"type": "practice", "title": "Bhimpalasi meend phrase", "notation": "P~~m~~g - R S | P~~m~~g - R S", "duration": 6}
+      ],
+      "prerequisites": ["A05"],
+      "skills_gained": ["meend-technique", "continuous-glide", "pitch-precision-endpoints", "ornamentation-mastery"]
+    },
+    {
+      "id": "A07",
+      "track": "advanced",
+      "order": 7,
+      "title": "Alap — Free-Form Raga Exposition",
+      "duration_minutes": 30,
+      "description": "Alap is the slow, unmetered exploration of a raga that opens any serious performance. Learn the systematic alap-sthana progression and improvise a 5-minute Yaman alap.",
+      "objectives": [
+        "Define the four sthanas of alap: vilambit, madhya, drut, jhala",
+        "Build an alap that establishes Sa, then Re, Ga, Ma, Pa progressively",
+        "Touch each swara cleanly with meend and gamak",
+        "Use long sustains to let the raga 'speak'",
+        "Land each phrase on a vadi or samvadi pillar"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Alap structure", "content": "Vilambit alap (slow): establish Sa, Pa, then introduce each swara one by one in mandra and madhya saptak. Madhya alap: increase speed and ornamentation. Drut alap: virtuosic flourishes. Jhala: rhythmic strumming on tonic with melody on top (mostly instrumental).", "duration": 6},
+        {"type": "listen", "title": "Reference Yaman alap", "notation": ".N - R - G - .N - R - G - M - G - R - S | .N R G M D - N - D - P - M - G - R - S", "duration": 8},
+        {"type": "practice", "title": "Establish Sa", "notation": "S - - - - - - - - - - - -", "duration": 6},
+        {"type": "practice", "title": "Slowly add Re, Ga, Ma", "notation": "S - R - S - .N - R - S | S - R G - R - S | S - R G M G R S", "duration": 10}
+      ],
+      "prerequisites": ["A06"],
+      "skills_gained": ["alap-construction", "vilambit-improvisation", "raga-exposition", "pillar-swara-anchoring"]
+    },
+    {
+      "id": "A08",
+      "track": "advanced",
+      "order": 8,
+      "title": "Tans — Fast Melodic Runs",
+      "duration_minutes": 25,
+      "description": "Tans are fast, virtuosic melodic runs woven from the raga's notes. Learn the major tan families: sapat, koot, gamak, firat, halaq.",
+      "objectives": [
+        "Sing a sapat (straight) tan in Yaman across two octaves",
+        "Sing a koot (zigzag) tan in Yaman",
+        "Apply gamak to a tan",
+        "Maintain clarity and pitch precision at fast tempo",
+        "Execute a tan that lands on sam in Teental"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Tan families", "content": "Sapat tan: straight ascending or descending run. Koot tan: zigzag pattern. Gamak tan: each note articulated with gamak. Firat tan: extended fast run. Halaq tan: rapid throat articulation, signature of Patiala gharana.", "duration": 5},
+        {"type": "practice", "title": "Sapat tan in Yaman", "notation": ".N R G M D N S' R' G' M' D' N' S'' (fast)", "duration": 7},
+        {"type": "practice", "title": "Koot tan in Yaman", "notation": "S R G R G M G M D M D N D N S' (fast)", "duration": 7},
+        {"type": "drill", "title": "Tan landing on sam in Teental", "notation": "G M D N D M G R - X (sam)", "duration": 6}
+      ],
+      "prerequisites": ["A07"],
+      "skills_gained": ["tan-execution", "sapat-tan", "koot-tan", "gamak-tan", "speed-with-precision"]
+    },
+    {
+      "id": "A09",
+      "track": "advanced",
+      "order": 9,
+      "title": "Bandish Composition Basics",
+      "duration_minutes": 28,
+      "description": "Compose your own simple bandish in a chosen raga. Learn the rules: stay within raga grammar, respect the taal cycle, place the mukhda on sam.",
+      "objectives": [
+        "Choose a raga and a taal for your composition",
+        "Write a 16-matra sthayi in Teental with mukhda on sam",
+        "Write a 16-matra antara venturing into the upper octave",
+        "Ensure every phrase respects the raga's pakad and vadi/samvadi",
+        "Sing your composition with the tabla"
+      ],
+      "sections": [
+        {"type": "theory", "title": "Bandish composition rules", "content": "1. Stay within the raga's swaras and pakad. 2. Sthayi anchors in mandra/madhya saptak. 3. Antara reaches taar saptak around Sa'. 4. Mukhda is the catch-phrase that returns to sam — write it last and make it memorable. 5. Avoid swaras forbidden in the raga.", "duration": 6},
+        {"type": "practice", "title": "Draft a Yaman sthayi", "notation": "Template: _ _ _ _ | _ _ _ _ | _ _ _ _ | _ _ _ X (your notes)", "duration": 11},
+        {"type": "practice", "title": "Draft a Yaman antara", "notation": "Template: _ _ _ _ | _ _ _ _ | _ _ _ _ | _ _ _ X (your notes)", "duration": 11}
+      ],
+      "prerequisites": ["I09", "A08"],
+      "skills_gained": ["bandish-composition", "raga-grammar-application", "taal-aware-writing", "creative-improvisation"]
+    },
+    {
+      "id": "A10",
+      "track": "advanced",
+      "order": 10,
+      "title": "Raga-Time Theory & Performance Planning",
+      "duration_minutes": 30,
+      "description": "The samay-prahar system maps each raga to a specific time of day. Learn the eight prahars, the sandhi-prakash transitions, and how to design a concert set list.",
+      "objectives": [
+        "Recite the 8 prahars and their hours",
+        "Identify sandhi-prakash ragas (Bhairav, Marwa, Yaman, Poorvi)",
+        "Build a 90-minute concert set list for an evening prahar",
+        "Justify the order: alap-vilambit-madhya-drut progression",
+        "Choose a closing raga (typically Bhairavi)"
+      ],
+      "sections": [
+        {"type": "theory", "title": "The 8 prahars", "content": "Day prahars: 1 (6-9 am, Bhairav, Ramkali), 2 (9-12, Todi, Bilaskhani), 3 (12-3 pm, Sarang, Brindavani), 4 (3-6 pm, Multani, Dhani). Night prahars: 1 (6-9 pm, Yaman, Marwa, Purvi), 2 (9-12 am, Bageshri, Bihag, Darbari), 3 (12-3 am, Malkauns), 4 (3-6 am, Lalit, Paraj). Sandhi-prakash = twilight ragas at sunrise and sunset.", "duration": 8},
+        {"type": "theory", "title": "Concert design", "content": "Open with vilambit (slow) khayal in your chosen raga (e.g., Yaman). Transition to madhya/drut khayal in the same raga. Introduce a contrasting raga (e.g., Bageshri). End with a thumri or Bhairavi as the universal closer.", "duration": 8},
+        {"type": "practice", "title": "Sing the prahar opening of Yaman", "notation": ".N R G - M D N S' (alap)", "duration": 7},
+        {"type": "practice", "title": "Transition into Bhairavi closer", "notation": "Mishra Bhairavi: m g r S - | n. d. n. S - X", "duration": 7}
+      ],
+      "prerequisites": ["A09"],
+      "skills_gained": ["samay-prahar-mastery", "sandhi-prakash-recognition", "concert-design", "raga-progression-logic", "raga-time-theory"]
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "alankars": [
+    {
+      "id": "palta-01",
+      "name": "Saral Aaroh-Avroh",
+      "pattern": ["S R G M P D N S'", "S' N D P M G R S"],
+      "difficulty": "beginner",
+      "description": "Plain ascending and descending scale. The most fundamental exercise to set the swaras in the voice."
+    },
+    {
+      "id": "palta-02",
+      "name": "Two-Note Pairs",
+      "pattern": ["S R", "R G", "G M", "M P", "P D", "D N", "N S'", "S' N", "N D", "D P", "P M", "M G", "G R", "R S"],
+      "difficulty": "beginner",
+      "description": "Adjacent two-note pairs going up and down. Builds smooth glides between consecutive swaras."
+    },
+    {
+      "id": "palta-03",
+      "name": "Three-Note Groups Aaroh",
+      "pattern": ["S R G", "R G M", "G M P", "M P D", "P D N", "D N S'"],
+      "difficulty": "beginner",
+      "description": "Ascending three-note phrases. Fundamental palta for building khayal-style alaap."
+    },
+    {
+      "id": "palta-04",
+      "name": "Three-Note Groups Avroh",
+      "pattern": ["S' N D", "N D P", "D P M", "P M G", "M G R", "G R S"],
+      "difficulty": "beginner",
+      "description": "Descending three-note phrases. Pair with palta-03 for full octave drill."
+    },
+    {
+      "id": "palta-05",
+      "name": "Four-Note Groups Aaroh",
+      "pattern": ["S R G M", "R G M P", "G M P D", "M P D N", "P D N S'"],
+      "difficulty": "beginner",
+      "description": "Ascending tetrachord-based palta. Standard taan-building exercise."
+    },
+    {
+      "id": "palta-06",
+      "name": "Four-Note Groups Avroh",
+      "pattern": ["S' N D P", "N D P M", "D P M G", "P M G R", "M G R S"],
+      "difficulty": "beginner",
+      "description": "Descending tetrachord palta. Trains voice control in descent."
+    },
+    {
+      "id": "palta-07",
+      "name": "Five-Note Groups Aaroh",
+      "pattern": ["S R G M P", "R G M P D", "G M P D N", "M P D N S'"],
+      "difficulty": "intermediate",
+      "description": "Ascending pentachord groups. Increases breath span and pitch accuracy."
+    },
+    {
+      "id": "palta-08",
+      "name": "Five-Note Groups Avroh",
+      "pattern": ["S' N D P M", "N D P M G", "D P M G R", "P M G R S"],
+      "difficulty": "intermediate",
+      "description": "Descending pentachord groups."
+    },
+    {
+      "id": "palta-09",
+      "name": "Skip-One Aaroh",
+      "pattern": ["S G", "R M", "G P", "M D", "P N", "D S'"],
+      "difficulty": "beginner",
+      "description": "Ascending skip-one (third) intervals. Trains pitch jumps."
+    },
+    {
+      "id": "palta-10",
+      "name": "Skip-One Avroh",
+      "pattern": ["S' D", "N P", "D M", "P G", "M R", "G S"],
+      "difficulty": "beginner",
+      "description": "Descending skip-one intervals."
+    },
+    {
+      "id": "palta-11",
+      "name": "Zigzag Aaroh (SRSG)",
+      "pattern": ["S R S G", "R G R M", "G M G P", "M P M D", "P D P N", "D N D S'"],
+      "difficulty": "intermediate",
+      "description": "Zigzag pattern returning to lower note before climbing. Develops vakra (crooked) movement."
+    },
+    {
+      "id": "palta-12",
+      "name": "Zigzag Avroh",
+      "pattern": ["S' N S' D", "N D N P", "D P D M", "P M P G", "M G M R", "G R G S"],
+      "difficulty": "intermediate",
+      "description": "Descending zigzag palta."
+    },
+    {
+      "id": "palta-13",
+      "name": "Up-Down-Up (SRGRGM)",
+      "pattern": ["S R G R G M", "R G M G M P", "G M P M P D", "M P D P D N", "P D N D N S'"],
+      "difficulty": "intermediate",
+      "description": "Six-note palta with double oscillation. Common warmup for khayal."
+    },
+    {
+      "id": "palta-14",
+      "name": "Down-Up Avroh (S'NDNDP)",
+      "pattern": ["S' N D N D P", "N D P D P M", "D P M P M G", "P M G M G R", "M G R G R S"],
+      "difficulty": "intermediate",
+      "description": "Descending double-oscillation palta."
+    },
+    {
+      "id": "palta-15",
+      "name": "Skip-Two Aaroh",
+      "pattern": ["S M", "R P", "G D", "M N", "P S'"],
+      "difficulty": "intermediate",
+      "description": "Fourth-interval jumps in ascent."
+    },
+    {
+      "id": "palta-16",
+      "name": "Skip-Two Avroh",
+      "pattern": ["S' P", "N M", "D G", "P R", "M S"],
+      "difficulty": "intermediate",
+      "description": "Fourth-interval jumps in descent."
+    },
+    {
+      "id": "palta-17",
+      "name": "Pancham Echo",
+      "pattern": ["S P", "R P", "G P", "M P", "P P", "D P", "N P", "S' P"],
+      "difficulty": "beginner",
+      "description": "Each swara echoed against Pancham (fifth). Builds tonal stability around Pa."
+    },
+    {
+      "id": "palta-18",
+      "name": "Sa Echo",
+      "pattern": ["S S", "R S", "G S", "M S", "P S", "D S", "N S", "S' S"],
+      "difficulty": "beginner",
+      "description": "Each swara echoed back to Sa. Builds tonal anchor."
+    },
+    {
+      "id": "palta-19",
+      "name": "Murki Pattern",
+      "pattern": ["S R S", "R G R", "G M G", "M P M", "P D P", "D N D", "N S' N"],
+      "difficulty": "intermediate",
+      "description": "Three-note murki (turn) on each swara. Builds ornamental control."
+    },
+    {
+      "id": "palta-20",
+      "name": "Reverse Murki",
+      "pattern": ["S' N S'", "N D N", "D P D", "P M P", "M G M", "G R G", "R S R"],
+      "difficulty": "intermediate",
+      "description": "Descending murki turn pattern."
+    },
+    {
+      "id": "palta-21",
+      "name": "Andolan (Slow Oscillation)",
+      "pattern": ["S R S R S", "R G R G R", "G M G M G", "M P M P M", "P D P D P", "D N D N D"],
+      "difficulty": "intermediate",
+      "description": "Five-note slow oscillation between adjacent swaras for andolan practice."
+    },
+    {
+      "id": "palta-22",
+      "name": "Meend Pairs",
+      "pattern": ["S~G", "R~M", "G~P", "M~D", "P~N", "D~S'"],
+      "difficulty": "intermediate",
+      "description": "Glides (meend) across thirds. Tilde indicates continuous slide. Develops legato phrasing."
+    },
+    {
+      "id": "palta-23",
+      "name": "Reverse Aaroh from Pa",
+      "pattern": ["P D N S'", "M P D N", "G M P D", "R G M P", "S R G M"],
+      "difficulty": "beginner",
+      "description": "Four-note ascents starting from progressively lower notes."
+    },
+    {
+      "id": "palta-24",
+      "name": "Sequential Down-Up",
+      "pattern": ["S R G R", "R G M G", "G M P M", "M P D P", "P D N D", "D N S' N"],
+      "difficulty": "intermediate",
+      "description": "Four-note up-down step palta. Builds smoothness in voice change of direction."
+    },
+    {
+      "id": "palta-25",
+      "name": "Reverse Down-Up",
+      "pattern": ["S' N D N", "N D P D", "D P M P", "P M G M", "M G R G", "G R S R"],
+      "difficulty": "intermediate",
+      "description": "Avroh version of palta-24."
+    },
+    {
+      "id": "palta-26",
+      "name": "Sapat Taan",
+      "pattern": ["S R G M P D N S' N D P M G R S"],
+      "difficulty": "intermediate",
+      "description": "Single-breath full octave run. Builds taan stamina."
+    },
+    {
+      "id": "palta-27",
+      "name": "Double Sapat Taan",
+      "pattern": ["S R G M P D N S' S' N D P M G R S S R G M P D N S' N D P M G R S"],
+      "difficulty": "advanced",
+      "description": "Two full octaves up-down-up-down in one breath. Advanced stamina builder."
+    },
+    {
+      "id": "palta-28",
+      "name": "Khanda Meru (Permutations of Three)",
+      "pattern": ["S R G", "S G R", "R S G", "R G S", "G S R", "G R S"],
+      "difficulty": "intermediate",
+      "description": "All six permutations of three swaras. Builds melodic flexibility."
+    },
+    {
+      "id": "palta-29",
+      "name": "Permutations Across Octave",
+      "pattern": ["S R G", "R G M", "G M P", "S G R", "R M G", "G P M", "G R S", "M G R", "P M G"],
+      "difficulty": "intermediate",
+      "description": "Combines straight, reverse, and zigzag three-note groups."
+    },
+    {
+      "id": "palta-30",
+      "name": "Bol Taan Pattern",
+      "pattern": ["S R G M, P P", "R G M P, D D", "G M P D, N N", "M P D N, S' S'"],
+      "difficulty": "intermediate",
+      "description": "Four-note ascent with held pair. Trains rhythmic emphasis on landing notes."
+    },
+    {
+      "id": "palta-31",
+      "name": "Vakra Aaroh",
+      "pattern": ["S G R M", "R M G P", "G P M D", "M D P N", "P N D S'"],
+      "difficulty": "intermediate",
+      "description": "Crooked (vakra) ascending phrases. Foundation for ragas with vakra movement (Marwa, Hamir)."
+    },
+    {
+      "id": "palta-32",
+      "name": "Vakra Avroh",
+      "pattern": ["S' D N P", "N P D M", "D M P G", "P G M R", "M R G S"],
+      "difficulty": "intermediate",
+      "description": "Crooked descending phrases."
+    },
+    {
+      "id": "palta-33",
+      "name": "Antara Practice",
+      "pattern": ["P D N S' R' S' N D P"],
+      "difficulty": "intermediate",
+      "description": "Practice in the upper octave (taar saptak). Develops upper-register strength used in antara."
+    },
+    {
+      "id": "palta-34",
+      "name": "Mandra Practice",
+      "pattern": ["S _N _D _P _D _N S"],
+      "difficulty": "intermediate",
+      "description": "Lower octave (mandra saptak) practice. Develops lower-register voice."
+    },
+    {
+      "id": "palta-35",
+      "name": "Sa-Centered Phrases",
+      "pattern": ["S R G R S", "S G M G S", "S M P M S", "S P D P S"],
+      "difficulty": "intermediate",
+      "description": "All phrases return to Sa. Builds tonic awareness and resolution sense."
+    },
+    {
+      "id": "palta-36",
+      "name": "Cluster Triplets",
+      "pattern": ["S R G G R S", "R G M M G R", "G M P P M G", "M P D D P M", "P D N N D P"],
+      "difficulty": "intermediate",
+      "description": "Six-note palta with doubled apex note. Trains rhythmic accent."
+    },
+    {
+      "id": "palta-37",
+      "name": "Octave Leap",
+      "pattern": ["S S'", "R R'", "G G'", "M M'", "P P'", "_S S", "_R R", "_G G"],
+      "difficulty": "advanced",
+      "description": "Octave jumps. Builds wide-interval pitch precision."
+    },
+    {
+      "id": "palta-38",
+      "name": "Suddha Khanda",
+      "pattern": ["S R G M, G M P D, M P D N, P D N S'"],
+      "difficulty": "intermediate",
+      "description": "Overlapping tetrachord palta moving up. Each phrase shares notes with the next."
+    },
+    {
+      "id": "palta-39",
+      "name": "Suddha Khanda Avroh",
+      "pattern": ["S' N D P, D P M G, P M G R, M G R S"],
+      "difficulty": "intermediate",
+      "description": "Avroh version of overlapping tetrachord palta."
+    },
+    {
+      "id": "palta-40",
+      "name": "Gamak Pattern",
+      "pattern": ["SS RR GG MM PP DD NN S'S'", "S'S' NN DD PP MM GG RR SS"],
+      "difficulty": "advanced",
+      "description": "Each swara doubled for gamak (heavy oscillation) practice. Used heavily in Dhrupad."
+    },
+    {
+      "id": "palta-41",
+      "name": "Khatka Practice",
+      "pattern": ["GMRS", "MPGR", "PDMG", "DNPM", "NS'DP"],
+      "difficulty": "advanced",
+      "description": "Four-note khatka (quick ornamental cluster) on each step. Trains thumri-style ornamentation."
+    },
+    {
+      "id": "palta-42",
+      "name": "Pakad Building",
+      "pattern": ["S R G, R G M, S R G M", "G M P, M P D, G M P D"],
+      "difficulty": "intermediate",
+      "description": "Builds short pakad-style phrases by accumulating swaras. Trains motivic memory."
+    },
+    {
+      "id": "palta-43",
+      "name": "Antara Sthayi Bridge",
+      "pattern": ["P D N S', N S' R' S', S' R' G' R', S'"],
+      "difficulty": "advanced",
+      "description": "Climbs into taar saptak and resolves back to S'. Practice for crossing into antara."
+    },
+    {
+      "id": "palta-44",
+      "name": "Sargam Geet Pattern",
+      "pattern": ["S R, G M, P P, M G, R S", "R G, M P, D D, P M, G R"],
+      "difficulty": "beginner",
+      "description": "Sargam geet style two-note groups with rest. Trains rhythmic phrasing in slow tempo."
+    },
+    {
+      "id": "palta-45",
+      "name": "Tihai Pattern",
+      "pattern": ["G R S, G R S, G R S", "M G R, M G R, M G R"],
+      "difficulty": "intermediate",
+      "description": "Three-fold repetition (tihai) for rhythmic resolution practice."
+    },
+    {
+      "id": "palta-46",
+      "name": "Long Sapat Avroh",
+      "pattern": ["S' N D P M G R S _N _D _P _D _N S"],
+      "difficulty": "advanced",
+      "description": "Full descent into mandra saptak. Builds wide-range breath control."
+    },
+    {
+      "id": "palta-47",
+      "name": "Komal Re Practice",
+      "pattern": ["S r S", "r g r", "S r g M", "M g r S"],
+      "difficulty": "intermediate",
+      "description": "Practice of komal Re and komal Ga together. Foundation for Bhairavi, Bhairav, Todi-family ragas."
+    },
+    {
+      "id": "palta-48",
+      "name": "Teevra Ma Practice",
+      "pattern": ["G m P", "P m G", "G m D N S'", "S' N D m G"],
+      "difficulty": "intermediate",
+      "description": "Teevra Ma practice. Foundation for Yaman, Marwa, Purvi family ragas."
+    },
+    {
+      "id": "palta-49",
+      "name": "Mishra Komal-Shuddh",
+      "pattern": ["S R g M P D n S'", "S' n D P M g R S"],
+      "difficulty": "intermediate",
+      "description": "Kafi-style mishra practice with komal Ga and komal Ni. Trains intonation discrimination between komal and shuddh."
+    },
+    {
+      "id": "palta-50",
+      "name": "Full Octave Mixed Permutations",
+      "pattern": ["S R G M P, P D N S', S' N D P, P M G R S", "S G R M G P M D P N D S' N D P M G R S"],
+      "difficulty": "advanced",
+      "description": "Combines sapat ascent, plateau on Pa, and zigzag descent. Capstone palta integrating multiple techniques."
+    }
+  ]
+}

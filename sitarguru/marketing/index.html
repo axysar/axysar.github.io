@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SitarGuru — Daily riyaz. Real sur.</title>
+  <meta name="description" content="SitarGuru helps Hindustani students hold sur and taal in daily riyaz — offline, with a real drone and live pitch." />
+  <meta name="theme-color" content="#6C3BFF" />
+  <style>
+    @font-face { font-family: Inter; src: url("../assets/assets/fonts/Inter-400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: Inter; src: url("../assets/assets/fonts/Inter-600.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: Inter; src: url("../assets/assets/fonts/Inter-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "JetBrains Mono"; src: url("../assets/assets/fonts/JetBrainsMono-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    :root {
+      --bg: #0f0d20;
+      --text: #f5f3ff;
+      --muted: rgba(245,243,255,.72);
+      --quiet: rgba(245,243,255,.62);
+      --violet: #6c3bff;
+      --blue: #1e5fff;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --surface: rgba(255,255,255,.06);
+      --border: rgba(255,255,255,.14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(108,59,255,.35), transparent),
+                  linear-gradient(180deg, #1e1a3a, #0a0817);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    a:focus-visible { outline: 3px solid #22d3ee; outline-offset: 2px; }
+    .site-header { max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { min-height: 44px; display: inline-flex; align-items: center; gap: 12px; color: var(--text); font-weight: 700; text-decoration: none; }
+    .mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(135deg, var(--violet), var(--blue)); box-shadow: 0 12px 32px rgba(108,59,255,.28); }
+    .nav-link { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 12px; color: var(--muted); font-weight: 600; text-decoration: none; }
+    .nav-link:hover { color: var(--text); background: var(--surface); }
+    main { max-width: 1120px; margin: 0 auto; padding: 64px 24px 80px; }
+    .hero { max-width: 760px; }
+    .eyebrow { color: #a78bfa; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+    h1 { font-size: clamp(36px, 6vw, 56px); letter-spacing: -0.03em; line-height: 1.1; margin: 12px 0; }
+    .lede { font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 48ch; }
+    .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 12px 24px;
+      border: 1px solid rgba(255,255,255,.22); border-radius: 12px; color: var(--text); font-weight: 600; text-decoration: none;
+      background: linear-gradient(135deg, var(--violet), var(--blue));
+      box-shadow: 0 12px 28px rgba(30,95,255,.22); transition: transform 150ms cubic-bezier(.2,0,0,1), box-shadow 150ms cubic-bezier(.2,0,0,1);
+    }
+    .cta:hover { transform: translateY(-1px); box-shadow: 0 16px 36px rgba(30,95,255,.3); }
+    .cta:active { transform: scale(.98); }
+    .secondary { min-height: 48px; display: inline-flex; align-items: center; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-weight: 600; text-decoration: none; background: var(--surface); }
+    .facts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 32px; }
+    .fact { padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 48px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+    }
+    .card h2 { font-size: 16px; margin: 0 0 8px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .bands { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+    .band { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 999px; }
+    .perfect { background: rgba(16,185,129,.2); color: var(--emerald); }
+    .close { background: rgba(245,158,11,.2); color: var(--amber); }
+    .off { background: rgba(251,113,133,.18); color: var(--rose); }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--quiet); font-size: 13px; }
+    .note { font-size: 13px; line-height: 1.5; color: var(--quiet); margin-top: 16px; }
+    @media (max-width: 540px) {
+      .site-header { padding: 12px 16px; }
+      .site-header .nav-link { display: none; }
+      main { padding: 48px 16px 64px; }
+      .actions { align-items: stretch; }
+      .actions a { width: 100%; justify-content: center; }
+      .grid { grid-template-columns: 1fr; margin-top: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="Open SitarGuru">
+      <span class="mark" aria-hidden="true">ॐ</span>
+      <span>SitarGuru</span>
+    </a>
+    <a class="nav-link" href="../">Launch studio</a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow">Pocket riyaz studio</div>
+      <h1 id="hero-title">Daily riyaz. Real sur.</h1>
+      <p class="lede">
+        SitarGuru helps Hindustani students hold sur and taal in daily riyaz — offline,
+        with a real drone and live pitch.
+      </p>
+      <div class="actions">
+        <a class="cta" href="../">Open the app <span aria-hidden="true">&nbsp;→</span></a>
+        <a class="secondary" href="#features">Explore features</a>
+      </div>
+      <p class="note">Does not replace your guru. Makes the minutes between lessons count.</p>
+
+      <div class="facts" aria-label="Offline library">
+        <span class="fact">62 ragas</span>
+        <span class="fact">12 taals</span>
+        <span class="fact">50 alankars</span>
+        <span class="fact">30 lessons</span>
+      </div>
+
+      <div class="bands" aria-label="Pitch accuracy bands">
+        <span class="band perfect">perfect &lt;10¢</span>
+        <span class="band close">close &lt;25¢</span>
+        <span class="band off">off ≥25¢</span>
+      </div>
+    </section>
+
+    <section class="grid" id="features" aria-label="SitarGuru features">
+      <article class="card">
+        <h2>Live pitch</h2>
+        <p>Mic → ribbon vs your Sa. Demo mode is labelled when the mic is unavailable — never a silent fake.</p>
+      </article>
+      <article class="card">
+        <h2>Honest minutes</h2>
+        <p>Streaks and goals only count sessions of 30 seconds or more. No button-logged vanity time.</p>
+      </article>
+      <article class="card">
+        <h2>Offline studio</h2>
+        <p>Tanpura, tabla, 62 ragas, 12 taals, lessons, and voice-take recording — bundled on device.</p>
+      </article>
+    </section>
+
+    <footer>
+      SitarGuru · Built for riyaz, with offline-first practice tools.
+    </footer>
+  </main>
+</body>
+</html>

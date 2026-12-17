@@ -112816,7 +112816,7 @@ aML(a,b){return this.kW(a,b,1)},
 aMM(a,b,c){var s=0,r=A.p(t.H),q,p=2,o=[],n=this,m,l,k,j,i,h
 var $async$kW=A.q(function(d,e){if(d===1){o.push(e)
 s=p}for(;;)switch(s){case 0:j=++n.x
-i="packages/riyaz_audio/assets/audio/harmonium/"+B.e.bj(B.c.aw(69+12*(Math.log(a/440)/0.6931471805599453)),45,81)+".wav"
+i="packages/surlaya_audio/assets/audio/harmonium/"+B.e.bj(B.c.aw(69+12*(Math.log(a/440)/0.6931471805599453)),45,81)+".wav"
 p=4
 l=n.d
 s=7
@@ -112962,7 +112962,7 @@ if(i==null){s=1
 break}p=4
 l=j.e
 s=7
-return A.i(l[a].wK("packages/riyaz_audio/assets/audio/tabla/"+i+".wav"),$async$$1)
+return A.i(l[a].wK("packages/surlaya_audio/assets/audio/tabla/"+i+".wav"),$async$$1)
 case 7:s=8
 return A.i(l[a].dS(j.d),$async$$1)
 case 8:p=2
@@ -112988,10 +112988,10 @@ dn(a){var s=0,r=A.p(t.H),q=this,p,o,n,m
 var $async$dn=A.q(function(b,c){if(b===1)return A.m(c,r)
 for(;;)switch(s){case 0:m=q.e
 s=2
-return A.i(m.wK("packages/riyaz_audio/assets/audio/metronome/accent.wav"),$async$dn)
+return A.i(m.wK("packages/surlaya_audio/assets/audio/metronome/accent.wav"),$async$dn)
 case 2:p=q.f
 s=3
-return A.i(p.wK("packages/riyaz_audio/assets/audio/metronome/normal.wav"),$async$dn)
+return A.i(p.wK("packages/surlaya_audio/assets/audio/metronome/normal.wav"),$async$dn)
 case 3:o=q.d
 s=4
 return A.i(m.dS(o),$async$dn)

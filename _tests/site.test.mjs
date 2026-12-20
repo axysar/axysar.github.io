@@ -3,7 +3,7 @@
 // No packages needed. Jekyll skips folders that start with "_", so this file is not published.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
@@ -47,4 +47,55 @@ test("MidiStudio templates do not insert raw widget or port text", () => {
     .filter(({ line }) => /<[a-z/]|="/.test(line) && raw.test(line))
     .filter(({ line }) => !/=== |\? "selected"/.test(line.match(raw)[0]));
   assert.deepEqual(offenders, [], "every widget/port value inside HTML goes through escapeHtml");
+});
+
+// Resolve a site path like "/sitarguru/" or "../privacy.html" to a file in the repo.
+function fileForPath(path, fromPage = "index.html") {
+  const base = new URL(fromPage, "https://axysar.github.io/");
+  const url = new URL(path, base);
+  let file = decodeURIComponent(url.pathname).replace(/^\//, "");
+  if (file === "" || file.endsWith("/")) file += "index.html";
+  return file;
+}
+
+function internalLinks(page) {
+  return [...read(page).matchAll(/href="([^"#:]+)(#[^"]*)?"/g)].map(m => m[1]);
+}
+
+test("front page lists every hosted app and each link resolves", () => {
+  const html = read("index.html");
+  for (const path of ["/midistudio/", "/midistudio/middle-c/", "/unedit/", "/sitarguru/", "/tablaguru/", "/candor/privacy/"]) {
+    assert.ok(html.includes(`href="${path}"`), `front page links to ${path}`);
+  }
+  for (const link of internalLinks("index.html")) {
+    assert.ok(existsSync(join(root, fileForPath(link))), `${link} exists`);
+  }
+  assert.doesNotMatch(html, /Building <strong>YugmaXR/);
+  assert.doesNotMatch(html, /\p{Extended_Pictographic}/u, "no emoji read aloud");
+});
+
+test("front page stops its animations for reduced motion", () => {
+  const html = read("index.html");
+  const block = html.match(/@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\n    \}\n/);
+  assert.ok(block, "reduced-motion block exists");
+  assert.match(block[0], /scroll-behavior: auto/);
+  assert.match(block[0], /\.bg-shape[\s\S]*animation: none/);
+});
+
+test("SitarGuru landing page fonts and footer links point at real files", () => {
+  const page = "sitarguru/marketing/index.html";
+  const html = read(page);
+  const fonts = [...html.matchAll(/url\("([^"]+\.ttf)"\)/g)].map(m => m[1]);
+  assert.equal(fonts.length, 4);
+  for (const font of fonts) assert.ok(existsSync(join(root, fileForPath(font, page))), `${font} exists`);
+  for (const link of ["../privacy.html", "../support.html"]) {
+    assert.ok(html.includes(`href="${link}"`));
+    assert.ok(existsSync(join(root, fileForPath(link, page))));
+  }
+});
+
+test("SitarGuru policy pages do not send readers to a private repository", () => {
+  for (const page of ["sitarguru/privacy.html", "sitarguru/support.html"]) {
+    assert.doesNotMatch(read(page), /docs\//);
+  }
 });

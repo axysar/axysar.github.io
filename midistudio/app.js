@@ -649,6 +649,17 @@ function parseRawBytes(text) {
   });
 }
 
+// Escape text before it goes into an innerHTML template. Widget fields can come
+// from a pasted layout and port names come from MIDI devices, so treat both as text.
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function portLabel(port) {
   const manufacturer = port?.manufacturer ? `${port.manufacturer} ` : "";
   return `${manufacturer}${port?.name || "Unnamed Port"}`.trim();
@@ -1554,7 +1565,7 @@ function renderConnections() {
   ui.refreshButton.disabled = !ready;
 
   ui.activeOutputSelect.innerHTML = outputs.length
-    ? outputs.map(output => `<option value="${output.id}">${portLabel(output)}</option>`).join("")
+    ? outputs.map(output => `<option value="${escapeHtml(output.id)}">${escapeHtml(portLabel(output))}</option>`).join("")
     : `<option value="">No outputs available</option>`;
 
   ui.activeOutputSelect.disabled = !outputs.length;
@@ -1565,10 +1576,10 @@ function renderConnections() {
   ui.inputList.innerHTML = inputs.length
     ? inputs.map(input => `
       <label class="check-item">
-        <input type="checkbox" data-input-id="${input.id}" ${state.armedInputIds.includes(input.id) ? "checked" : ""}>
+        <input type="checkbox" data-input-id="${escapeHtml(input.id)}" ${state.armedInputIds.includes(input.id) ? "checked" : ""}>
         <span class="check-copy">
-          <span class="check-title">${portLabel(input)}</span>
-          <span class="check-meta">${input.id}</span>
+          <span class="check-title">${escapeHtml(portLabel(input))}</span>
+          <span class="check-meta">${escapeHtml(input.id)}</span>
         </span>
       </label>
     `).join("")
@@ -1695,7 +1706,7 @@ function renderVerifier() {
       </article>
       <article class="metric-card">
         <span class="metric-label">Port</span>
-        <span class="metric-value">${latestIncoming.portName}</span>
+        <span class="metric-value">${escapeHtml(latestIncoming.portName)}</span>
         <span class="metric-copy">${latestIncoming.channel ? channelLabel(latestIncoming.channel) : "System message"}</span>
       </article>
       <article class="metric-card">
@@ -1759,11 +1770,11 @@ function widgetTargetLabel(widget) {
 function renderMacroWidget(widget) {
   return `
     <div class="widget-body">
-      <button class="primary macro-button" data-widget-action="trigger-macro" data-widget-id="${widget.id}">
-        ${widget.buttonLabel}
+      <button class="primary macro-button" data-widget-action="trigger-macro" data-widget-id="${escapeHtml(widget.id)}">
+        ${escapeHtml(widget.buttonLabel)}
       </button>
-      <div class="widget-foot">Raw: <span class="code-pill">${widget.rawBytes || "--"}</span></div>
-      <div class="widget-foot">Release: <span class="code-pill">${widget.releaseBytes || "--"}</span> after ${widget.pulseMs}ms</div>
+      <div class="widget-foot">Raw: <span class="code-pill">${escapeHtml(widget.rawBytes || "--")}</span></div>
+      <div class="widget-foot">Release: <span class="code-pill">${escapeHtml(widget.releaseBytes || "--")}</span> after ${escapeHtml(widget.pulseMs)}ms</div>
     </div>
   `;
 }
@@ -1773,17 +1784,17 @@ function renderFaderWidget(widget) {
     <div class="widget-body">
       <div class="fader-shell">
         <div class="fader-readout">
-          <span class="fader-value">${widget.value}</span>
-          <span class="widget-foot">CC ${widget.controller} / ${channelLabel(widget.channel)}</span>
+          <span class="fader-value">${escapeHtml(widget.value)}</span>
+          <span class="widget-foot">CC ${escapeHtml(widget.controller)} / ${escapeHtml(channelLabel(widget.channel))}</span>
         </div>
         <input
           class="fader-range"
           type="range"
-          min="${widget.min}"
-          max="${widget.max}"
-          value="${widget.value}"
+          min="${escapeHtml(widget.min)}"
+          max="${escapeHtml(widget.max)}"
+          value="${escapeHtml(widget.value)}"
           data-widget-action="move-fader"
-          data-widget-id="${widget.id}"
+          data-widget-id="${escapeHtml(widget.id)}"
         >
       </div>
     </div>
@@ -1801,7 +1812,7 @@ function renderMonitorWidget(widget) {
     : "Waiting";
 
   const summary = latest
-    ? `${formatEventSummary(latest)} on ${latest.portName}`
+    ? `${formatEventSummary(latest)} on ${escapeHtml(latest.portName)}`
     : "No matching events yet.";
 
   return `
@@ -1839,15 +1850,15 @@ function renderDashboard() {
         : renderMonitorWidget(widget);
 
     return `
-      <article class="widget-card ${widget.type} ${selected} ${spanClass}" data-widget-id="${widget.id}">
+      <article class="widget-card ${escapeHtml(widget.type)} ${selected} ${spanClass}" data-widget-id="${escapeHtml(widget.id)}">
         <div class="widget-head">
           <div>
-            <div class="widget-title">${widget.title}</div>
-            <div class="widget-meta">${widget.type} - ${widgetTargetLabel(widget)}</div>
+            <div class="widget-title">${escapeHtml(widget.title)}</div>
+            <div class="widget-meta">${escapeHtml(widget.type)} - ${escapeHtml(widgetTargetLabel(widget))}</div>
           </div>
           <div class="widget-inline-actions">
-            <button class="ghost mini" data-widget-action="select" data-widget-id="${widget.id}">Edit</button>
-            <button class="ghost mini" data-widget-action="remove" data-widget-id="${widget.id}">Remove</button>
+            <button class="ghost mini" data-widget-action="select" data-widget-id="${escapeHtml(widget.id)}">Edit</button>
+            <button class="ghost mini" data-widget-action="remove" data-widget-id="${escapeHtml(widget.id)}">Remove</button>
           </div>
         </div>
         ${body}
@@ -1880,7 +1891,7 @@ function renderInspector() {
     <div class="field-grid">
       <label>
         Title
-        <input type="text" data-widget-prop="title" value="${widget.title}">
+        <input type="text" data-widget-prop="title" value="${escapeHtml(widget.title)}">
       </label>
       <label>
         Width
@@ -1894,7 +1905,7 @@ function renderInspector() {
       Output Target
       <select data-widget-prop="targetOutputId">
         ${outputOptions.map(option => `
-          <option value="${option.value}" ${widget.targetOutputId === option.value ? "selected" : ""}>${option.label}</option>
+          <option value="${escapeHtml(option.value)}" ${widget.targetOutputId === option.value ? "selected" : ""}>${escapeHtml(option.label)}</option>
         `).join("")}
       </select>
     </label>
@@ -1906,22 +1917,22 @@ function renderInspector() {
     detailFields = `
       <label class="field-stack">
         Button Label
-        <input type="text" data-widget-prop="buttonLabel" value="${widget.buttonLabel}">
+        <input type="text" data-widget-prop="buttonLabel" value="${escapeHtml(widget.buttonLabel)}">
       </label>
       <label class="field-stack">
         Raw Bytes
-        <textarea data-widget-prop="rawBytes">${widget.rawBytes}</textarea>
+        <textarea data-widget-prop="rawBytes">${escapeHtml(widget.rawBytes)}</textarea>
       </label>
       <label class="field-stack">
         Release Bytes
-        <textarea data-widget-prop="releaseBytes">${widget.releaseBytes}</textarea>
+        <textarea data-widget-prop="releaseBytes">${escapeHtml(widget.releaseBytes)}</textarea>
       </label>
       <label class="field-stack">
         Pulse Length (ms)
-        <input type="number" min="0" max="5000" data-widget-prop="pulseMs" value="${widget.pulseMs}">
+        <input type="number" min="0" max="5000" data-widget-prop="pulseMs" value="${escapeHtml(widget.pulseMs)}">
       </label>
       <div class="button-row compact-row">
-        <button class="ghost mini ${learnArm?.kind === "widget" && learnArm.widgetId === widget.id ? "learn-armed" : ""}" data-learn-widget="${widget.id}">${learnArm?.kind === "widget" && learnArm.widgetId === widget.id ? "Listening…" : "Learn From MIDI"}</button>
+        <button class="ghost mini ${learnArm?.kind === "widget" && learnArm.widgetId === widget.id ? "learn-armed" : ""}" data-learn-widget="${escapeHtml(widget.id)}">${learnArm?.kind === "widget" && learnArm.widgetId === widget.id ? "Listening…" : "Learn From MIDI"}</button>
       </div>
     `;
   } else if (widget.type === "ccFader") {
@@ -1929,29 +1940,29 @@ function renderInspector() {
       <div class="field-grid">
         <label>
           Channel
-          <input type="number" min="${Number(state.settings.channelDisplayBase) === 0 ? 0 : 1}" max="${Number(state.settings.channelDisplayBase) === 0 ? 15 : 16}" data-widget-prop="channel" value="${channelDisplayValue(widget.channel)}">
+          <input type="number" min="${Number(state.settings.channelDisplayBase) === 0 ? 0 : 1}" max="${Number(state.settings.channelDisplayBase) === 0 ? 15 : 16}" data-widget-prop="channel" value="${escapeHtml(channelDisplayValue(widget.channel))}">
         </label>
         <label>
           Controller
-          <input type="number" min="0" max="127" data-widget-prop="controller" value="${widget.controller}">
+          <input type="number" min="0" max="127" data-widget-prop="controller" value="${escapeHtml(widget.controller)}">
         </label>
       </div>
       <div class="field-grid">
         <label>
           Min
-          <input type="number" min="0" max="127" data-widget-prop="min" value="${widget.min}">
+          <input type="number" min="0" max="127" data-widget-prop="min" value="${escapeHtml(widget.min)}">
         </label>
         <label>
           Max
-          <input type="number" min="0" max="127" data-widget-prop="max" value="${widget.max}">
+          <input type="number" min="0" max="127" data-widget-prop="max" value="${escapeHtml(widget.max)}">
         </label>
         <label>
           Current
-          <input type="number" min="0" max="127" data-widget-prop="value" value="${widget.value}">
+          <input type="number" min="0" max="127" data-widget-prop="value" value="${escapeHtml(widget.value)}">
         </label>
       </div>
       <div class="button-row compact-row">
-        <button class="ghost mini ${learnArm?.kind === "widget" && learnArm.widgetId === widget.id ? "learn-armed" : ""}" data-learn-widget="${widget.id}">${learnArm?.kind === "widget" && learnArm.widgetId === widget.id ? "Listening…" : "Learn CC"}</button>
+        <button class="ghost mini ${learnArm?.kind === "widget" && learnArm.widgetId === widget.id ? "learn-armed" : ""}" data-learn-widget="${escapeHtml(widget.id)}">${learnArm?.kind === "widget" && learnArm.widgetId === widget.id ? "Listening…" : "Learn CC"}</button>
       </div>
     `;
   } else if (widget.type === "monitor") {
@@ -1981,15 +1992,15 @@ function renderInspector() {
       <div class="field-grid">
         <label>
           Channel
-          <input type="text" data-widget-prop="channel" value="${widget.channel === "any" ? "any" : channelDisplayValue(Number(widget.channel))}" placeholder="any or ${Number(state.settings.channelDisplayBase) === 0 ? "0-15" : "1-16"}">
+          <input type="text" data-widget-prop="channel" value="${escapeHtml(widget.channel === "any" ? "any" : channelDisplayValue(Number(widget.channel)))}" placeholder="any or ${Number(state.settings.channelDisplayBase) === 0 ? "0-15" : "1-16"}">
         </label>
         <label>
           Number
-          <input type="text" data-widget-prop="number" value="${widget.number}" placeholder="any or note/cc number">
+          <input type="text" data-widget-prop="number" value="${escapeHtml(widget.number)}" placeholder="any or note/cc number">
         </label>
       </div>
       <div class="button-row compact-row">
-        <button class="ghost mini ${learnArm?.kind === "widget" && learnArm.widgetId === widget.id ? "learn-armed" : ""}" data-learn-widget="${widget.id}">${learnArm?.kind === "widget" && learnArm.widgetId === widget.id ? "Listening…" : "Learn Match"}</button>
+        <button class="ghost mini ${learnArm?.kind === "widget" && learnArm.widgetId === widget.id ? "learn-armed" : ""}" data-learn-widget="${escapeHtml(widget.id)}">${learnArm?.kind === "widget" && learnArm.widgetId === widget.id ? "Listening…" : "Learn Match"}</button>
       </div>
     `;
   }
@@ -2034,7 +2045,7 @@ function renderEventList() {
         </div>
         <div class="event-subline">${timestampLabel(event.timestamp)}</div>
       </div>
-      <div class="event-subline">${event.portName}${event.channel ? ` / ${channelLabel(event.channel)}` : ""} · <span class="event-bytes inline">${formatBytes(event.bytes)}</span></div>
+      <div class="event-subline">${escapeHtml(event.portName)}${event.channel ? ` / ${channelLabel(event.channel)}` : ""} · <span class="event-bytes inline">${formatBytes(event.bytes)}</span></div>
       <div class="event-actions">
         <button class="ghost mini" data-event-action="copy" data-event-id="${event.id}" aria-label="Copy bytes for ${summary}">Copy</button>
         <button class="ghost mini" data-event-action="resend" data-event-id="${event.id}" aria-label="Resend ${summary}">Resend</button>

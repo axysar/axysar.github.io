@@ -5,7 +5,7 @@ GitHub Pages site for Akshay Sarode.
 Live URL:
 - https://axysar.github.io/
 
-This repository is a **static GitHub Pages user site**. The root is a one-page profile that points to the main website, [akshaysarode.com](https://akshaysarode.com). Under that root, separate folders hold public pages and web builds for several small projects: browser tools, landing pages, privacy and support pages, and compiled Flutter web apps.
+This repository is a **static GitHub Pages user site**. The root is a one-page profile that points to the main website, [akshaysarode.io](https://akshaysarode.io). Under that root, separate folders hold public pages and web builds for several small projects: browser tools, landing pages, privacy and support pages, and compiled Flutter web apps.
 
 The repository has no build step, package manifest or CI workflow. Every file is served exactly as committed.
 
@@ -64,7 +64,7 @@ The repository has no build step, package manifest or CI workflow. Every file is
 ## How it is served
 
 - This is a GitHub Pages **user site** (the repository name is `<user>.github.io`), so the default branch is served at `https://axysar.github.io/`.
-- There is **no `CNAME` file**. This repository is therefore served at the `github.io` address, and every canonical URL, Open Graph URL and sitemap URL in the repo uses `https://axysar.github.io/...`. The main domain `akshaysarode.com` is only *linked* from the pages (navigation, JSON-LD `sameAs`, contact links). Whether that domain is hosted from somewhere else is not something this repo shows.
+- There is **no `CNAME` file**. This repository is therefore served at the `github.io` address, and every canonical URL, Open Graph URL and sitemap URL in the repo uses `https://axysar.github.io/...`. The main domain `akshaysarode.io` is only *linked* from the pages (navigation, JSON-LD `sameAs`, contact links). Whether that domain is hosted from somewhere else is not something this repo shows.
 - **No `.nojekyll` file and no `.github/workflows/`**. GitHub Pages' default publishing applies (uncertain whether Jekyll processing is on in the Pages settings; none of the files use Jekyll features).
 - `sitarguru/_headers` holds HTTP security headers (CSP, HSTS, `X-Frame-Options`, `Permissions-Policy` with `microphone=(self)`, and others) in the `_headers` format used by Netlify and Cloudflare Pages. **GitHub Pages does not read this file**, so these headers are not applied when the site is served from here.
 
@@ -137,8 +137,8 @@ axysar.github.io/
 
 `index.html` is one self-contained page: all CSS is inline, there is no JavaScript apart from a JSON-LD block, and it uses system fonts.
 
-- **Content:** a hero section ("Robotics × XR × Interactive Art"), a "Now" card, a "Companies" card (Anilata AB, YugmaXR, Antaraal Studio), a list of selected work linking to `akshaysarode.com/work/...`, and contact links.
-- **Navigation** goes to `akshaysarode.com` (Work, Companies, About, Now, Contact).
+- **Content:** a hero section ("Robotics × XR × Interactive Art"), a "Now" card, a "Companies" card (Anilata AB, YugmaXR, Antaraal Studio), a list of selected work linking to `akshaysarode.io/work/...`, and contact links.
+- **Navigation** goes to `akshaysarode.io` (Work, Companies, About, Now, Contact).
 - **SEO markup:** a `<link rel="canonical">`, Open Graph and Twitter Card meta tags, a Google site-verification meta tag, and a schema.org `ProfilePage`/`Person` JSON-LD block.
 - **Visual design:** a dark gradient background, two animated blurred "bg-shape" blobs (`@keyframes drift`), cards, and responsive breakpoints at 900 px and 620 px.
 - The root page does **not** link to the sub-projects in this repo. They are reached directly or through `sitemap.xml`.
@@ -198,7 +198,7 @@ npm run smoke                           # render checks for all five designs
 - **Audio:** tanpura drones for all 12 tonics in *ma* and *pa* tunings, plus harmonium, metronome and tabla samples from the shared `surlaya_audio` package. Recording uses the `record_web` package.
 - **Features** listed on `marketing/index.html`: a live pitch ribbon measured against your Sa (graded perfect < 10¢, close < 25¢, off ≥ 25¢); a clearly labelled demo mode when the microphone is unavailable; "honest minutes", meaning streaks only count sessions of 30 s or more; and an offline studio.
 - **Privacy** (`privacy.html`, effective 2026-08-08): no accounts and no cloud sync. Practice data and recordings stay on the device. The microphone is used only for live pitch and recording. There are no ad IDs and no remote analytics SDKs.
-- **Support** (`support.html`): a table of common issues, with contact through akshaysarode.com.
+- **Support** (`support.html`): a table of common issues, with contact through akshaysarode.io.
 - **Security headers:** `_headers` (see [How it is served](#how-it-is-served)).
 
 ### TablaGuru — `/tablaguru/`
@@ -253,7 +253,7 @@ The pages load or link to these services. There are no API keys, environment var
 - **jsDelivr CDN:** serves WebMidi.js to MidiStudio.
 - **Google Fonts** (`fonts.googleapis.com` / `fonts.gstatic.com`): MidiStudio, and the font fallbacks referenced by the Flutter runtime.
 - **Google Search Console** and **IndexNow:** site verification and indexing.
-- Outbound links only: akshaysarode.com, yugmaxr.com, LinkedIn, Instagram, X, GitHub, MIDI.org, Apple Developer docs, and the GitHub Privacy Statement.
+- Outbound links only: akshaysarode.io, yugmaxr.com, LinkedIn, Instagram, X, GitHub, MIDI.org, Apple Developer docs, and the GitHub Privacy Statement.
 
 ## Data and storage
 

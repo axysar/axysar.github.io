@@ -8,10 +8,10 @@
   <meta name="description" content="SitarGuru helps Hindustani students hold sur and taal in daily riyaz — offline, with a real drone and live pitch." />
   <meta name="theme-color" content="#6C3BFF" />
   <style>
-    @font-face { font-family: Inter; src: url("../assets/assets/fonts/Inter-400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-    @font-face { font-family: Inter; src: url("../assets/assets/fonts/Inter-600.ttf") format("truetype"); font-weight: 600; font-display: swap; }
-    @font-face { font-family: Inter; src: url("../assets/assets/fonts/Inter-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-    @font-face { font-family: "JetBrains Mono"; src: url("../assets/assets/fonts/JetBrainsMono-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: Inter; src: url("../assets/assets/fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: Inter; src: url("../assets/assets/fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: Inter; src: url("../assets/assets/fonts/Inter-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "JetBrains Mono"; src: url("../assets/assets/fonts/JetBrainsMono-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
     :root {
       --bg: #0f0d20;
       --text: #f5f3ff;
@@ -72,6 +72,8 @@
     .close { background: rgba(245,158,11,.2); color: var(--amber); }
     .off { background: rgba(251,113,133,.18); color: var(--rose); }
     footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--quiet); font-size: 13px; }
+    .footer-links { margin-top: 8px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); min-height: 24px; display: inline-flex; align-items: center; }
     .note { font-size: 13px; line-height: 1.5; color: var(--quiet); margin-top: 16px; }
     @media (max-width: 540px) {
       .site-header { padding: 12px 16px; }
@@ -140,6 +142,10 @@
 
     <footer>
       SitarGuru · Built for riyaz, with offline-first practice tools.
+      <nav class="footer-links" aria-label="SitarGuru help">
+        <a href="../privacy.html">Privacy</a>
+        <a href="../support.html">Support</a>
+      </nav>
     </footer>
   </main>
 </body>

@@ -195,7 +195,7 @@ test("front page puts the four apps before guides, each card clickable and in it
   const titles = section => [...section.matchAll(/<h3 class="name"><a href="([^"]+)">/g)].map(m => m[1]);
   assert.deepEqual(titles(apps), ["/sitarguru/", "/tablaguru/", "/midistudio/", "/unedit/"]);
   assert.deepEqual(titles(guides), ["/midistudio/middle-c/", "/candor/privacy/"]);
-  assert.equal((apps.match(/class="card app" style="--accent: #[0-9a-f]{6}"/g) || []).length, 4);
+  assert.equal((apps.match(/class="card app[^"]*" style="--accent: #[0-9a-f]{6}"/g) || []).length, 4);
   assert.match(html, /\.card\.app \.name a::after \{\s*content: "";\s*position: absolute;/);
   assert.match(html, /\.card\.app \.links \{\s*position: relative;\s*z-index: 1;/);
 });
@@ -215,4 +215,15 @@ test("middle C guide has a no-JavaScript answer box that uses only C3 and C4 and
   assert.match(app, /<option value="c4">Middle C = C4<\/option>/);
   // Without :has() support both answers stay visible.
   assert.match(html, /@supports selector\(:has\(\*\)\) \{\s*\.answer \.ans \{ display: none; \}/);
+});
+
+test("app cards show a small, sized, described screenshot of each app", () => {
+  const html = read("index.html");
+  const imgs = [...html.matchAll(/<img class="shot" src="(\/assets\/apps\/[a-z]+\.webp)" width="390" height="844" loading="lazy" decoding="async" alt="([^"]{20,})" \/>/g)];
+  assert.deepEqual(imgs.map(m => m[1]), ["/assets/apps/sitarguru.webp", "/assets/apps/tablaguru.webp", "/assets/apps/midistudio.webp", "/assets/apps/unedit.webp"]);
+  for (const [, src] of imgs) {
+    const bytes = readFileSync(join(root, src));
+    assert.equal(bytes.subarray(8, 12).toString(), "WEBP", `${src} is WebP`);
+    assert.ok(bytes.length < 40 * 1024, `${src} is under 40 KB (${bytes.length})`);
+  }
 });

@@ -227,3 +227,13 @@ test("app cards show a small, sized, described screenshot of each app", () => {
     assert.ok(bytes.length < 40 * 1024, `${src} is under 40 KB (${bytes.length})`);
   }
 });
+
+test("front page hero leads with practise buttons and makes no offline promise", () => {
+  const html = read("index.html");
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section id="apps"'));
+  assert.match(hero, /<a class="btn primary big" href="\/sitarguru\/">Practise sitar<\/a>/);
+  assert.match(hero, /<a class="btn primary big" href="\/tablaguru\/">Practise tabla<\/a>/);
+  assert.match(hero, /need no account/);
+  // The shipped Flutter builds have no working service worker yet (phase 2), so no offline claim here.
+  assert.doesNotMatch(hero, /offline/i);
+});

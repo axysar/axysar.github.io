@@ -228,6 +228,19 @@
       color: #ffffff;
     }
 
+    .btn.big {
+      min-height: 52px;
+      padding: 12px 22px;
+      font-size: 16px;
+    }
+
+    .hint {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 66ch;
+    }
+
     .card {
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -487,9 +500,12 @@
         Small tools for musicians and makers: practise riyaz on sitar or tabla, check what your MIDI is really saying,
         and turn a JSON file into a 9:16 reel. No accounts. For Akshay's profile, work and companies, see the main site.
       </p>
-      <div class="button-row" aria-label="Primary links">
-        <a class="btn primary" href="https://akshaysarode.io/" target="_blank" rel="noopener noreferrer">Akshay's main site: akshaysarode.io</a>
+      <div class="button-row" role="group" aria-label="Start practising">
+        <a class="btn primary big" href="/sitarguru/">Practise sitar</a>
+        <a class="btn primary big" href="/tablaguru/">Practise tabla</a>
+        <a class="btn" href="https://akshaysarode.io/" target="_blank" rel="noopener noreferrer">Akshay's main site: akshaysarode.io</a>
       </div>
+      <p class="hint">SitarGuru and TablaGuru need no account. On a phone, use your browser's &ldquo;Add to Home Screen&rdquo; or &ldquo;Install app&rdquo; to keep them one tap away.</p>
     </section>
 
     <section id="apps" class="apps-section" tabindex="-1" aria-labelledby="apps-title">

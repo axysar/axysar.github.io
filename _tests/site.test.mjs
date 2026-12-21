@@ -118,7 +118,7 @@ test("hosted pages carry a canonical link and a description", () => {
     assert.match(html, /<link rel="canonical" href="https:\/\/axysar\.github\.io\//, `${page} has a canonical`);
     assert.match(html, /<meta name="description" content="[^"]+"/, `${page} has a description`);
   }
-  assert.match(read("midistudio/index.html"), /<meta name="twitter:card" content="summary">/);
+  assert.match(read("midistudio/index.html"), /<meta name="twitter:card" content="summary(_large_image)?">/);
 });
 
 test("sitemap lists every hosted page with a lastmod, and each one exists", () => {
@@ -257,5 +257,25 @@ test("front page badges repeat only what each app's own pages say", () => {
     const badges = [...card[1].matchAll(/<li>([^<]+)<\/li>/g)].map(m => m[1]);
     assert.deepEqual(badges.sort(), Object.keys(expected).sort(), `${slug} badges`);
     for (const [badge, [page, phrase]] of Object.entries(expected)) assert.match(text(page), phrase, `${slug} "${badge}" is stated in ${page}`);
+  }
+});
+
+test("share images exist at 1200x630 and the pages point at them", () => {
+  const pages = { "index.html": "home.jpg", "midistudio/index.html": "midistudio.jpg", "sitarguru/marketing/index.html": "sitarguru.jpg" };
+  for (const [page, image] of Object.entries(pages)) {
+    const html = read(page);
+    const url = `https://axysar.github.io/assets/share/${image}`;
+    assert.ok(html.includes(`<meta property="og:image" content="${url}"`), `${page} og:image`);
+    assert.ok(html.includes(`<meta name="twitter:image" content="${url}"`), `${page} twitter:image`);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
+    assert.match(html, /<meta property="og:image:alt" content="[^"]{20,}"/);
+    const bytes = readFileSync(join(root, "assets/share", image));
+    assert.equal(bytes.readUInt16BE(0), 0xffd8, `${image} is a JPEG`);
+    // Find the SOF0/SOF2 frame header for the pixel size.
+    let i = 2;
+    while (i < bytes.length && !(bytes[i] === 0xff && (bytes[i + 1] === 0xc0 || bytes[i + 1] === 0xc2))) i += 2 + bytes.readUInt16BE(i + 2);
+    assert.equal(bytes.readUInt16BE(i + 5), 630, `${image} height`);
+    assert.equal(bytes.readUInt16BE(i + 7), 1200, `${image} width`);
+    assert.ok(bytes.length < 200 * 1024, `${image} under 200 KB`);
   }
 });

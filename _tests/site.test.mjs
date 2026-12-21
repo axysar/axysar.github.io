@@ -199,3 +199,20 @@ test("front page puts the four apps before guides, each card clickable and in it
   assert.match(html, /\.card\.app \.name a::after \{\s*content: "";\s*position: absolute;/);
   assert.match(html, /\.card\.app \.links \{\s*position: relative;\s*z-index: 1;/);
 });
+
+test("middle C guide has a no-JavaScript answer box that uses only C3 and C4 and note 60", () => {
+  const html = read("midistudio/middle-c/index.html");
+  const box = html.match(/<section class="answer"[\s\S]*?<\/section>/);
+  assert.ok(box, "answer box exists");
+  assert.equal((box[0].match(/type="radio"/g) || []).length, 2);
+  assert.match(box[0], /Middle C = C3/);
+  assert.match(box[0], /Middle C = C4/);
+  assert.doesNotMatch(box[0], /<script/);
+  for (const n of box[0].matchAll(/MIDI note <strong>(\d+)<\/strong>/g)) assert.equal(n[1], "60");
+  // The option names it quotes must exist in MidiStudio itself.
+  const app = read("midistudio/index.html");
+  assert.match(app, /<option value="c3">Middle C = C3<\/option>/);
+  assert.match(app, /<option value="c4">Middle C = C4<\/option>/);
+  // Without :has() support both answers stay visible.
+  assert.match(html, /@supports selector\(:has\(\*\)\) \{\s*\.answer \.ans \{ display: none; \}/);
+});

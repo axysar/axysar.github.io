@@ -22,6 +22,22 @@
     dt { font-weight: 650; }
     dd { margin: 0 0 .6rem; }
     dd:last-child { margin-bottom: 0; }
+    .answer { margin: 1.5rem 0; padding: 1rem 1.1rem; border: 1px solid #d7ccf6; border-radius: .75rem; background: #fbf9ff; }
+    .answer h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+    .answer fieldset { border: 0; margin: 0; padding: 0; }
+    .answer legend { padding: 0; font-weight: 650; }
+    .answer .choices { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .5rem; }
+    .answer label { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 .9rem; border: 1px solid #b9a9ef; border-radius: .6rem; background: #fff; cursor: pointer; font-weight: 650; }
+    .answer label:has(input:checked) { border-color: #4930cc; background: #ece6ff; }
+    .answer input:focus-visible { outline: 2px solid #4930cc; outline-offset: 3px; }
+    .answer .ans { margin: .8rem 0 0; }
+    .answer .ans strong { color: #4930cc; }
+    @supports selector(:has(*)) {
+      .answer .ans { display: none; }
+      .answer:has(#daw-c3:checked) .ans-c3,
+      .answer:has(#daw-c4:checked) .ans-c4,
+      .answer:not(:has(input:checked)) .ans-none { display: block; }
+    }
     footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #d7ccf6; }
   </style>
 </head>
@@ -31,6 +47,20 @@
       <nav aria-label="MidiStudio"><a href="../">MidiStudio</a></nav>
       <h1>Why middle C shows up as C3 or C4</h1>
       <p>Middle C is MIDI note <strong>60</strong>, or <code>3C</code> in hexadecimal. Your DAW and MIDI monitor can show different octave labels for the same note. Compare the note number before changing any transpose settings.</p>
+
+      <section class="answer" aria-labelledby="answer-title">
+        <h2 id="answer-title">Quick answer</h2>
+        <fieldset>
+          <legend>What does your DAW call middle C?</legend>
+          <div class="choices">
+            <label><input type="radio" name="daw-middle-c" id="daw-c3" value="c3"> C3</label>
+            <label><input type="radio" name="daw-middle-c" id="daw-c4" value="c4"> C4</label>
+          </div>
+        </fieldset>
+        <p class="ans ans-none">Pick the label your DAW shows for middle C.</p>
+        <p class="ans ans-c3" aria-live="polite">If your DAW calls middle C <strong>C3</strong>, its C3 is MIDI note <strong>60</strong> (<code>3C</code>). A tool that labels middle C as C4 shows the same note as <strong>C4</strong>. In MidiStudio, set Note Labels to <strong>Middle C = C3</strong>, then <a href="../">check it live in MidiStudio</a>.</p>
+        <p class="ans ans-c4" aria-live="polite">If your DAW calls middle C <strong>C4</strong>, its C4 is MIDI note <strong>60</strong> (<code>3C</code>). A tool that labels middle C as C3 shows the same note as <strong>C3</strong>. In MidiStudio, set Note Labels to <strong>Middle C = C4</strong>, then <a href="../">check it live in MidiStudio</a>.</p>
+      </section>
 
       <h2>Check the note in MidiStudio</h2>
       <ol>

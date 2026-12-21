@@ -178,3 +178,12 @@ test("unedit fits a phone and its command list is text, not an image", () => {
   assert.match(html, /<pre class="cli[^"]*" role="region" aria-label="Command reference" tabindex="0">/);
   assert.doesNotMatch(html, /role="img" aria-label="CLI reference"/);
 });
+
+test("front page has an inline favicon and a skip link as the first focusable element", () => {
+  const html = read("index.html");
+  assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="data:image\/svg\+xml,/);
+  const body = html.slice(html.indexOf("<body>"));
+  const firstLink = body.match(/<a [^>]*>/)[0];
+  assert.match(firstLink, /class="skip" href="#apps"/);
+  assert.match(html, /<section id="apps"[^>]*tabindex="-1"/);
+});

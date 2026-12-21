@@ -6,6 +6,7 @@
   <title>Web apps by Akshay Sarode</title>
   <meta name="description" content="MidiStudio, unedit, SitarGuru, TablaGuru and other web apps by Akshay Sarode, each with a short description and a link. For Akshay's profile and companies, see akshaysarode.io." />
   <link rel="canonical" href="https://axysar.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2352e6d4'/%3E%3Cstop offset='1' stop-color='%23ffb067'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23050912'/%3E%3Ccircle cx='16' cy='16' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
   <meta name="google-site-verification" content="WeuuTRm5CKgiVBOmCRJqAh6Q7ZQoCgZGMLleiTm0gZE" />
   <meta property="og:title" content="Web apps by Akshay Sarode" />
   <meta property="og:description" content="MidiStudio, unedit, SitarGuru, TablaGuru and other web apps by Akshay Sarode, each with a short description and a link. For Akshay's profile and companies, see akshaysarode.io." />
@@ -118,6 +119,23 @@
       border-radius: 10px;
     }
 
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 10;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #050912;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .skip:focus {
+      left: 16px;
+    }
+
     .wrap {
       position: relative;
       z-index: 1;
@@ -228,6 +246,10 @@
 
     .apps-section {
       margin-top: 22px;
+    }
+
+    .apps-section:focus {
+      outline: none;
     }
 
     .apps {
@@ -377,6 +399,7 @@
   </style>
 </head>
 <body>
+  <a class="skip" href="#apps">Skip to apps</a>
   <div class="bg-shape bg-a" aria-hidden="true"></div>
   <div class="bg-shape bg-b" aria-hidden="true"></div>
 
@@ -401,7 +424,7 @@
       </div>
     </section>
 
-    <section id="apps" class="apps-section" aria-labelledby="apps-title">
+    <section id="apps" class="apps-section" tabindex="-1" aria-labelledby="apps-title">
       <h2 id="apps-title" class="section-title">Apps on this site</h2>
       <ul class="apps" role="list">
         <li class="card">

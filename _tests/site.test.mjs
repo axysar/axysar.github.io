@@ -187,3 +187,15 @@ test("front page has an inline favicon and a skip link as the first focusable el
   assert.match(firstLink, /class="skip" href="#apps"/);
   assert.match(html, /<section id="apps"[^>]*tabindex="-1"/);
 });
+
+test("front page puts the four apps before guides, each card clickable and in its app's colour", () => {
+  const html = read("index.html");
+  const apps = html.slice(html.indexOf('<section id="apps"'), html.indexOf('<section id="guides"'));
+  const guides = html.slice(html.indexOf('<section id="guides"'), html.indexOf('<section id="contact"'));
+  const titles = section => [...section.matchAll(/<h3 class="name"><a href="([^"]+)">/g)].map(m => m[1]);
+  assert.deepEqual(titles(apps), ["/sitarguru/", "/tablaguru/", "/midistudio/", "/unedit/"]);
+  assert.deepEqual(titles(guides), ["/midistudio/middle-c/", "/candor/privacy/"]);
+  assert.equal((apps.match(/class="card app" style="--accent: #[0-9a-f]{6}"/g) || []).length, 4);
+  assert.match(html, /\.card\.app \.name a::after \{\s*content: "";\s*position: absolute;/);
+  assert.match(html, /\.card\.app \.links \{\s*position: relative;\s*z-index: 1;/);
+});

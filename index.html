@@ -248,6 +248,10 @@
       margin-top: 22px;
     }
 
+    #apps .apps {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    }
+
     .apps-section:focus {
       outline: none;
     }
@@ -279,6 +283,40 @@
     .name a:hover,
     .name a:focus-visible {
       text-decoration: underline;
+    }
+
+    /* The whole card is the app's link: the title link stretches over the card,
+       the secondary links sit above it. */
+    .card.app {
+      position: relative;
+      border-top: 3px solid var(--accent, var(--line));
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card.app:hover {
+      border-color: var(--accent, var(--focus));
+      background: var(--card-strong);
+    }
+
+    .card.app .name a::after {
+      content: "";
+      position: absolute;
+      inset: -3px -1px -1px;
+      border-radius: 18px;
+    }
+
+    .card.app .name a:focus-visible {
+      outline: none;
+    }
+
+    .card.app .name a:focus-visible::after {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .card.app .links {
+      position: relative;
+      z-index: 1;
     }
 
     .links {
@@ -373,7 +411,8 @@
       }
 
       .btn,
-      .btn:hover {
+      .btn:hover,
+      .card.app {
         transition: none;
         transform: none;
       }
@@ -425,24 +464,9 @@
     </section>
 
     <section id="apps" class="apps-section" tabindex="-1" aria-labelledby="apps-title">
-      <h2 id="apps-title" class="section-title">Apps on this site</h2>
+      <h2 id="apps-title" class="section-title">Apps</h2>
       <ul class="apps" role="list">
-        <li class="card">
-          <h3 class="name"><a href="/midistudio/">MidiStudio</a></h3>
-          <p class="meta">Prove what MIDI is really saying</p>
-          <p class="desc">MidiStudio helps producers and sound designers prove what their DAW means by each note, channel, and byte — without fighting MIDI Monitor conventions.</p>
-        </li>
-        <li class="card">
-          <h3 class="name"><a href="/midistudio/middle-c/">Middle C labels and MIDI note 60</a></h3>
-          <p class="meta">MidiStudio guide</p>
-          <p class="desc">Find out why your DAW and MIDI monitor disagree on middle C, then check the note number and channel in MidiStudio.</p>
-        </li>
-        <li class="card">
-          <h3 class="name"><a href="/unedit/">unedit</a></h3>
-          <p class="meta">Don't edit. Unedit.</p>
-          <p class="desc">unedit helps product builders ship scroll-stopping 9:16 reels without opening a video editor. Local-first. MIT.</p>
-        </li>
-        <li class="card">
+        <li class="card app" style="--accent: #6c3bff">
           <h3 class="name"><a href="/sitarguru/">SitarGuru</a></h3>
           <p class="meta">Daily riyaz. Real sur.</p>
           <p class="desc">SitarGuru helps Hindustani students hold sur and taal in daily riyaz — offline, with a real drone and live pitch.</p>
@@ -452,7 +476,7 @@
             <a href="/sitarguru/support.html">Support</a>
           </p>
         </li>
-        <li class="card">
+        <li class="card app" style="--accent: #c85a17">
           <h3 class="name"><a href="/tablaguru/">TablaGuru</a></h3>
           <p class="meta">Pocket Riyaz Studio</p>
           <p class="desc">An offline-first pocket riyaz and tabla practice studio for taal, laya, lehra, and classical compositions.</p>
@@ -461,7 +485,28 @@
             <a href="/tablaguru/support.html">Support</a>
           </p>
         </li>
-        <li class="card">
+        <li class="card app" style="--accent: #7a66ff">
+          <h3 class="name"><a href="/midistudio/">MidiStudio</a></h3>
+          <p class="meta">Prove what MIDI is really saying</p>
+          <p class="desc">MidiStudio helps producers and sound designers prove what their DAW means by each note, channel, and byte — without fighting MIDI Monitor conventions.</p>
+        </li>
+        <li class="card app" style="--accent: #e0421b">
+          <h3 class="name"><a href="/unedit/">unedit</a></h3>
+          <p class="meta">Don't edit. Unedit.</p>
+          <p class="desc">unedit helps product builders ship scroll-stopping 9:16 reels without opening a video editor. Local-first. MIT.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="guides" class="apps-section" aria-labelledby="guides-title">
+      <h2 id="guides-title" class="section-title">Guides and policies</h2>
+      <ul class="apps" role="list">
+        <li class="card app" style="--accent: #7a66ff">
+          <h3 class="name"><a href="/midistudio/middle-c/">Middle C labels and MIDI note 60</a></h3>
+          <p class="meta">MidiStudio guide</p>
+          <p class="desc">Find out why your DAW and MIDI monitor disagree on middle C, then check the note number and channel in MidiStudio.</p>
+        </li>
+        <li class="card app">
           <h3 class="name"><a href="/candor/privacy/">Candor privacy policy</a></h3>
           <p class="meta">Policy</p>
           <p class="desc">How the Candor Chrome extension uses application questions, local profiles, and drafted answers.</p>

@@ -146,3 +146,26 @@ test("MidiStudio drawer is not pinned open by the entry animation on narrow scre
   assert.match(block[1], /animation: none;/, "drawer opts out of surface-in below 920px");
   assert.match(block[1], /transform: translateX\(calc\(-100% - 18px\)\)/, "drawer is hidden off-screen");
 });
+
+// Every same-site href, src and poster in the hand-written pages maps to a file in the repo.
+// Absolute https://axysar.github.io/ links count as same-site. No network.
+const handWrittenPages = ["index.html", "midistudio/index.html", "midistudio/middle-c/index.html", "unedit/index.html",
+  "unedit/studio.html", "sitarguru/marketing/index.html", "sitarguru/privacy.html", "sitarguru/support.html",
+  "tablaguru/privacy.html", "tablaguru/support.html", "candor/privacy/index.html"];
+
+test("hand-written pages have no broken same-site links", () => {
+  const missing = [];
+  let checked = 0;
+  for (const page of handWrittenPages) {
+    for (const m of read(page).matchAll(/\s(?:href|src|poster)="([^"]+)"/g)) {
+      const value = m[1];
+      if (/^(mailto:|tel:|data:|javascript:|#)/.test(value)) continue;
+      const url = new URL(value, new URL(page, "https://axysar.github.io/"));
+      if (url.host !== "axysar.github.io") continue;
+      checked++;
+      if (!existsSync(join(root, fileForPath(url.href)))) missing.push(`${page}: ${value}`);
+    }
+  }
+  assert.deepEqual(missing, []);
+  assert.ok(checked >= 40, `checked ${checked} links`);
+});

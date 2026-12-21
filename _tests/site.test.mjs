@@ -120,3 +120,21 @@ test("hosted pages carry a canonical link and a description", () => {
   }
   assert.match(read("midistudio/index.html"), /<meta name="twitter:card" content="summary">/);
 });
+
+test("sitemap lists every hosted page with a lastmod, and each one exists", () => {
+  const xml = read("sitemap.xml");
+  const locs = [...xml.matchAll(/<loc>https:\/\/axysar\.github\.io(\/[^<]*)<\/loc>/g)].map(m => m[1]);
+  for (const path of ["/", "/midistudio/", "/midistudio/middle-c/", "/unedit/", "/sitarguru/", "/sitarguru/marketing/", "/tablaguru/", "/candor/privacy/"]) {
+    assert.ok(locs.includes(path), `sitemap has ${path}`);
+  }
+  for (const path of locs) assert.ok(existsSync(join(root, fileForPath(path))), `${path} exists`);
+  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, locs.length);
+});
+
+test("llms.txt links only to pages that exist", () => {
+  const text = read("llms.txt");
+  const urls = [...text.matchAll(/https:\/\/axysar\.github\.io(\/[^)\s]*)/g)].map(m => m[1]);
+  assert.ok(urls.length >= 6);
+  for (const path of urls) assert.ok(existsSync(join(root, fileForPath(path))), `${path} exists`);
+  assert.match(text, /https:\/\/akshaysarode\.io\//);
+});

@@ -1,0 +1,17 @@
+# Web apps by Akshay Sarode
+
+> Small web apps and pages hosted on axysar.github.io. For Akshay Sarode's profile and companies, see https://akshaysarode.io/
+
+## Apps
+
+- [MidiStudio](https://axysar.github.io/midistudio/): MidiStudio helps producers and sound designers prove what their DAW means by each note, channel, and byte — without fighting MIDI Monitor conventions.
+- [Middle C labels and MIDI note 60](https://axysar.github.io/midistudio/middle-c/): Find out why your DAW and MIDI monitor disagree on middle C, then check the note number and channel in MidiStudio.
+- [unedit](https://axysar.github.io/unedit/): unedit helps product builders ship scroll-stopping 9:16 reels without opening a video editor. Local-first. MIT.
+- [SitarGuru](https://axysar.github.io/sitarguru/): SitarGuru helps Hindustani students hold sur and taal in daily riyaz — offline, with a real drone and live pitch. Overview page: https://axysar.github.io/sitarguru/marketing/
+- [TablaGuru](https://axysar.github.io/tablaguru/): TablaGuru — an offline-first pocket riyaz and tabla practice studio for taal, laya, lehra, and classical compositions.
+
+## Policies
+
+- [Candor privacy policy](https://axysar.github.io/candor/privacy/): How the Candor Chrome extension uses application questions, local profiles, and drafted answers.
+- [SitarGuru privacy](https://axysar.github.io/sitarguru/privacy.html) and [support](https://axysar.github.io/sitarguru/support.html)
+- [TablaGuru privacy](https://axysar.github.io/tablaguru/privacy.html) and [support](https://axysar.github.io/tablaguru/support.html)

@@ -2,23 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://axysar.github.io/</loc>
-    <lastmod>2026-09-15T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://axysar.github.io/midistudio/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://axysar.github.io/midistudio/middle-c/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://axysar.github.io/unedit/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://axysar.github.io/sitarguru/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://axysar.github.io/sitarguru/marketing/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://axysar.github.io/tablaguru/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://axysar.github.io/candor/privacy/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>

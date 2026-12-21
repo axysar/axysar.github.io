@@ -187,11 +187,11 @@ hr.rule{border:0;border-top:1px solid var(--line)}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;min-width:0}
 .step .n{font:600 .72rem var(--mono);letter-spacing:.14em;color:var(--accent-text)}
 .step h3{font:800 1.2rem var(--sans);letter-spacing:-.02em;margin:12px 0 8px}
 .step p{color:var(--dim);font-size:.92rem;margin-bottom:16px}
-.step code{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font:500 .74rem/1.5 var(--mono);color:var(--ink);overflow-x:auto;white-space:nowrap}
+.step code{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font:500 .74rem/1.5 var(--mono);color:var(--ink);overflow-x:auto;white-space:nowrap;max-width:100%}
 .step code b{color:var(--lime);font-weight:600}
 
 /* designs grid */
@@ -235,7 +235,7 @@ hr.rule{border:0;border-top:1px solid var(--line)}
 .principles li::before{content:"—";color:var(--lime);font-family:var(--mono)}
 
 /* cli strip */
-.cli{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;font:500 .82rem/2 var(--mono);overflow-x:auto;white-space:pre}
+.cli{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;font:500 .82rem/2 var(--mono);overflow-x:auto;white-space:pre;max-width:100%;min-width:0}
 .cli .r{color:var(--lime)}
 .cli .a{color:var(--ink)}
 .cli .s{color:var(--faint)}
@@ -567,13 +567,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 72px;margin-top:0}
     <span class="k">the interface</span>
     <h2>A CLI you already know how to use.</h2>
   </div>
-  <div class="cli rv d1" role="img" aria-label="CLI reference"><span class="r">$ npm run</span> <span class="a">workbench</span>           <span class="s"># local UI — edit + preview</span>
+  <pre class="cli rv d1" role="region" aria-label="Command reference" tabindex="0"><span class="r">$ npm run</span> <span class="a">workbench</span>           <span class="s"># local UI — edit + preview</span>
 <span class="r">$ node record.mjs</span> <span class="a">list</span>              <span class="s"># designs, durations, slots</span>
 <span class="r">$ node record.mjs</span> <span class="a">new my-post hook</span>  <span class="s"># scaffold a project file</span>
 <span class="r">$ node record.mjs</span> <span class="a">preview my-post --watch</span> <span class="s"># live-reload on JSON save</span>
 <span class="r">$ node record.mjs</span> <span class="a">my-post --poster --srt</span> <span class="s"># MP4 + cover + captions</span>
 <span class="r">$ node record.mjs</span> <span class="a">doctor</span>            <span class="s"># node · studio · ffmpeg · chromium</span>
-<span class="r">$ npm</span> <span class="a">run smoke</span>                      <span class="s"># check each design renders</span></div>
+<span class="r">$ npm</span> <span class="a">run smoke</span>                      <span class="s"># check each design renders</span></pre>
 </section>
 
 <section class="band">

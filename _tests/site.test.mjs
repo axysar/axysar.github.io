@@ -169,3 +169,12 @@ test("hand-written pages have no broken same-site links", () => {
   assert.deepEqual(missing, []);
   assert.ok(checked >= 40, `checked ${checked} links`);
 });
+
+test("unedit fits a phone and its command list is text, not an image", () => {
+  const html = read("unedit/index.html");
+  assert.match(html, /\.step\{[^}]*min-width:0/, "grid steps may shrink below their code width");
+  assert.match(html, /\.step code\{[^}]*max-width:100%/);
+  assert.match(html, /\.cli\{[^}]*max-width:100%/);
+  assert.match(html, /<pre class="cli[^"]*" role="region" aria-label="Command reference" tabindex="0">/);
+  assert.doesNotMatch(html, /role="img" aria-label="CLI reference"/);
+});

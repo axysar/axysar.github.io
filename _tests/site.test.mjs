@@ -99,3 +99,24 @@ test("SitarGuru policy pages do not send readers to a private repository", () =>
     assert.doesNotMatch(read(page), /docs\//);
   }
 });
+
+test("front page head describes the app index, with valid CollectionPage JSON-LD", () => {
+  const html = read("index.html");
+  assert.match(html, /<title>Web apps by Akshay Sarode<\/title>/);
+  const block = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(block, "JSON-LD block exists");
+  const data = JSON.parse(block[1]);
+  assert.equal(data["@type"], "CollectionPage");
+  assert.equal(data.author.url, "https://akshaysarode.io/");
+  assert.doesNotMatch(html, /ProfilePage/);
+});
+
+test("hosted pages carry a canonical link and a description", () => {
+  for (const page of ["midistudio/index.html", "sitarguru/marketing/index.html", "sitarguru/privacy.html",
+    "sitarguru/support.html", "tablaguru/privacy.html", "tablaguru/support.html"]) {
+    const html = read(page);
+    assert.match(html, /<link rel="canonical" href="https:\/\/axysar\.github\.io\//, `${page} has a canonical`);
+    assert.match(html, /<meta name="description" content="[^"]+"/, `${page} has a description`);
+  }
+  assert.match(read("midistudio/index.html"), /<meta name="twitter:card" content="summary">/);
+});

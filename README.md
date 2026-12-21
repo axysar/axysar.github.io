@@ -5,7 +5,7 @@ GitHub Pages site for Akshay Sarode.
 Live URL:
 - https://axysar.github.io/
 
-This repository is a **static GitHub Pages user site**. The root is a one-page profile that points to the main website, [akshaysarode.io](https://akshaysarode.io). Under that root, separate folders hold public pages and web builds for several small projects: browser tools, landing pages, privacy and support pages, and compiled Flutter web apps.
+This repository is a **static GitHub Pages user site**. The root page is an index of the web apps hosted here, with one link to the main website, [akshaysarode.io](https://akshaysarode.io), for Akshay's profile and companies. Under that root, separate folders hold public pages and web builds for several small projects: browser tools, landing pages, privacy and support pages, and compiled Flutter web apps.
 
 The repository has no build step, package manifest or CI workflow. Every file is served exactly as committed.
 
@@ -18,7 +18,7 @@ The repository has no build step, package manifest or CI workflow. Every file is
 - [How it is served](#how-it-is-served)
 - [Directory map](#directory-map)
 - [Projects in detail](#projects-in-detail)
-  - [Root profile page](#root-profile-page)
+  - [Root app index](#root-app-index)
   - [MidiStudio](#midistudio--midistudio)
   - [unedit](#unedit--unedit)
   - [SitarGuru](#sitarguru--sitarguru)
@@ -40,7 +40,7 @@ The repository has no build step, package manifest or CI workflow. Every file is
 
 | Path | What it is | Type |
 |---|---|---|
-| `/` | Profile page: robotics, XR and interactive art, with links to the main site, companies and selected work | Hand-written HTML/CSS |
+| `/` | "Web apps by Akshay Sarode": one card per hosted app or page, a link to akshaysarode.io, and contact links | Hand-written HTML/CSS |
 | `/midistudio/` | **MidiStudio**: a local-first browser MIDI studio for checking ports, note labels and raw bytes | Hand-written HTML/CSS/JS |
 | `/midistudio/middle-c/` | Guide: "Why middle C shows up as C3 or C4" | Static article |
 | `/unedit/` | **unedit**: landing page and download for a local tool that turns JSON into 9:16 MP4 reels (v1.2.0, early release) | Static page + release zip |
@@ -72,9 +72,11 @@ The repository has no build step, package manifest or CI workflow. Every file is
 
 ```
 axysar.github.io/
-├── index.html                  # Root profile page (inline CSS, JSON-LD ProfilePage)
+├── index.html                  # Root app index (inline CSS, JSON-LD CollectionPage)
 ├── robots.txt                  # Crawler policy (search and AI-training bots allowed)
-├── sitemap.xml                 # Sitemap for the root and main sub-sites
+├── sitemap.xml                 # Sitemap for every hosted page, with lastmod
+├── llms.txt                    # Plain list of the hosted apps for AI assistants
+├── _tests/site.test.mjs        # Checks for the hand-written pages (node --test; not published)
 ├── googlee6d7a432d6f23fa9.html # Google Search Console verification file
 ├── e6d7a432d6f23fa9.txt        # IndexNow key file (added with the SEO commit)
 ├── README.md
@@ -133,15 +135,14 @@ axysar.github.io/
 
 ## Projects in detail
 
-### Root profile page
+### Root app index
 
 `index.html` is one self-contained page: all CSS is inline, there is no JavaScript apart from a JSON-LD block, and it uses system fonts.
 
-- **Content:** a hero section ("Robotics × XR × Interactive Art"), a "Now" card, a "Companies" card (Anilata AB, YugmaXR, Antaraal Studio), a list of selected work linking to `akshaysarode.io/work/...`, and contact links.
+- **Content:** "Web apps by Akshay Sarode": one card per hosted page (MidiStudio, the middle C guide, unedit, SitarGuru, TablaGuru, the Candor privacy policy), each using that page's own title and description, a line pointing to akshaysarode.io, and contact links.
 - **Navigation** goes to `akshaysarode.io` (Work, Companies, About, Now, Contact).
-- **SEO markup:** a `<link rel="canonical">`, Open Graph and Twitter Card meta tags, a Google site-verification meta tag, and a schema.org `ProfilePage`/`Person` JSON-LD block.
-- **Visual design:** a dark gradient background, two animated blurred "bg-shape" blobs (`@keyframes drift`), cards, and responsive breakpoints at 900 px and 620 px.
-- The root page does **not** link to the sub-projects in this repo. They are reached directly or through `sitemap.xml`.
+- **SEO markup:** a `<link rel="canonical">`, Open Graph and Twitter Card meta tags, a Google site-verification meta tag, and a schema.org `CollectionPage` JSON-LD block (an `ItemList` of the apps, `author` Akshay Sarode with `url` akshaysarode.io).
+- **Visual design:** a dark gradient background, two animated blurred "bg-shape" blobs (`@keyframes drift`), cards, and responsive breakpoints at 900 px and 620 px. Animations and smooth scrolling stop under `prefers-reduced-motion: reduce`.
 
 ### MidiStudio — `/midistudio/`
 
@@ -229,9 +230,10 @@ This folder holds only `preview.png` (added in commit `docs: add Ujex CLI previe
 ## SEO and crawler configuration
 
 - **`robots.txt`** explicitly **allows** search and user-triggered agents: Googlebot, Bingbot, Applebot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User, and `*`. It also allows the training crawlers GPTBot, ClaudeBot and CCBot. It points to the sitemap.
-- **`sitemap.xml`** lists `/`, `/midistudio/`, `/midistudio/middle-c/`, `/unedit/`, `/sitarguru/` and `/tablaguru/`. Only the root has `lastmod`, `changefreq` and `priority`. `/candor/privacy/` and `/sitarguru/marketing/` are not listed.
+- **`sitemap.xml`** lists `/`, `/midistudio/`, `/midistudio/middle-c/`, `/unedit/`, `/sitarguru/`, `/sitarguru/marketing/`, `/tablaguru/` and `/candor/privacy/`, each with a `lastmod` taken from `git log -1 --format=%cs -- <file>`. Update it when a page changes.
+- **`llms.txt`** lists the same apps and policy pages with each page's own description, and points to akshaysarode.io for the person.
 - **Verification and indexing files:** `googlee6d7a432d6f23fa9.html` (Google Search Console) and `e6d7a432d6f23fa9.txt` (an IndexNow key file). Both are public by design.
-- Canonical and Open Graph tags are set on the root, MidiStudio's middle C page, unedit and the Candor page.
+- Canonical links are set on the root, MidiStudio and its middle C page, unedit, the SitarGuru landing and policy pages, the TablaGuru policy pages and the Candor page. Open Graph tags are set where the page has them.
 
 ## Tech stack
 
@@ -253,7 +255,7 @@ The pages load or link to these services. There are no API keys, environment var
 - **jsDelivr CDN:** serves WebMidi.js to MidiStudio.
 - **Google Fonts** (`fonts.googleapis.com` / `fonts.gstatic.com`): MidiStudio, and the font fallbacks referenced by the Flutter runtime.
 - **Google Search Console** and **IndexNow:** site verification and indexing.
-- Outbound links only: akshaysarode.io, yugmaxr.com, LinkedIn, Instagram, X, GitHub, MIDI.org, Apple Developer docs, and the GitHub Privacy Statement.
+- Outbound links only: akshaysarode.io, LinkedIn, Instagram, X, GitHub, MIDI.org, Apple Developer docs, and the GitHub Privacy Statement.
 
 ## Data and storage
 
@@ -275,9 +277,10 @@ python3 -m http.server 8000
 Updating each part:
 
 - **Root, MidiStudio, unedit landing, policy pages:** edit the HTML, CSS or JS directly and commit.
-- **SitarGuru / TablaGuru:** these are build artifacts. Rebuild them in their source repository (`flutter build web`), copy the output into the matching folder, and commit (the history shows commits like "Publish … web release"). Do not hand-edit `main.dart.js`, `flutter_bootstrap.js` or anything under `assets/`.
+- **SitarGuru / TablaGuru:** these are build artifacts. Rebuild them in their source repository with `flutter build web --base-href /sitarguru/` (or `--base-href /tablaguru/`), copy the output into the matching folder, and commit (the history shows commits like "Publish … web release"). Do not hand-edit `main.dart.js`, `flutter_bootstrap.js` or anything under `assets/`.
 - **unedit release:** replace `unedit-1.2.0.zip`, regenerate the `.sha256`, and update the download links and version text in `unedit/index.html`.
-- **Deploy:** push to the default branch. GitHub Pages publishes automatically. There is no CI, test suite or linting in this repo.
+- **Checks:** `node --test _tests/site.test.mjs` (no packages needed) checks links, the base paths, MidiStudio's HTML escaping, metadata, the sitemap and `llms.txt`.
+- **Deploy:** push to the default branch. GitHub Pages publishes automatically. There is no CI.
 
 ## Conventions
 
@@ -289,13 +292,11 @@ Updating each part:
 
 ## Known gaps and risks
 
-- **The Flutter apps may not load at their sub-paths.** `sitarguru/index.html` and `tablaguru/index.html` both contain `<base href="/">`, but the apps are served from `/sitarguru/` and `/tablaguru/`. Relative assets such as `flutter_bootstrap.js` and `main.dart.js` would then resolve to the site root, where they do not exist. Building with `--base-href /sitarguru/` (or `/tablaguru/`) would avoid this. **This has not been tested.**
+- **The release step can break the Flutter apps again.** `sitarguru/index.html` and `tablaguru/index.html` now carry `<base href="/sitarguru/">` and `<base href="/tablaguru/">`. A build made without `--base-href` writes `<base href="/">`, and the apps then fail to load their code at their sub-paths (this happened with the 16 December release). The same release would also overwrite the hand fixes in `sitarguru/marketing/index.html`, `sitarguru/privacy.html` and `sitarguru/support.html` unless they are made in the source repository too.
 - **`sitarguru/_headers` has no effect on GitHub Pages.** Its CSP and other security headers are not applied here. TablaGuru has no `_headers` file.
 - **The repository is large.** The two Flutter builds are about 110 MB of compiled JS, WASM, WAV samples and fonts, and the samples are duplicated between `sitarguru/` and `tablaguru/`. Each release republishes many binary files into git history.
-- **Content outside this repo:** SitarGuru's privacy and support pages refer to `docs/PRIVACY.md` and `docs/TEACHER_KIT.md` "in the repository", meaning the app's source repo. Those files are not here.
-- **Discoverability:** the root page does not link to MidiStudio, unedit, SitarGuru, TablaGuru, Candor or Ujex. The sitemap leaves out `/candor/privacy/` and `/sitarguru/marketing/`, and gives no `lastmod` for the sub-pages.
 - **Third-party runtime dependency:** MidiStudio depends on the jsDelivr CDN with no Subresource Integrity (`integrity`) attribute.
-- **No automated checks:** there are no tests, no link checker and no HTML validation in this repo.
+- **Few automated checks:** `_tests/site.test.mjs` covers the hand-written pages only; nothing runs it automatically and there is no HTML validation.
 
 ## Licenses
 

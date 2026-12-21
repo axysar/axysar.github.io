@@ -237,3 +237,25 @@ test("front page hero leads with practise buttons and makes no offline promise",
   // The shipped Flutter builds have no working service worker yet (phase 2), so no offline claim here.
   assert.doesNotMatch(hero, /offline/i);
 });
+
+test("front page badges repeat only what each app's own pages say", () => {
+  const html = read("index.html");
+  const text = page => read(page).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  // badge -> [page, phrase that page states]
+  const sources = {
+    sitarguru: { "No account": ["sitarguru/privacy.html", /no accounts/i], "No cloud sync": ["sitarguru/privacy.html", /no cloud sync/i] },
+    tablaguru: { "No account": ["tablaguru/support.html", /needs no account/i],
+      "Practice data stays on your device": ["tablaguru/support.html", /practice data stays on your device/i] },
+    midistudio: { "No account": ["midistudio/index.html", /No account/], "Local-first": ["midistudio/index.html", /Local-first/],
+      "Chrome or Edge": ["midistudio/middle-c/index.html", /in Chrome or Edge/] },
+    unedit: { "v1.2.0": ["unedit/index.html", /v1\.2\.0/], "MIT": ["unedit/index.html", /\bMIT\b/],
+      "Offline": ["unedit/index.html", /offline, on your machine/], "No account": ["unedit/index.html", /no accounts/] },
+  };
+  for (const [slug, expected] of Object.entries(sources)) {
+    const card = html.match(new RegExp(`<a href="/${slug}/">[\\s\\S]*?<ul class="badges"[^>]*>(.*?)</ul>`));
+    assert.ok(card, `${slug} has badges`);
+    const badges = [...card[1].matchAll(/<li>([^<]+)<\/li>/g)].map(m => m[1]);
+    assert.deepEqual(badges.sort(), Object.keys(expected).sort(), `${slug} badges`);
+    for (const [badge, [page, phrase]] of Object.entries(expected)) assert.match(text(page), phrase, `${slug} "${badge}" is stated in ${page}`);
+  }
+});

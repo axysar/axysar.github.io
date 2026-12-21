@@ -344,6 +344,25 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
+    .badges {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badges li {
+      padding: 2px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #dbe4f7;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
     .card.app .links {
       position: relative;
       z-index: 1;
@@ -516,6 +535,7 @@
             <h3 class="name"><a href="/sitarguru/">SitarGuru</a></h3>
             <p class="meta">Daily riyaz. Real sur.</p>
             <p class="desc">SitarGuru helps Hindustani students hold sur and taal in daily riyaz — offline, with a real drone and live pitch.</p>
+            <ul class="badges" role="list" aria-label="Facts"><li>No account</li><li>No cloud sync</li></ul>
             <p class="links">
               <a href="/sitarguru/marketing/">About SitarGuru</a>
               <a href="/sitarguru/privacy.html">Privacy</a>
@@ -529,6 +549,7 @@
             <h3 class="name"><a href="/tablaguru/">TablaGuru</a></h3>
             <p class="meta">Pocket Riyaz Studio</p>
             <p class="desc">An offline-first pocket riyaz and tabla practice studio for taal, laya, lehra, and classical compositions.</p>
+            <ul class="badges" role="list" aria-label="Facts"><li>No account</li><li>Practice data stays on your device</li></ul>
             <p class="links">
               <a href="/tablaguru/privacy.html">Privacy</a>
               <a href="/tablaguru/support.html">Support</a>
@@ -541,6 +562,7 @@
             <h3 class="name"><a href="/midistudio/">MidiStudio</a></h3>
             <p class="meta">Prove what MIDI is really saying</p>
             <p class="desc">MidiStudio helps producers and sound designers prove what their DAW means by each note, channel, and byte — without fighting MIDI Monitor conventions.</p>
+            <ul class="badges" role="list" aria-label="Facts"><li>No account</li><li>Local-first</li><li>Chrome or Edge</li></ul>
           </div>
           <img class="shot" src="/assets/apps/midistudio.webp" width="390" height="844" loading="lazy" decoding="async" alt="MidiStudio on a phone: “Know what your DAW means by C4” with Connect MIDI and Calibrate &amp; Verify buttons." />
         </li>
@@ -549,6 +571,7 @@
             <h3 class="name"><a href="/unedit/">unedit</a></h3>
             <p class="meta">Don't edit. Unedit.</p>
             <p class="desc">unedit helps product builders ship scroll-stopping 9:16 reels without opening a video editor. Local-first. MIT.</p>
+            <ul class="badges" role="list" aria-label="Facts"><li>v1.2.0</li><li>MIT</li><li>Offline</li><li>No account</li></ul>
           </div>
           <img class="shot" src="/assets/apps/unedit.webp" width="390" height="844" loading="lazy" decoding="async" alt="unedit's page on a phone: “Don't edit. Unedit.” and a Download unedit 1.2.0 button." />
         </li>

@@ -138,3 +138,11 @@ test("llms.txt links only to pages that exist", () => {
   for (const path of urls) assert.ok(existsSync(join(root, fileForPath(path))), `${path} exists`);
   assert.match(text, /https:\/\/akshaysarode\.io\//);
 });
+
+test("MidiStudio drawer is not pinned open by the entry animation on narrow screens", () => {
+  const css = read("midistudio/styles.css");
+  const block = css.match(/@media \(max-width: 920px\) \{[\s\S]*?\n  \.app-sidebar \{([\s\S]*?)\n  \}/);
+  assert.ok(block, "narrow-screen .app-sidebar rule exists");
+  assert.match(block[1], /animation: none;/, "drawer opts out of surface-in below 920px");
+  assert.match(block[1], /transform: translateX\(calc\(-100% - 18px\)\)/, "drawer is hidden off-screen");
+});

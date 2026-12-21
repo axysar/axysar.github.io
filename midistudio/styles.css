@@ -1581,6 +1581,9 @@ code {
     min-height: auto;
     z-index: 30;
     overflow-y: auto;
+    /* The shared surface-in animation (fill mode both) would keep its own transform
+       and pin the drawer open, so the drawer does not use it on narrow screens. */
+    animation: none;
     transform: translateX(calc(-100% - 18px));
     transition: transform 220ms ease;
   }

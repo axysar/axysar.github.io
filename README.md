@@ -87,7 +87,8 @@ axysar.github.io/
 ├── midistudio/                 # MidiStudio: browser MIDI studio
 │   ├── index.html              # App shell: Overview, Routing, Composer, Dashboard, Timeline views
 │   ├── app.js                  # ~2.9k lines, all app logic (Web MIDI via WebMidi.js)
-│   ├── styles.css              # ~1.8k lines
+│   ├── styles.css              # ~1.9k lines
+│   ├── fonts/, vendor/         # Outfit, IBM Plex Mono and WebMidi.js, each with its licence
 │   ├── favicon.svg
 │   ├── LICENSE                 # MIT
 │   └── middle-c/index.html     # Middle C / MIDI note 60 explainer
@@ -166,7 +167,7 @@ MidiStudio is a local-first browser MIDI studio. It is built for one situation: 
 - **Phone layout:** below 920 px the sidebar becomes a drawer opened by the Menu button. The sidebar's entry animation is turned off inside that media query, because its `fill-mode: both` would otherwise pin the drawer open over the page (fixed December 2026, and covered by a test).
 - **Persistence:** settings and dashboard layout are stored in `localStorage` under the key `midistudio-workstation-v1`. It also migrates the older key `midisim-workstation-v1`. Up to 180 timeline events are kept in memory (`MAX_EVENTS`).
 - **Companion article:** `middle-c/index.html` opens with a no-JavaScript "Quick answer" box (pick C3 or C4 to see that it is MIDI note 60 and which MidiStudio Note Labels option to choose). It explains that middle C is MIDI note 60 (`0x3C`), why DAWs label it differently, and how to check this in MidiStudio. It links to the MIDI.org message summary and Apple's documentation.
-- **Fonts:** IBM Plex Mono and Outfit, from Google Fonts.
+- **Fonts:** IBM Plex Mono and Outfit, served from `midistudio/fonts/`.
 
 ### unedit — `/unedit/`
 
@@ -247,19 +248,18 @@ This folder holds only `preview.png` (added in commit `docs: add Ujex CLI previe
 |---|---|
 | Hosting | GitHub Pages (static, no build) |
 | Root, MidiStudio, unedit landing, policy pages | Hand-written HTML5, CSS and vanilla JavaScript |
-| MIDI | Web MIDI API via **WebMidi.js 3.1.16** (CDN) |
+| MIDI | Web MIDI API via **WebMidi.js 3.1.16** (in `midistudio/vendor/`) |
 | Audio (TablaGuru web) | Web Audio API, `getUserMedia`, `AnalyserNode` |
 | SitarGuru / TablaGuru | **Flutter web** (dart2js, CanvasKit renderer), PWA manifest and service worker; Flutter packages visible in assets: `surlaya_audio`, `record_web`, `cupertino_icons` |
 | unedit (in the zip) | Node.js ≥ 22.13, pnpm 11.1.1, Playwright (Chromium), ffmpeg, as stated on the landing page |
-| Fonts | System fonts (root); Google Fonts IBM Plex Mono and Outfit (MidiStudio); bundled Inter, JetBrains Mono, Playfair Display, Tiro Devanagari Hindi, Cinzel and Manrope (Flutter apps and unedit, OFL) |
+| Fonts | System fonts (root); bundled IBM Plex Mono and Outfit (MidiStudio); bundled Inter, JetBrains Mono, Playfair Display, Tiro Devanagari Hindi, Cinzel and Manrope (Flutter apps and unedit, OFL) |
 
 ## External services referenced
 
 The pages load or link to these services. There are no API keys, environment variables or backend endpoints in this repo.
 
 - **GitHub Pages:** hosting.
-- **jsDelivr CDN:** serves WebMidi.js to MidiStudio.
-- **Google Fonts** (`fonts.googleapis.com` / `fonts.gstatic.com`): MidiStudio, and the font fallbacks referenced by the Flutter runtime.
+- **Google Fonts** (`fonts.gstatic.com`): only the font fallbacks referenced by the Flutter runtime of the two music apps.
 - **Google Search Console** and **IndexNow:** site verification and indexing.
 - Outbound links only: akshaysarode.io, LinkedIn, Instagram, X, GitHub, MIDI.org, Apple Developer docs, and the GitHub Privacy Statement.
 

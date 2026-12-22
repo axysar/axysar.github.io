@@ -40,7 +40,7 @@ The repository has no build step, package manifest or CI workflow. Every file is
 
 | Path | What it is | Type |
 |---|---|---|
-| `/` | "Web apps by Akshay Sarode": one card per hosted app or page, a link to akshaysarode.io, and contact links | Hand-written HTML/CSS |
+| `/` | "Web apps by Akshay Sarode": practise buttons for SitarGuru and TablaGuru, one card per app (with a phone shot and fact badges), then guides and policies, a link to akshaysarode.io, and contact links | Hand-written HTML/CSS |
 | `/midistudio/` | **MidiStudio**: a local-first browser MIDI studio for checking ports, note labels and raw bytes | Hand-written HTML/CSS/JS |
 | `/midistudio/middle-c/` | Guide: "Why middle C shows up as C3 or C4" | Static article |
 | `/unedit/` | **unedit**: landing page and download for a local tool that turns JSON into 9:16 MP4 reels (v1.2.0, early release) | Static page + release zip |
@@ -77,6 +77,9 @@ axysar.github.io/
 ├── sitemap.xml                 # Sitemap for every hosted page, with lastmod
 ├── llms.txt                    # Plain list of the hosted apps for AI assistants
 ├── _tests/site.test.mjs        # Checks for the hand-written pages (node --test; not published)
+├── assets/
+│   ├── apps/*.webp             # 390 × 844 first-screen shots of each app for the front page cards (each under 40 KB)
+│   └── share/*.jpg             # 1200 × 630 share images: home, midistudio, sitarguru (each under 200 KB)
 ├── googlee6d7a432d6f23fa9.html # Google Search Console verification file
 ├── e6d7a432d6f23fa9.txt        # IndexNow key file (added with the SEO commit)
 ├── README.md
@@ -139,9 +142,10 @@ axysar.github.io/
 
 `index.html` is one self-contained page: all CSS is inline, there is no JavaScript apart from a JSON-LD block, and it uses system fonts.
 
-- **Content:** "Web apps by Akshay Sarode": one card per hosted page (MidiStudio, the middle C guide, unedit, SitarGuru, TablaGuru, the Candor privacy policy), each using that page's own title and description, a line pointing to akshaysarode.io, and contact links.
+- **Content:** "Web apps by Akshay Sarode". The hero has "Practise sitar" and "Practise tabla" buttons and an "Add to Home Screen" hint. It deliberately makes no "works offline" promise, because the current Flutter builds do not back it (see [Known gaps and risks](#known-gaps-and-risks)). Below it, "Apps" (SitarGuru, TablaGuru, MidiStudio, unedit) and then "Guides and policies" (the middle C guide, the Candor privacy policy). Each card uses that page's own title and description, a top accent in the app's own colour, and a whole-card link. App cards also show a phone shot from `assets/apps/` and small fact badges. Every badge repeats a phrase from that app's own pages, and a test checks this.
+- **Accessibility:** a "Skip to apps" link is the first focusable element, and an inline SVG favicon avoids the `/favicon.ico` 404.
 - **Navigation** goes to `akshaysarode.io` (Work, Companies, About, Now, Contact).
-- **SEO markup:** a `<link rel="canonical">`, Open Graph and Twitter Card meta tags, a Google site-verification meta tag, and a schema.org `CollectionPage` JSON-LD block (an `ItemList` of the apps, `author` Akshay Sarode with `url` akshaysarode.io).
+- **SEO markup:** a `<link rel="canonical">`, Open Graph and Twitter Card meta tags (with `assets/share/home.jpg`), a Google site-verification meta tag, and a schema.org `CollectionPage` JSON-LD block. Its `ItemList` follows the card order. The four apps are `SoftwareApplication` items with `applicationCategory`, a description, and `operatingSystem: "Web"` for the browser apps. unedit is a local Node tool, so it gets `softwareRequirements`, `softwareVersion` and `downloadUrl` instead. There are no `offers` or ratings, because no price or rating is stated anywhere. `author` is Akshay Sarode, with `url` akshaysarode.io.
 - **Visual design:** a dark gradient background, two animated blurred "bg-shape" blobs (`@keyframes drift`), cards, and responsive breakpoints at 900 px and 620 px. Animations and smooth scrolling stop under `prefers-reduced-motion: reduce`.
 
 ### MidiStudio — `/midistudio/`
@@ -159,8 +163,9 @@ MidiStudio is a local-first browser MIDI studio. It is built for one situation: 
   5. **Timeline:** live incoming and outgoing MIDI traffic, filtered by direction and type (Note On/Off, CC, Program Change, Pitch Bend, aftertouch, SysEx, Clock, transport and more) or by search. It can **Export Filtered** to a TSV file.
 - **Compatibility presets** (`COMPATIBILITY_PRESETS`): middle C labelled as C3, C4 or C5 or with a custom octave offset; channels shown as 1–16 or 0–15; bytes shown as hex or decimal.
 - **Safety:** a **Panic** button (`P`) and an option to treat a velocity-0 Note On as a Note Off.
+- **Phone layout:** below 920 px the sidebar becomes a drawer opened by the Menu button. The sidebar's entry animation is turned off inside that media query, because its `fill-mode: both` would otherwise pin the drawer open over the page (fixed December 2026, and covered by a test).
 - **Persistence:** settings and dashboard layout are stored in `localStorage` under the key `midistudio-workstation-v1`. It also migrates the older key `midisim-workstation-v1`. Up to 180 timeline events are kept in memory (`MAX_EVENTS`).
-- **Companion article:** `middle-c/index.html` explains that middle C is MIDI note 60 (`0x3C`), why DAWs label it differently, and how to check this in MidiStudio. It links to the MIDI.org message summary and Apple's documentation.
+- **Companion article:** `middle-c/index.html` opens with a no-JavaScript "Quick answer" box (pick C3 or C4 to see that it is MIDI note 60 and which MidiStudio Note Labels option to choose). It explains that middle C is MIDI note 60 (`0x3C`), why DAWs label it differently, and how to check this in MidiStudio. It links to the MIDI.org message summary and Apple's documentation.
 - **Fonts:** IBM Plex Mono and Outfit, from Google Fonts.
 
 ### unedit — `/unedit/`
@@ -230,10 +235,11 @@ This folder holds only `preview.png` (added in commit `docs: add Ujex CLI previe
 ## SEO and crawler configuration
 
 - **`robots.txt`** explicitly **allows** search and user-triggered agents: Googlebot, Bingbot, Applebot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User, and `*`. It also allows the training crawlers GPTBot, ClaudeBot and CCBot. It points to the sitemap.
-- **`sitemap.xml`** lists `/`, `/midistudio/`, `/midistudio/middle-c/`, `/unedit/`, `/sitarguru/`, `/sitarguru/marketing/`, `/tablaguru/` and `/candor/privacy/`, each with a `lastmod` taken from `git log -1 --format=%cs -- <file>`. Update it when a page changes.
+- **`sitemap.xml`** lists `/`, `/midistudio/`, `/midistudio/middle-c/`, `/unedit/`, `/sitarguru/`, `/sitarguru/marketing/`, `/tablaguru/`, `/candor/privacy/` and the SitarGuru and TablaGuru `privacy.html` and `support.html` pages. Each has a `lastmod` taken from `git log -1 --format=%cs -- <file>`. Update it when a page changes: a test fails when a `lastmod` is older than the page's last commit.
 - **`llms.txt`** lists the same apps and policy pages with each page's own description, and points to akshaysarode.io for the person.
 - **Verification and indexing files:** `googlee6d7a432d6f23fa9.html` (Google Search Console) and `e6d7a432d6f23fa9.txt` (an IndexNow key file). Both are public by design.
-- Canonical links are set on the root, MidiStudio and its middle C page, unedit, the SitarGuru landing and policy pages, the TablaGuru policy pages and the Candor page. Open Graph tags are set where the page has them.
+- Canonical links are set on the root, MidiStudio and its middle C page, unedit, the SitarGuru landing and policy pages, the TablaGuru policy pages and the Candor page. Open Graph tags are set where the page has them. Share images (`og:image`, `summary_large_image`) are set on the root, MidiStudio, the SitarGuru landing page and unedit.
+- **Not measured yet:** there is no analytics beacon. A Cloudflare Web Analytics site for axysar.github.io is an owner to-do. Once it exists, the beacon goes into the hand-written pages, with a note in each privacy page.
 
 ## Tech stack
 
@@ -279,7 +285,16 @@ Updating each part:
 - **Root, MidiStudio, unedit landing, policy pages:** edit the HTML, CSS or JS directly and commit.
 - **SitarGuru / TablaGuru:** these are build artifacts. Rebuild them in their source repository with `flutter build web --base-href /sitarguru/` (or `--base-href /tablaguru/`), copy the output into the matching folder, and commit (the history shows commits like "Publish … web release"). Do not hand-edit `main.dart.js`, `flutter_bootstrap.js` or anything under `assets/`.
 - **unedit release:** replace `unedit-1.2.0.zip`, regenerate the `.sha256`, and update the download links and version text in `unedit/index.html`.
-- **Checks:** `node --test _tests/site.test.mjs` (no packages needed) checks links, the base paths, MidiStudio's HTML escaping, metadata, the sitemap and `llms.txt`.
+- **Checks:** `node --test _tests/site.test.mjs` (Node 18 or newer, no packages needed). It runs 24 tests, all passing on 22 December 2026. They check:
+  - every same-site `href`/`src` in the hand-written pages resolves to a file (no network);
+  - the Flutter base paths;
+  - MidiStudio's HTML escaping and the phone drawer fix;
+  - unedit's phone width;
+  - the front page: skip link, favicon, card order, badges, app shots and share images;
+  - the front page JSON-LD;
+  - the middle C answer box;
+  - the sitemap (including `lastmod` freshness) and `llms.txt`.
+- **Front page pictures:** if an app's first screen changes, re-take its shot in a headless Chrome at 390 × 844 and save it as WebP (about quality 72, under 40 KB) in `assets/apps/`. The share images in `assets/share/` are 1200 × 630 JPEGs under 200 KB.
 - **Deploy:** push to the default branch. GitHub Pages publishes automatically. There is no CI.
 
 ## Conventions
@@ -296,7 +311,8 @@ Updating each part:
 - **`sitarguru/_headers` has no effect on GitHub Pages.** Its CSP and other security headers are not applied here. TablaGuru has no `_headers` file.
 - **The repository is large.** The two Flutter builds are about 110 MB of compiled JS, WASM, WAV samples and fonts, and the samples are duplicated between `sitarguru/` and `tablaguru/`. Each release republishes many binary files into git history.
 - **Third-party runtime dependency:** MidiStudio depends on the jsDelivr CDN with no Subresource Integrity (`integrity`) attribute.
-- **Few automated checks:** `_tests/site.test.mjs` covers the hand-written pages only; nothing runs it automatically and there is no HTML validation.
+- **Few automated checks:** `_tests/site.test.mjs` covers the hand-written pages only. Nothing runs it automatically (GitHub Actions stays off on purpose), so run it before every push. There is no HTML validation.
+- **Offline is not yet true on first load for the Flutter apps.** Both builds ship Flutter's self-unregistering service worker and do not load CanvasKit locally (`useLocalCanvasKit`), so the front page makes no offline promise. The fix belongs in the SurLaya build.
 
 ## Licenses
 

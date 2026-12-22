@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
+import { execFileSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = path => readFileSync(join(root, path), "utf8");
@@ -155,6 +156,22 @@ test("sitemap lists every hosted page with a lastmod, and each one exists", () =
   }
   for (const path of locs) assert.ok(existsSync(join(root, fileForPath(path))), `${path} exists`);
   assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, locs.length);
+});
+
+test("sitemap lastmod is not older than the page's last commit", t => {
+  let gitDate;
+  try {
+    execFileSync("git", ["-C", root, "rev-parse", "--git-dir"], { stdio: "ignore" });
+    gitDate = file => execFileSync("git", ["-C", root, "log", "-1", "--format=%cs", "--", file], { encoding: "utf8" }).trim();
+  } catch {
+    t.skip("git is not available");
+    return;
+  }
+  const xml = read("sitemap.xml");
+  for (const [, path, lastmod] of xml.matchAll(/<loc>https:\/\/axysar\.github\.io(\/[^<]*)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) {
+    const committed = gitDate(fileForPath(path));
+    if (committed) assert.ok(lastmod >= committed, `${path}: lastmod ${lastmod} is older than its last commit ${committed}`);
+  }
 });
 
 test("llms.txt links only to pages that exist", () => {

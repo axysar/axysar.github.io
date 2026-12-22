@@ -101,7 +101,8 @@ nav{position:sticky;top:0;z-index:50;background:rgba(245,241,232,.86);backdrop-f
 .gh-btn:hover{border-color:var(--lime)}
 
 /* ————— hero ————— */
-.hero{padding:84px 0 60px;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.hero{padding-top:84px;padding-bottom:60px;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.hero>*{min-width:0}
 .hero .kicker{margin-bottom:26px;display:inline-flex;gap:10px;align-items:center}
 .hero .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 2.4s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
@@ -166,6 +167,7 @@ hr.rule{border:0;border-top:1px solid var(--line)}
 
 /* pipeline */
 .pipe{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch}
+.pipe>*{min-width:0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .card .head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font:600 .7rem var(--mono);letter-spacing:.1em;color:var(--faint)}
 .card .head .chip{color:var(--accent-text)}
@@ -310,6 +312,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 72px;margin-top:0}
   .nav-links{gap:14px}
   .nav-links a{font-size:.72rem;letter-spacing:.03em}
   .gh-btn{padding:8px 10px}
+  .pipe-mid{flex-wrap:wrap}
+}
+@media(max-width:350px){
+  .nav-in{padding:0 16px}
+  .nav-links{gap:10px}
+  .gh-btn{padding:8px;white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s !important;animation-delay:0s !important;transition-duration:.001s !important}

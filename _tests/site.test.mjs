@@ -111,6 +111,32 @@ test("front page head describes the app index, with valid CollectionPage JSON-LD
   assert.doesNotMatch(html, /ProfilePage/);
 });
 
+test("front page JSON-LD describes the four apps as SoftwareApplication, in page order, with no price or rating", () => {
+  const html = read("index.html");
+  const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const items = data.mainEntity.itemListElement;
+  assert.deepEqual(items.map(i => i.position), items.map((_, n) => n + 1));
+  const apps = items.filter(i => i.item).map(i => i.item);
+  assert.deepEqual(apps.map(a => a.name), ["SitarGuru", "TablaGuru", "MidiStudio", "unedit"]);
+  const cardOrder = [...html.matchAll(/<h3 class="name"><a href="([^"]+)">/g)].map(m => m[1]).slice(0, 4);
+  assert.deepEqual(apps.map(a => new URL(a.url).pathname), cardOrder, "same order as the cards");
+  for (const app of apps) {
+    assert.equal(app["@type"], "SoftwareApplication");
+    assert.ok(app.applicationCategory && app.description, `${app.name} has a category and description`);
+    assert.ok(existsSync(join(root, fileForPath(new URL(app.url).pathname))), `${app.name} url exists`);
+    for (const key of ["offers", "aggregateRating", "review"]) assert.ok(!(key in app), `${app.name} has no ${key}`);
+    assert.doesNotMatch(app.description, /offline/i, "no offline promise (see phase 4)");
+  }
+  for (const name of ["SitarGuru", "TablaGuru", "MidiStudio"]) assert.equal(apps.find(a => a.name === name).operatingSystem, "Web");
+  for (const name of ["SitarGuru", "TablaGuru"]) {
+    const version = JSON.parse(read(`${name.toLowerCase()}/version.json`)).version;
+    assert.equal(apps.find(a => a.name === name).softwareVersion, version, `${name} version matches version.json`);
+  }
+  const unedit = apps.find(a => a.name === "unedit");
+  assert.ok(existsSync(join(root, new URL(unedit.downloadUrl).pathname.slice(1))), "unedit download exists");
+  assert.match(read("unedit/index.html"), new RegExp(`unedit-${unedit.softwareVersion.replaceAll(".", "\\.")}\\.zip`));
+});
+
 test("hosted pages carry a canonical link and a description", () => {
   for (const page of ["midistudio/index.html", "sitarguru/marketing/index.html", "sitarguru/privacy.html",
     "sitarguru/support.html", "tablaguru/privacy.html", "tablaguru/support.html"]) {

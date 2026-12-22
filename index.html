@@ -36,11 +36,27 @@
     "mainEntity": {
       "@type": "ItemList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "MidiStudio", "url": "https://axysar.github.io/midistudio/" },
-        { "@type": "ListItem", "position": 2, "name": "Middle C labels and MIDI note 60", "url": "https://axysar.github.io/midistudio/middle-c/" },
-        { "@type": "ListItem", "position": 3, "name": "unedit", "url": "https://axysar.github.io/unedit/" },
-        { "@type": "ListItem", "position": 4, "name": "SitarGuru", "url": "https://axysar.github.io/sitarguru/" },
-        { "@type": "ListItem", "position": 5, "name": "TablaGuru", "url": "https://axysar.github.io/tablaguru/" },
+        { "@type": "ListItem", "position": 1, "item": {
+          "@type": "SoftwareApplication", "name": "SitarGuru", "url": "https://axysar.github.io/sitarguru/",
+          "description": "SitarGuru helps Hindustani students hold sur and taal in daily riyaz, with a real drone and live pitch.",
+          "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "softwareVersion": "1.0.0" } },
+        { "@type": "ListItem", "position": 2, "item": {
+          "@type": "SoftwareApplication", "name": "TablaGuru", "url": "https://axysar.github.io/tablaguru/",
+          "description": "A pocket riyaz and tabla practice studio for taal, laya, lehra, and classical compositions.",
+          "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "softwareVersion": "1.0.0" } },
+        { "@type": "ListItem", "position": 3, "item": {
+          "@type": "SoftwareApplication", "name": "MidiStudio", "url": "https://axysar.github.io/midistudio/",
+          "description": "MidiStudio helps producers and sound designers prove what their DAW means by each note, channel, and byte.",
+          "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "browserRequirements": "Chrome or Edge (Web MIDI)",
+          "license": "https://opensource.org/licenses/MIT" } },
+        { "@type": "ListItem", "position": 4, "item": {
+          "@type": "SoftwareApplication", "name": "unedit", "url": "https://axysar.github.io/unedit/",
+          "description": "unedit helps product builders ship scroll-stopping 9:16 reels without opening a video editor. Local-first. MIT.",
+          "applicationCategory": "MultimediaApplication", "softwareVersion": "1.2.0",
+          "softwareRequirements": "Node.js 22.13 or newer, pnpm 11.1.1, ffmpeg",
+          "downloadUrl": "https://axysar.github.io/unedit/unedit-1.2.0.zip",
+          "license": "https://opensource.org/licenses/MIT" } },
+        { "@type": "ListItem", "position": 5, "name": "Middle C labels and MIDI note 60", "url": "https://axysar.github.io/midistudio/middle-c/" },
         { "@type": "ListItem", "position": 6, "name": "Candor privacy policy", "url": "https://axysar.github.io/candor/privacy/" }
       ]
     }

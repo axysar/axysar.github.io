@@ -140,13 +140,13 @@ axysar.github.io/
 
 ### Root app index
 
-`index.html` is one self-contained page: all CSS is inline, there is no JavaScript apart from a JSON-LD block, and it uses system fonts.
+`index.html` is one self-contained page: all CSS is inline, the only JavaScript is one line that fills in the year in the footer (plus a JSON-LD data block), and it uses system fonts.
 
-- **Content:** "Web apps by Akshay Sarode". The hero has "Practise sitar" and "Practise tabla" buttons and an "Add to Home Screen" hint. It deliberately makes no "works offline" promise, because the current Flutter builds do not back it (see [Known gaps and risks](#known-gaps-and-risks)). Below it, "Apps" (SitarGuru, TablaGuru, MidiStudio, unedit) and then "Guides and policies" (the middle C guide, the Candor privacy policy). Each card uses that page's own title and description, a top accent in the app's own colour, and a whole-card link. App cards also show a phone shot from `assets/apps/` and small fact badges. Every badge repeats a phrase from that app's own pages, and a test checks this.
+- **Content:** "Web apps by Akshay Sarode". The hero has "Practise sitar" and "Practise tabla" buttons and an "Add to Home Screen" hint. Neither the hero, the two music app cards nor `llms.txt` says the music apps work offline, because the current Flutter builds do not back it: with the browser cache cleared, neither app opens without a network (checked on 22 December 2026) (see [Known gaps and risks](#known-gaps-and-risks)). Below it, "Apps" (SitarGuru, TablaGuru, MidiStudio, unedit) and then "Guides and policies" (the middle C guide, the Candor privacy policy). Each card uses that page's own title and description, a top accent in the app's own colour, and a whole-card link. App cards also show a phone shot from `assets/apps/` and small fact badges. Every badge repeats a phrase from that app's own pages, and a test checks this.
 - **Accessibility:** a "Skip to apps" link is the first focusable element, and an inline SVG favicon avoids the `/favicon.ico` 404.
-- **Navigation** goes to `akshaysarode.io` (Work, Companies, About, Now, Contact).
+- **Navigation:** Apps, Contact, and one link to `akshaysarode.io`.
 - **SEO markup:** a `<link rel="canonical">`, Open Graph and Twitter Card meta tags (with `assets/share/home.jpg`), a Google site-verification meta tag, and a schema.org `CollectionPage` JSON-LD block. Its `ItemList` follows the card order. The four apps are `SoftwareApplication` items with `applicationCategory`, a description, and `operatingSystem: "Web"` for the browser apps. unedit is a local Node tool, so it gets `softwareRequirements`, `softwareVersion` and `downloadUrl` instead. There are no `offers` or ratings, because no price or rating is stated anywhere. `author` is Akshay Sarode, with `url` akshaysarode.io.
-- **Visual design:** a dark gradient background, two animated blurred "bg-shape" blobs (`@keyframes drift`), cards, and responsive breakpoints at 900 px and 620 px. Animations and smooth scrolling stop under `prefers-reduced-motion: reduce`.
+- **Visual design:** a dark gradient background, two animated blurred "bg-shape" blobs (`@keyframes drift`), cards, and responsive breakpoints at 620 px and 420 px. Animations and smooth scrolling stop under `prefers-reduced-motion: reduce`.
 
 ### MidiStudio — `/midistudio/`
 
@@ -154,7 +154,7 @@ axysar.github.io/
 
 MidiStudio is a local-first browser MIDI studio. It is built for one situation: a MIDI monitor says C3, the DAW says C4, and you need to know which is right.
 
-- **Runtime:** plain JavaScript (`app.js`), with [WebMidi.js](https://webmidijs.org/) **3.1.16** loaded from the jsDelivr CDN (`webmidi.iife.js`). The UI says to use Chromium browsers (Chrome or Edge) for Web MIDI support.
+- **Runtime:** plain JavaScript (`app.js`), with [WebMidi.js](https://webmidijs.org/) **3.1.16** served from `midistudio/vendor/` (Apache 2.0, unchanged from the npm package). Its two fonts, Outfit and IBM Plex Mono (SIL OFL 1.1), are in `midistudio/fonts/`. The page asks no other site for anything. The UI says to use Chromium browsers (Chrome or Edge) for Web MIDI support.
 - **Views** (`APP_VIEWS`, keyboard shortcuts `1`–`5`):
   1. **Overview:** connect MIDI and see a "Studio Readiness" checklist and the next step.
   2. **Routing:** the connection hub (output and watched inputs, optional SysEx), compatibility calibration, and the Input Verifier ("Learn Next Note").
@@ -285,11 +285,12 @@ Updating each part:
 - **Root, MidiStudio, unedit landing, policy pages:** edit the HTML, CSS or JS directly and commit.
 - **SitarGuru / TablaGuru:** these are build artifacts. Rebuild them in their source repository with `flutter build web --base-href /sitarguru/` (or `--base-href /tablaguru/`), copy the output into the matching folder, and commit (the history shows commits like "Publish … web release"). Do not hand-edit `main.dart.js`, `flutter_bootstrap.js` or anything under `assets/`.
 - **unedit release:** replace `unedit-1.2.0.zip`, regenerate the `.sha256`, and update the download links and version text in `unedit/index.html`.
-- **Checks:** `node --test _tests/site.test.mjs` (Node 18 or newer, no packages needed). It runs 24 tests, all passing on 22 December 2026. They check:
+- **Checks:** `node --test _tests/site.test.mjs` (Node 18 or newer, no packages needed). It runs 31 tests, all passing on 22 December 2026. They check:
   - every same-site `href`/`src` in the hand-written pages resolves to a file (no network);
   - the Flutter base paths;
-  - MidiStudio's HTML escaping and the phone drawer fix;
-  - unedit's phone width;
+  - MidiStudio's HTML escaping (widgets, port names, readiness text), the phone menu, and that it loads nothing from another site;
+  - unedit's phone width and side margins;
+  - no "offline" claim for the music apps until they ship a `sw.js`;
   - the front page: skip link, favicon, card order, badges, app shots and share images;
   - the front page JSON-LD;
   - the middle C answer box;
@@ -307,16 +308,16 @@ Updating each part:
 
 ## Known gaps and risks
 
-- **The release step can break the Flutter apps again.** `sitarguru/index.html` and `tablaguru/index.html` now carry `<base href="/sitarguru/">` and `<base href="/tablaguru/">`. A build made without `--base-href` writes `<base href="/">`, and the apps then fail to load their code at their sub-paths (this happened with the 16 December release). The same release would also overwrite the hand fixes in `sitarguru/marketing/index.html`, `sitarguru/privacy.html` and `sitarguru/support.html` unless they are made in the source repository too.
+- **The release step can break the Flutter apps again.** `sitarguru/index.html` and `tablaguru/index.html` now carry `<base href="/sitarguru/">` and `<base href="/tablaguru/">`. The source repository's `tools/build_web.sh` now sets these paths and refuses a wrong one. A build made without `--base-href` writes `<base href="/">`, and the apps then fail to load their code at their sub-paths (this happened with the 16 December release). The same release would also overwrite the hand fixes in `sitarguru/marketing/index.html`, `sitarguru/privacy.html` and `sitarguru/support.html` unless they are made in the source repository too.
 - **`sitarguru/_headers` has no effect on GitHub Pages.** Its CSP and other security headers are not applied here. TablaGuru has no `_headers` file.
 - **The repository is large.** The two Flutter builds are about 110 MB of compiled JS, WASM, WAV samples and fonts, and the samples are duplicated between `sitarguru/` and `tablaguru/`. Each release republishes many binary files into git history.
-- **Third-party runtime dependency:** MidiStudio depends on the jsDelivr CDN with no Subresource Integrity (`integrity`) attribute.
+- **MidiStudio's library does not update by itself.** For a new WebMidi.js version, replace the file in `midistudio/vendor/` and its name in `midistudio/index.html`, and compare it with the npm package's checksum.
 - **Few automated checks:** `_tests/site.test.mjs` covers the hand-written pages only. Nothing runs it automatically (GitHub Actions stays off on purpose), so run it before every push. There is no HTML validation.
 - **Offline is not yet true on first load for the Flutter apps.** Both builds ship Flutter's self-unregistering service worker and do not load CanvasKit locally (`useLocalCanvasKit`), so the front page makes no offline promise. The fix belongs in the SurLaya build.
 
 ## Licenses
 
-- `midistudio/LICENSE`: MIT ("MidiStudio contributors").
+- `midistudio/LICENSE`: MIT ("MidiStudio contributors"). WebMidi.js (Apache 2.0) and the two fonts (SIL OFL 1.1) have their licence texts beside them in `midistudio/vendor/` and `midistudio/fonts/`.
 - `unedit/LICENSE`: MIT. Font licenses (SIL OFL) are in `unedit/licenses/`.
 - SitarGuru and TablaGuru ship third-party notices in `assets/NOTICES`, and OFL texts for their bundled fonts in `assets/assets/fonts/`.
 - The root site and the other pages have no repository-wide license file.

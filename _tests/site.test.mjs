@@ -322,3 +322,76 @@ test("share images exist at 1200x630 and the pages point at them", () => {
     assert.ok(bytes.length < 200 * 1024, `${image} under 200 KB`);
   }
 });
+
+test("MidiStudio readiness and next-step text goes through escapeHtml", () => {
+  const source = read("midistudio/app.js");
+  // The active output's name is one of these details, and a device can call itself anything.
+  for (const [name, value] of [["readiness-title", "step.title"], ["readiness-detail", "step.detail"],
+    ["next-step-title", "next.title"], ["next-step-detail", "next.detail"]]) {
+    assert.ok(source.includes(`class="${name}">\${escapeHtml(${value})}<`), `${name} is escaped`);
+    assert.doesNotMatch(source, new RegExp(`class="${name}">\\$\\{(step|next)\\.`), `${name} is not raw`);
+  }
+});
+
+test("the music apps are not called offline while they have no working service worker", () => {
+  const cards = read("index.html");
+  const llms = read("llms.txt").split("\n");
+  for (const [slug, name] of [["sitarguru", "SitarGuru"], ["tablaguru", "TablaGuru"]]) {
+    if (existsSync(join(root, slug, "sw.js"))) continue;
+    const card = cards.match(new RegExp(`<li class="card app[^>]*>(?:(?!</li>\\s*<li class="card)[\\s\\S])*?<a href="/${slug}/">[\\s\\S]*?<img class="shot"[^>]*>`));
+    assert.ok(card, `${name} card exists`);
+    assert.doesNotMatch(card[0], /offline/i, `${name} card`);
+    const line = llms.find(l => l.startsWith(`- [${name}](`));
+    assert.ok(line, `${name} is in llms.txt`);
+    assert.doesNotMatch(line, /offline/i, `${name} line in llms.txt`);
+  }
+});
+
+test("unedit hero keeps its side margins and the pipeline can shrink", () => {
+  const html = read("unedit/index.html");
+  const hero = html.match(/\n\.hero\{([^}]*)\}/)[1];
+  assert.doesNotMatch(hero, /padding:/, "a padding shorthand would cancel .wrap's side padding");
+  assert.match(hero, /padding-top:84px;padding-bottom:60px/);
+  assert.match(html, /\.pipe>\*\{min-width:0\}/);
+  assert.match(html, /\.hero>\*\{min-width:0\}/, "hero text may shrink to a 320 px phone");
+});
+
+test("MidiStudio's closed phone menu cannot be reached, and its open menu is solid", () => {
+  const css = read("midistudio/styles.css");
+  const narrow = css.slice(css.indexOf("@media (max-width: 920px) {"));
+  const closed = narrow.match(/\n  \.app-sidebar \{([\s\S]*?)\n  \}/)[1];
+  const open = narrow.match(/\n  body\.sidebar-open \.app-sidebar \{([\s\S]*?)\n  \}/)[1];
+  assert.match(closed, /visibility: hidden;/);
+  assert.match(closed, /background: var\(--color-bg-top\);/);
+  assert.match(open, /visibility: visible;/);
+  assert.match(css.match(/\n\.sidebar-backdrop \{([\s\S]*?)\n\}/)[1], /visibility: hidden;/, "the closed menu's backdrop takes no Tab stop");
+});
+
+test("MidiStudio names an unknown widget type instead of failing on it", () => {
+  const source = read("midistudio/app.js");
+  const known = source.match(/const WIDGET_TYPES = \[([^\]]+)\]/);
+  assert.ok(known, "WIDGET_TYPES is defined");
+  assert.deepEqual([...known[1].matchAll(/"(\w+)"/g)].map(m => m[1]), ["macro", "ccFader", "monitor"]);
+  assert.match(source.match(/function importLayout\(\) \{[\s\S]*?\n\}/)[0], /Unknown widget type: /);
+});
+
+test("middle C answers sit in one live region", () => {
+  const box = read("midistudio/middle-c/index.html").match(/<section class="answer"[\s\S]*?<\/section>/)[0];
+  assert.equal((box.match(/aria-live=/g) || []).length, 1);
+  assert.match(box, /<div aria-live="polite">\s*<p class="ans ans-none">/);
+});
+
+test("MidiStudio loads nothing from another site", () => {
+  const html = read("midistudio/index.html");
+  for (const [, url] of html.matchAll(/<(?:script|link rel="(?:stylesheet|preconnect|icon)")[^>]*(?:src|href)="([^"]+)"/g)) {
+    assert.doesNotMatch(url, /^(https?:)?\/\//, `${url} is served from this site`);
+  }
+  const css = read("midistudio/styles.css");
+  const fonts = [...css.matchAll(/url\("\.\/(fonts\/[^"]+)"\)/g)].map(m => m[1]);
+  assert.equal(fonts.length, 6);
+  for (const font of fonts) assert.ok(existsSync(join(root, "midistudio", font)), `${font} exists`);
+  assert.doesNotMatch(css, /url\("?https?:/);
+  for (const licence of ["fonts/outfit-OFL.txt", "fonts/ibm-plex-mono-OFL.txt", "vendor/webmidi-LICENSE.txt"]) {
+    assert.ok(existsSync(join(root, "midistudio", licence)), `${licence} exists`);
+  }
+});

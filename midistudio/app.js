@@ -210,6 +210,8 @@ function createMessageLabDefaults() {
   );
 }
 
+const WIDGET_TYPES = ["macro", "ccFader", "monitor"];
+
 function createWidget(type, overrides = {}) {
   const baseByType = {
     macro: {
@@ -1227,8 +1229,8 @@ function renderOverviewReadiness() {
     ui.overviewNextStep.innerHTML = `
       <div class="next-step-copy">
         <p class="panel-kicker">Next step</p>
-        <h3 class="next-step-title">${next.title}</h3>
-        <p class="next-step-detail">${next.detail}</p>
+        <h3 class="next-step-title">${escapeHtml(next.title)}</h3>
+        <p class="next-step-detail">${escapeHtml(next.detail)}</p>
       </div>
       ${next.cta ? `<button class="primary" ${next.cta.attrs}>${next.cta.label}</button>` : ""}
     `;
@@ -1252,8 +1254,8 @@ function renderOverviewReadiness() {
   ui.overviewReadiness.innerHTML = steps.map(step => `
     <article class="readiness-item ${step.ready ? "ready" : "pending"}">
       <div class="readiness-copy">
-        <span class="readiness-title">${step.title}</span>
-        <span class="readiness-detail">${step.detail}</span>
+        <span class="readiness-title">${escapeHtml(step.title)}</span>
+        <span class="readiness-detail">${escapeHtml(step.detail)}</span>
       </div>
       ${step.action ? `<button class="ghost mini" ${step.action.attrs}>${step.action.label}</button>` : `<span class="readiness-mark" aria-hidden="true">Ready</span>`}
     </article>
@@ -2341,6 +2343,10 @@ function importLayout() {
     const parsed = JSON.parse(pasted);
     if (!Array.isArray(parsed.dashboard)) {
       throw new Error("Missing dashboard array.");
+    }
+    const unknown = parsed.dashboard.find(widget => !WIDGET_TYPES.includes(widget?.type || "macro"));
+    if (unknown) {
+      throw new Error(`Unknown widget type: ${unknown.type}`);
     }
 
     state.dashboard = parsed.dashboard.map(widget => createWidget(widget.type || "macro", widget));

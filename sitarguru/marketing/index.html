@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SitarGuru — Daily riyaz. Real sur.</title>
+  <title>SitarGuru — riyaz app for sur and taal</title>
   <link rel="canonical" href="https://axysar.github.io/sitarguru/marketing/" />
-  <meta name="description" content="SitarGuru helps Hindustani students hold sur and taal in daily riyaz — offline, with a real drone and live pitch." />
-  <meta name="theme-color" content="#6C3BFF" />
-  <meta property="og:title" content="SitarGuru — Daily riyaz. Real sur." />
-  <meta property="og:description" content="SitarGuru helps Hindustani students hold sur and taal in daily riyaz — offline, with a real drone and live pitch." />
+  <meta name="description" content="SitarGuru helps Hindustani students hold sur and taal in daily riyaz — with a real drone and live pitch. No account, works offline once opened, and your practice stays on your device." />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SitarGuru" />
+  <meta property="og:title" content="SitarGuru — riyaz app for sur and taal" />
+  <meta property="og:description" content="SitarGuru helps Hindustani students hold sur and taal in daily riyaz — with a real drone and live pitch. No account, works offline once opened, and your practice stays on your device." />
   <meta property="og:url" content="https://axysar.github.io/sitarguru/marketing/" />
   <meta property="og:image" content="https://axysar.github.io/assets/share/sitarguru.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -18,6 +18,25 @@
   <meta property="og:image:alt" content="SitarGuru: daily riyaz, real sur. The app's first screen on a phone." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://axysar.github.io/assets/share/sitarguru.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SitarGuru",
+    "description": "SitarGuru helps Hindustani students hold sur and taal in daily riyaz — with a real drone and live pitch. No account, works offline once opened, and your practice stays on your device.",
+    "url": "https://axysar.github.io/sitarguru/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <meta name="theme-color" content="#6C3BFF" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
   <style>
     @font-face { font-family: Inter; src: url("../assets/assets/fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
     @font-face { font-family: Inter; src: url("../assets/assets/fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
@@ -70,6 +89,11 @@
     .secondary { min-height: 48px; display: inline-flex; align-items: center; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-weight: 600; text-decoration: none; background: var(--surface); }
     .facts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 32px; }
     .fact { padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 13px; }
+    .hero-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+    .shot { margin: 0; }
+    .shot img { display: block; width: 100%; height: auto; border-radius: 24px; border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(108,59,255,.25); }
+    .shot figcaption { margin-top: 8px; color: var(--quiet); font-size: 13px; text-align: center; }
+    @media (max-width: 860px) { .hero-wrap { grid-template-columns: 1fr; } .shot { max-width: 320px; } }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 48px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
@@ -82,9 +106,11 @@
     .perfect { background: rgba(16,185,129,.2); color: var(--emerald); }
     .close { background: rgba(245,158,11,.2); color: var(--amber); }
     .off { background: rgba(251,113,133,.18); color: var(--rose); }
+    .sister { margin-top: 48px; padding: 20px 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--muted); line-height: 1.5; }
+    .sister a { color: #c4b5fd; font-weight: 600; }
     footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--quiet); font-size: 13px; }
-    .footer-links { margin-top: 8px; display: flex; gap: 16px; flex-wrap: wrap; }
-    .footer-links a { color: var(--muted); min-height: 24px; display: inline-flex; align-items: center; }
+    footer p { margin: 0 0 8px; }
+    footer a { color: var(--muted); display: inline-block; min-height: 24px; }
     .note { font-size: 13px; line-height: 1.5; color: var(--quiet); margin-top: 16px; }
     @media (max-width: 540px) {
       .site-header { padding: 12px 16px; }
@@ -109,12 +135,14 @@
     <a class="nav-link" href="../">Launch studio</a>
   </header>
   <main>
+    <div class="hero-wrap">
     <section class="hero" aria-labelledby="hero-title">
       <div class="eyebrow">Pocket riyaz studio</div>
       <h1 id="hero-title">Daily riyaz. Real sur.</h1>
       <p class="lede">
-        SitarGuru helps Hindustani students hold sur and taal in daily riyaz — offline,
-        with a real drone and live pitch.
+        SitarGuru helps Hindustani students hold sur and taal in daily riyaz — with a
+        real drone and live pitch. No account, works offline once opened, and your
+        practice stays on your device.
       </p>
       <div class="actions">
         <a class="cta" href="../">Open the app <span aria-hidden="true">&nbsp;→</span></a>
@@ -122,7 +150,7 @@
       </div>
       <p class="note">Does not replace your guru. Makes the minutes between lessons count.</p>
 
-      <div class="facts" aria-label="Offline library">
+      <div class="facts" aria-label="Bundled library">
         <span class="fact">62 ragas</span>
         <span class="fact">12 taals</span>
         <span class="fact">50 alankars</span>
@@ -135,6 +163,12 @@
         <span class="band off">off ≥25¢</span>
       </div>
     </section>
+    <figure class="shot">
+      <img src="sur-practice-demo.webp" width="390" height="700" fetchpriority="high"
+           alt="Sur Practice screen: Sa = D#3 at 155.56 Hz, the pitch ribbon against Sa, the nearest note Ma at 10 cents flat, and DEMO labels because the microphone is not listening." />
+      <figcaption>Demo pitch shown</figcaption>
+    </figure>
+    </div>
 
     <section class="grid" id="features" aria-label="SitarGuru features">
       <article class="card">
@@ -146,17 +180,19 @@
         <p>Streaks and goals only count sessions of 30 seconds or more. No button-logged vanity time.</p>
       </article>
       <article class="card">
-        <h2>Offline studio</h2>
+        <h2>On-device studio</h2>
         <p>Tanpura, tabla, 62 ragas, 12 taals, lessons, and voice-take recording — bundled on device.</p>
       </article>
     </section>
 
+    <aside class="sister" aria-label="Sister app">
+      <strong>Sister app:</strong> for taal, laya and tabla riyaz, try
+      <a href="https://axysar.github.io/tablaguru/marketing/">TablaGuru</a>.
+    </aside>
+
     <footer>
-      SitarGuru · Built for riyaz, with offline-first practice tools.
-      <nav class="footer-links" aria-label="SitarGuru help">
-        <a href="../privacy.html">Privacy</a>
-        <a href="../support.html">Support</a>
-      </nav>
+      <p>SitarGuru · Built for riyaz, with on-device practice tools.</p>
+      <p><a href="../privacy.html">Privacy</a> · <a href="../support.html">Support</a></p>
     </footer>
   </main>
 </body>

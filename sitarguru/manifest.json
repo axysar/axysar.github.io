@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#0A0817",
     "theme_color": "#6C3BFF",
-    "description": "Pocket riyaz studio for Hindustani classical music — live pitch, tanpura, tabla, ragas, and lessons. Works offline.",
+    "description": "Pocket riyaz studio for Hindustani classical music — live pitch, tanpura, tabla, ragas, and lessons. No account needed; works offline once opened.",
     "prefer_related_applications": false,
     "icons": [
         {

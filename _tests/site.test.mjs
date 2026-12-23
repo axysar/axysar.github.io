@@ -140,7 +140,7 @@ test("front page JSON-LD describes the four apps as SoftwareApplication, in page
 
 test("hosted pages carry a canonical link and a description", () => {
   for (const page of ["midistudio/index.html", "sitarguru/marketing/index.html", "sitarguru/privacy.html",
-    "sitarguru/support.html", "tablaguru/privacy.html", "tablaguru/support.html"]) {
+    "sitarguru/support.html", "tablaguru/marketing/index.html", "tablaguru/privacy.html", "tablaguru/support.html"]) {
     const html = read(page);
     assert.match(html, /<link rel="canonical" href="https:\/\/axysar\.github\.io\//, `${page} has a canonical`);
     assert.match(html, /<meta name="description" content="[^"]+"/, `${page} has a description`);
@@ -151,7 +151,7 @@ test("hosted pages carry a canonical link and a description", () => {
 test("sitemap lists every hosted page with a lastmod, and each one exists", () => {
   const xml = read("sitemap.xml");
   const locs = [...xml.matchAll(/<loc>https:\/\/axysar\.github\.io(\/[^<]*)<\/loc>/g)].map(m => m[1]);
-  for (const path of ["/", "/midistudio/", "/midistudio/middle-c/", "/unedit/", "/sitarguru/", "/sitarguru/marketing/", "/tablaguru/", "/candor/privacy/"]) {
+  for (const path of ["/", "/midistudio/", "/midistudio/middle-c/", "/unedit/", "/sitarguru/", "/sitarguru/marketing/", "/tablaguru/", "/tablaguru/marketing/", "/candor/privacy/"]) {
     assert.ok(locs.includes(path), `sitemap has ${path}`);
   }
   for (const path of locs) assert.ok(existsSync(join(root, fileForPath(path))), `${path} exists`);
@@ -194,7 +194,7 @@ test("MidiStudio drawer is not pinned open by the entry animation on narrow scre
 // Absolute https://axysar.github.io/ links count as same-site. No network.
 const handWrittenPages = ["index.html", "midistudio/index.html", "midistudio/middle-c/index.html", "unedit/index.html",
   "unedit/studio.html", "sitarguru/marketing/index.html", "sitarguru/privacy.html", "sitarguru/support.html",
-  "tablaguru/privacy.html", "tablaguru/support.html", "candor/privacy/index.html"];
+  "tablaguru/marketing/index.html", "tablaguru/privacy.html", "tablaguru/support.html", "candor/privacy/index.html"];
 
 test("hand-written pages have no broken same-site links", () => {
   const missing = [];

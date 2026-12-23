@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#0E0C0A",
     "theme_color": "#C85A17",
-    "description": "Offline-first tabla, taal, laya, lehra, and composition practice studio.",
+    "description": "Tabla, taal, laya, lehra, and composition practice studio. No account needed; works offline once opened.",
     "prefer_related_applications": false,
     "icons": [
         {

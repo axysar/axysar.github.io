@@ -1,4 +1,4 @@
-// TablaGuru Web Audio Engine - Low-latency polyphonic Web Audio API driver + AI Mic Spectrum Analyzer
+// TablaGuru Web Audio Engine - Low-latency polyphonic Web Audio API driver + mic spectrum analyser (rule-based)
 (function () {
   'use strict';
 
@@ -192,7 +192,7 @@
       }
     },
 
-    // --- AI Microphone Capture & Spectrum Analysis ---
+    // --- Microphone capture & spectrum analysis ---
     startMicCapture: async function () {
       const ctx = ensureAudioContext();
       if (!ctx) return false;

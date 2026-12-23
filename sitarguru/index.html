@@ -1,13 +1,38 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <base href="/sitarguru/">
 
   <meta charset="UTF-8">
   <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="SitarGuru helps Hindustani students hold sur and taal in daily riyaz — offline, with a real drone and live pitch.">
+  <meta name="description" content="SitarGuru helps Hindustani students hold sur and taal in daily riyaz — with a real drone and live pitch. No account, works offline once opened, and your practice stays in this browser.">
   <meta name="theme-color" content="#6C3BFF">
+  <link rel="canonical" href="https://axysar.github.io/sitarguru/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SitarGuru">
+  <meta property="og:title" content="SitarGuru — Daily riyaz. Real sur.">
+  <meta property="og:description" content="SitarGuru helps Hindustani students hold sur and taal in daily riyaz — with a real drone and live pitch. No account, works offline once opened, and your practice stays in this browser.">
+  <meta property="og:url" content="https://axysar.github.io/sitarguru/">
+  <meta property="og:image" content="https://axysar.github.io/sitarguru/icons/Icon-512.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SitarGuru",
+    "description": "SitarGuru helps Hindustani students hold sur and taal in daily riyaz — with a real drone and live pitch. No account, works offline once opened, and your practice stays in this browser.",
+    "url": "https://axysar.github.io/sitarguru/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
 
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -46,6 +71,22 @@
       font-size: 44px;
     }
 
+    #sitar-guru-boot .boot-inner {
+      display: grid;
+      justify-items: center;
+      gap: 20px;
+      max-width: 22rem;
+      padding: 0 20px;
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    #sitar-guru-boot a { color: #22d3ee; }
+    #sitar-guru-boot h1 { margin: 0; font-size: 22px; font-weight: 700; }
+    #sitar-guru-boot p { margin: 0; color: rgba(245, 243, 255, 0.78); }
+    #sitar-guru-boot .boot-links { font-size: 14px; }
+
     @media (prefers-reduced-motion: no-preference) {
       #sitar-guru-boot .mark { animation: breathe 1.4s ease-in-out infinite alternate; }
       @keyframes breathe { to { transform: scale(1.04); } }
@@ -54,13 +95,52 @@
 </head>
 <body>
   <div id="sitar-guru-boot" role="status" aria-label="Opening SitarGuru">
-    <div class="mark" aria-hidden="true">ॐ</div>
+    <div class="boot-inner">
+      <div class="mark" aria-hidden="true">ॐ</div>
+      <h1>SitarGuru</h1>
+      <p>SitarGuru helps Hindustani students hold sur and taal in daily riyaz — with a real drone and live pitch. No account, works offline once opened, and your practice stays in this browser.</p>
+      <p id="boot-help" hidden>Still loading? Check your connection and reload, or see <a href="support.html">Support</a>.</p>
+      <p class="boot-links"><a href="marketing/">About SitarGuru</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></p>
+    </div>
   </div>
   <script src="flutter_bootstrap.js" async></script>
   <script>
-    window.addEventListener('flutter-first-frame', function () {
-      document.getElementById('sitar-guru-boot')?.remove();
-    }, { once: true });
+    (function () {
+      var started = false;
+      // After the first frame, register the offline worker (web/sw.js) and
+      // hand it the files this visit already loaded, so the next visit
+      // works without a connection.
+      function registerOfflineWorker() {
+        if (!('serviceWorker' in navigator)) return;
+        navigator.serviceWorker.register('sw.js').then(function () {
+          return navigator.serviceWorker.ready;
+        }).then(function (registration) {
+          function send(urls) {
+            if (registration.active && urls.length) {
+              registration.active.postMessage({ type: 'cache-urls', urls: urls });
+            }
+          }
+          send([location.href]);
+          // Every file this visit loads (before and after the worker took
+          // over) is handed to the worker; it skips what it already has.
+          new PerformanceObserver(function (list) {
+            send(list.getEntries().map(function (entry) { return entry.name; }));
+          }).observe({ type: 'resource', buffered: true });
+        }).catch(function (error) {
+          console.warn('Offline support is not available:', error);
+        });
+      }
+      window.addEventListener('flutter-first-frame', function () {
+        started = true;
+        document.getElementById('sitar-guru-boot')?.remove();
+        registerOfflineWorker();
+      }, { once: true });
+      // If the app has not drawn its first frame after 15 s, say what to do.
+      setTimeout(function () {
+        var help = document.getElementById('boot-help');
+        if (!started && help) help.hidden = false;
+      }, 15000);
+    })();
   </script>
 </body>
 </html>

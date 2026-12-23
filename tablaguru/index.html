@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,8 +18,33 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="TablaGuru — an offline-first pocket riyaz and tabla practice studio for taal, laya, lehra, and classical compositions.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TablaGuru — a pocket riyaz and tabla practice studio for taal, laya, lehra, and classical compositions. No account, works offline once opened, and your practice stays in this browser.">
   <meta name="theme-color" content="#0E0C0A">
+  <link rel="canonical" href="https://axysar.github.io/tablaguru/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TablaGuru">
+  <meta property="og:title" content="TablaGuru — Pocket Riyaz Studio">
+  <meta property="og:description" content="TablaGuru — a pocket riyaz and tabla practice studio for taal, laya, lehra, and classical compositions. No account, works offline once opened, and your practice stays in this browser.">
+  <meta property="og:url" content="https://axysar.github.io/tablaguru/">
+  <meta property="og:image" content="https://axysar.github.io/tablaguru/icons/Icon-512.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TablaGuru",
+    "description": "TablaGuru — a pocket riyaz and tabla practice studio for taal, laya, lehra, and classical compositions. No account, works offline once opened, and your practice stays in this browser.",
+    "url": "https://axysar.github.io/tablaguru/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -35,19 +60,64 @@
   <style>
     html, body { background: #0e0c0a; margin: 0; min-height: 100%; }
     #boot-status {
-      align-items: center; color: #f5f5f4; display: flex; inset: 0;
-      font: 600 14px/1.4 system-ui, sans-serif; justify-content: center;
-      letter-spacing: .04em; position: fixed;
+      align-items: center; color: #f5f5f4; display: flex; flex-direction: column;
+      gap: 16px; inset: 0; font: 600 14px/1.4 system-ui, sans-serif;
+      justify-content: center; letter-spacing: .04em; padding: 0 20px;
+      position: fixed; text-align: center;
     }
+    #boot-status p { margin: 0; max-width: 22rem; }
+    #boot-status h1 { margin: 0; font-size: 22px; letter-spacing: .02em; }
+    #boot-status .boot-about { color: #b8b1ac; font-weight: 400; letter-spacing: 0; line-height: 1.5; }
+    #boot-status .boot-links { font-weight: 400; letter-spacing: 0; }
+    #boot-status a { color: #e5a93c; }
   </style>
 </head>
 <body>
-  <div id="boot-status" role="status" aria-live="polite">Preparing your riyaz studio…</div>
+  <div id="boot-status" role="status" aria-live="polite">
+    <h1>TablaGuru</h1>
+    <p class="boot-about">TablaGuru — a pocket riyaz and tabla practice studio for taal, laya, lehra, and classical compositions. No account, works offline once opened, and your practice stays in this browser.</p>
+    <p>Preparing your riyaz studio…</p>
+    <p id="boot-help" hidden>Still loading? Check your connection and reload, or see <a href="support.html">Support</a>.</p>
+    <p class="boot-links"><a href="marketing/">About TablaGuru</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></p>
+  </div>
   <script src="tabla_audio.js"></script>
   <script>
-    window.addEventListener('flutter-first-frame', function () {
-      document.getElementById('boot-status')?.remove();
-    });
+    (function () {
+      var started = false;
+      // After the first frame, register the offline worker (web/sw.js) and
+      // hand it the files this visit already loaded, so the next visit
+      // works without a connection.
+      function registerOfflineWorker() {
+        if (!('serviceWorker' in navigator)) return;
+        navigator.serviceWorker.register('sw.js').then(function () {
+          return navigator.serviceWorker.ready;
+        }).then(function (registration) {
+          function send(urls) {
+            if (registration.active && urls.length) {
+              registration.active.postMessage({ type: 'cache-urls', urls: urls });
+            }
+          }
+          send([location.href]);
+          // Every file this visit loads (before and after the worker took
+          // over) is handed to the worker; it skips what it already has.
+          new PerformanceObserver(function (list) {
+            send(list.getEntries().map(function (entry) { return entry.name; }));
+          }).observe({ type: 'resource', buffered: true });
+        }).catch(function (error) {
+          console.warn('Offline support is not available:', error);
+        });
+      }
+      window.addEventListener('flutter-first-frame', function () {
+        started = true;
+        document.getElementById('boot-status')?.remove();
+        registerOfflineWorker();
+      }, { once: true });
+      // If the app has not drawn its first frame after 15 s, say what to do.
+      setTimeout(function () {
+        var help = document.getElementById('boot-help');
+        if (!started && help) help.hidden = false;
+      }, 15000);
+    })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>

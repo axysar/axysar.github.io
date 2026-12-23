@@ -48,6 +48,7 @@ The repository has no build step, package manifest or CI workflow. Every file is
 | `/sitarguru/` | **SitarGuru**: a Flutter web build of an offline-first riyaz (practice) studio for Hindustani music | Compiled Flutter web |
 | `/sitarguru/marketing/` | SitarGuru landing page | Static page |
 | `/tablaguru/` | **TablaGuru**: a Flutter web build of a tabla practice studio | Compiled Flutter web |
+| `/tablaguru/marketing/` | TablaGuru landing page | Static page |
 | `/candor/privacy/` | Privacy policy for the Candor Chrome extension (v0.1.0) | Static page |
 | `/ujex-cli/preview.png` | Preview image for Ujex CLI (an image only) | Image asset |
 
@@ -102,8 +103,9 @@ axysar.github.io/
 │   ├── licenses/               # JetBrains Mono and Manrope OFL texts
 │   └── LICENSE                 # MIT
 │
-├── sitarguru/                  # SitarGuru Flutter web build (~61 MB)
+├── sitarguru/                  # SitarGuru Flutter web build (~54 MB)
 │   ├── index.html, flutter.js, flutter_bootstrap.js, flutter_service_worker.js, main.dart.js
+│   ├── sw.js                   # Hand-written offline worker (its cache is named after the source commit)
 │   ├── manifest.json           # PWA manifest
 │   ├── version.json            # app_name sitar_guru, 1.0.0+1
 │   ├── _headers                # Security headers (not used by GitHub Pages)
@@ -121,14 +123,16 @@ axysar.github.io/
 │       ├── packages/cupertino_icons/assets/
 │       ├── shaders/, fonts/, AssetManifest.*, FontManifest.json, NOTICES
 │
-├── tablaguru/                  # TablaGuru Flutter web build (~51 MB)
+├── tablaguru/                  # TablaGuru Flutter web build (~52 MB)
 │   ├── index.html, flutter.js, flutter_bootstrap.js, flutter_service_worker.js, main.dart.js
+│   ├── sw.js                   # Hand-written offline worker, as in sitarguru/
+│   ├── marketing/              # Landing page and its share picture (share.jpg, 1200 × 630)
 │   ├── tabla_audio.js          # Hand-written Web Audio engine + mic spectrum analyser
 │   ├── manifest.json, version.json (tabla_guru, 1.0.0+1)
 │   ├── privacy.html, support.html
 │   ├── icons/, canvaskit/
 │   └── assets/
-│       ├── assets/audio/tanpura/      # 8 WAVs: 4 tonics × {ma, pa}
+│       ├── assets/audio/tanpura/      # 24 WAVs: 12 tonics × {ma, pa}
 │       ├── assets/data/               # achievements, compositions, lehras, lessons, taals (.json)
 │       ├── assets/fonts/              # incl. Cinzel, Cinzel Decorative
 │       └── packages/surlaya_audio/…   # Shared harmonium/metronome/tabla samples
@@ -143,7 +147,7 @@ axysar.github.io/
 
 `index.html` is one self-contained page: all CSS is inline, the only JavaScript is one line that fills in the year in the footer (plus a JSON-LD data block), and it uses system fonts.
 
-- **Content:** "Web apps by Akshay Sarode". The hero has "Practise sitar" and "Practise tabla" buttons and an "Add to Home Screen" hint. Neither the hero, the two music app cards nor `llms.txt` says the music apps work offline, because the current Flutter builds do not back it: with the browser cache cleared, neither app opens without a network (checked on 22 December 2026) (see [Known gaps and risks](#known-gaps-and-risks)). Below it, "Apps" (SitarGuru, TablaGuru, MidiStudio, unedit) and then "Guides and policies" (the middle C guide, the Candor privacy policy). Each card uses that page's own title and description, a top accent in the app's own colour, and a whole-card link. App cards also show a phone shot from `assets/apps/` and small fact badges. Every badge repeats a phrase from that app's own pages, and a test checks this.
+- **Content:** "Web apps by Akshay Sarode". The hero has "Practise sitar" and "Practise tabla" buttons and an "Add to Home Screen" hint. Neither the hero, the two music app cards nor `llms.txt` says the music apps work offline. Since the release of 23 December 2026 they do once opened, and the apps' own pages say so; the front page can follow. Below it, "Apps" (SitarGuru, TablaGuru, MidiStudio, unedit) and then "Guides and policies" (the middle C guide, the Candor privacy policy). Each card uses that page's own title and description, a top accent in the app's own colour, and a whole-card link. App cards also show a phone shot from `assets/apps/` and small fact badges. Every badge repeats a phrase from that app's own pages, and a test checks this.
 - **Accessibility:** a "Skip to apps" link is the first focusable element, and an inline SVG favicon avoids the `/favicon.ico` 404.
 - **Navigation:** Apps, Contact, and one link to `akshaysarode.io`.
 - **SEO markup:** a `<link rel="canonical">`, Open Graph and Twitter Card meta tags (with `assets/share/home.jpg`), a Google site-verification meta tag, and a schema.org `CollectionPage` JSON-LD block. Its `ItemList` follows the card order. The four apps are `SoftwareApplication` items with `applicationCategory`, a description, and `operatingSystem: "Web"` for the browser apps. unedit is a local Node tool, so it gets `softwareRequirements`, `softwareVersion` and `downloadUrl` instead. There are no `offers` or ratings, because no price or rating is stated anywhere. `author` is Akshay Sarode, with `url` akshaysarode.io.
@@ -198,25 +202,25 @@ npm run smoke                           # render checks for all five designs
 
 ### SitarGuru — `/sitarguru/`
 
-> "Daily riyaz. Real sur." A pocket riyaz studio for Hindustani classical music: live pitch, tanpura, tabla, ragas and lessons. Works offline.
+> "Daily riyaz. Real sur." A pocket riyaz studio for Hindustani classical music: live pitch, tanpura, tabla, ragas and lessons. Works offline once opened.
 
-- **Build:** Flutter web output with compile target `dart2js` and the **CanvasKit** renderer, from the Flutter engine revision recorded in `flutter_bootstrap.js`. CanvasKit is bundled locally under `canvaskit/`. `flutter_service_worker.js` is included, and `manifest.json` makes it an installable PWA (`display: standalone`).
+- **Build:** Flutter web output with compile target `dart2js` and the **CanvasKit** renderer, from the Flutter engine revision recorded in `flutter_bootstrap.js`. CanvasKit is bundled locally under `canvaskit/`. `sw.js`, a hand-written service worker, stores the app after the first visit, so it opens offline from then on. Flutter's own `flutter_service_worker.js` is included but does nothing. `manifest.json` makes it an installable PWA (`display: standalone`).
 - **Bundled content** (`assets/assets/data/`): `ragas.json`, `taals.json`, `alankars.json`, `lessons.json`, `achievements.json`. The landing page advertises **62 ragas, 12 taals, 50 alankars and 30 lessons**.
 - **Audio:** tanpura drones for all 12 tonics in *ma* and *pa* tunings, plus harmonium, metronome and tabla samples from the shared `surlaya_audio` package. Recording uses the `record_web` package.
 - **Features** listed on `marketing/index.html`: a live pitch ribbon measured against your Sa (graded perfect < 10¢, close < 25¢, off ≥ 25¢); a clearly labelled demo mode when the microphone is unavailable; "honest minutes", meaning streaks only count sessions of 30 s or more; and an offline studio.
-- **Privacy** (`privacy.html`, effective 2026-08-08): no accounts and no cloud sync. Practice data and recordings stay on the device. The microphone is used only for live pitch and recording. There are no ad IDs and no remote analytics SDKs.
-- **Support** (`support.html`): a table of common issues, with contact through akshaysarode.io.
+- **Privacy** (`privacy.html`, effective 2026-12-22): no accounts and no cloud sync. Practice data and recordings stay on the device. The microphone is used only for live pitch and recording. There are no ad IDs and no remote analytics SDKs.
+- **Support** (`support.html`): a table of common issues, with contact by email.
 - **Security headers:** `_headers` (see [How it is served](#how-it-is-served)).
 
 ### TablaGuru — `/tablaguru/`
 
-> An offline-first pocket riyaz and tabla practice studio for taal, laya, lehra and classical compositions.
+> A pocket riyaz and tabla practice studio for taal, laya, lehra and classical compositions.
 
-- **Build:** Flutter web with `dart2js` and CanvasKit, the same engine revision as SitarGuru. It includes a PWA manifest and service worker.
-- **`tabla_audio.js`** is hand-written and loaded before the Flutter bootstrap. It is a low-latency polyphonic Web Audio API driver (master gain, sample buffers, tanpura and lehra sources) plus a microphone spectrum analyser that uses `getUserMedia` and an `AnalyserNode`. It backs the web-only "AI Sound Detector".
-- **Bundled content:** `taals.json`, `compositions.json`, `lehras.json`, `lessons.json`, `achievements.json`, tanpura drones for 4 tonics, and the shared `surlaya_audio` samples.
-- **Features** named in `support.html`: Taal wheel, Drum pads, Layakari, Lehra studio, Lessons and the AI Sound Detector. Live mic analysis runs only on web. On phone and desktop builds the detector is a tap-driven trainer instead.
-- **Privacy** (`privacy.html`): no account. Progress is stored in the browser, and microphone audio is processed on the device and not uploaded. The page notes that GitHub Pages logs visitor IPs.
+- **Build:** Flutter web with `dart2js` and CanvasKit, the same engine revision as SitarGuru. It includes a PWA manifest and its own `sw.js`, as SitarGuru does.
+- **`tabla_audio.js`** is hand-written and loaded before the Flutter bootstrap. It is a low-latency polyphonic Web Audio API driver (master gain, sample buffers, tanpura and lehra sources) plus a microphone spectrum analyser that uses `getUserMedia` and an `AnalyserNode`. It backs the web-only "Bol Listener".
+- **Bundled content:** `taals.json`, `compositions.json`, `lehras.json`, `lessons.json`, `achievements.json`, tanpura drones for all 12 tonics in *ma* and *pa* tunings, and the shared `surlaya_audio` samples.
+- **Features** named in `support.html`: Taal wheel, Drum pads, Layakari, Lehra studio, Lessons and the Bol Listener. Live mic analysis runs only on web. On phone and desktop builds the listener is a tap-driven trainer instead.
+- **Privacy** (`privacy.html`, effective 2026-12-23): no account. Progress is stored in the browser, and microphone audio is processed on the device and not uploaded. The page notes that GitHub Pages logs visitor IPs.
 
 ### Candor privacy policy — `/candor/privacy/`
 
@@ -236,10 +240,10 @@ This folder holds only `preview.png` (added in commit `docs: add Ujex CLI previe
 ## SEO and crawler configuration
 
 - **`robots.txt`** explicitly **allows** search and user-triggered agents: Googlebot, Bingbot, Applebot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User, and `*`. It also allows the training crawlers GPTBot, ClaudeBot and CCBot. It points to the sitemap.
-- **`sitemap.xml`** lists `/`, `/midistudio/`, `/midistudio/middle-c/`, `/unedit/`, `/sitarguru/`, `/sitarguru/marketing/`, `/tablaguru/`, `/candor/privacy/` and the SitarGuru and TablaGuru `privacy.html` and `support.html` pages. Each has a `lastmod` taken from `git log -1 --format=%cs -- <file>`. Update it when a page changes: a test fails when a `lastmod` is older than the page's last commit.
+- **`sitemap.xml`** lists `/`, `/midistudio/`, `/midistudio/middle-c/`, `/unedit/`, `/sitarguru/`, `/sitarguru/marketing/`, `/tablaguru/`, `/tablaguru/marketing/`, `/candor/privacy/` and the SitarGuru and TablaGuru `privacy.html` and `support.html` pages. Each has a `lastmod` taken from `git log -1 --format=%cs -- <file>`. Update it when a page changes: a test fails when a `lastmod` is older than the page's last commit.
 - **`llms.txt`** lists the same apps and policy pages with each page's own description, and points to akshaysarode.io for the person.
 - **Verification and indexing files:** `googlee6d7a432d6f23fa9.html` (Google Search Console) and `e6d7a432d6f23fa9.txt` (an IndexNow key file). Both are public by design.
-- Canonical links are set on the root, MidiStudio and its middle C page, unedit, the SitarGuru landing and policy pages, the TablaGuru policy pages and the Candor page. Open Graph tags are set where the page has them. Share images (`og:image`, `summary_large_image`) are set on the root, MidiStudio, the SitarGuru landing page and unedit.
+- Canonical links are set on the root, MidiStudio and its middle C page, unedit, SitarGuru and TablaGuru with their landing and policy pages, and the Candor page. Open Graph tags are set where the page has them. Share images (`og:image`, `summary_large_image`) are set on the root, MidiStudio, the SitarGuru and TablaGuru landing pages and unedit.
 - **Not measured yet:** there is no analytics beacon. A Cloudflare Web Analytics site for axysar.github.io is an owner to-do. Once it exists, the beacon goes into the hand-written pages, with a note in each privacy page.
 
 ## Tech stack
@@ -283,9 +287,9 @@ python3 -m http.server 8000
 Updating each part:
 
 - **Root, MidiStudio, unedit landing, policy pages:** edit the HTML, CSS or JS directly and commit.
-- **SitarGuru / TablaGuru:** these are build artifacts. Rebuild them in their source repository with `flutter build web --base-href /sitarguru/` (or `--base-href /tablaguru/`), copy the output into the matching folder, and commit (the history shows commits like "Publish … web release"). Do not hand-edit `main.dart.js`, `flutter_bootstrap.js` or anything under `assets/`.
+- **SitarGuru / TablaGuru:** these are build artifacts. Rebuild both in their source repository with `tools/build_web.sh`, which sets the base paths and writes the file list into `sw.js`. Replace the two folders here with its output, and commit (the history shows commits like "Publish … web release"). Do not hand-edit `main.dart.js`, `flutter_bootstrap.js` or anything under `assets/`.
 - **unedit release:** replace `unedit-1.2.0.zip`, regenerate the `.sha256`, and update the download links and version text in `unedit/index.html`.
-- **Checks:** `node --test _tests/site.test.mjs` (Node 18 or newer, no packages needed). It runs 31 tests, all passing on 22 December 2026. They check:
+- **Checks:** `node --test _tests/site.test.mjs` (Node 18 or newer, no packages needed). It runs 31 tests, all passing on 23 December 2026. They check:
   - every same-site `href`/`src` in the hand-written pages resolves to a file (no network);
   - the Flutter base paths;
   - MidiStudio's HTML escaping (widgets, port names, readiness text), the phone menu, and that it loads nothing from another site;
@@ -308,12 +312,12 @@ Updating each part:
 
 ## Known gaps and risks
 
-- **The release step can break the Flutter apps again.** `sitarguru/index.html` and `tablaguru/index.html` now carry `<base href="/sitarguru/">` and `<base href="/tablaguru/">`. The source repository's `tools/build_web.sh` now sets these paths and refuses a wrong one. A build made without `--base-href` writes `<base href="/">`, and the apps then fail to load their code at their sub-paths (this happened with the 16 December release). The same release would also overwrite the hand fixes in `sitarguru/marketing/index.html`, `sitarguru/privacy.html` and `sitarguru/support.html` unless they are made in the source repository too.
+- **Only builds from `tools/build_web.sh` belong here.** That script in the source repository sets `<base href="/sitarguru/">` and `<base href="/tablaguru/">` and refuses a wrong one. A build made without `--base-href` writes `<base href="/">`, and the apps then fail to load their code at their sub-paths (this happened with the 16 December release). Every page in the two folders comes from the source repository, so a change made here by hand is lost at the next release.
 - **`sitarguru/_headers` has no effect on GitHub Pages.** Its CSP and other security headers are not applied here. TablaGuru has no `_headers` file.
-- **The repository is large.** The two Flutter builds are about 110 MB of compiled JS, WASM, WAV samples and fonts, and the samples are duplicated between `sitarguru/` and `tablaguru/`. Each release republishes many binary files into git history.
+- **The repository is large.** The two Flutter builds are about 105 MB of compiled JS, WASM, WAV samples and fonts, and the samples are duplicated between `sitarguru/` and `tablaguru/`. Each release republishes many binary files into git history.
 - **MidiStudio's library does not update by itself.** For a new WebMidi.js version, replace the file in `midistudio/vendor/` and its name in `midistudio/index.html`, and compare it with the npm package's checksum.
 - **Few automated checks:** `_tests/site.test.mjs` covers the hand-written pages only. Nothing runs it automatically (GitHub Actions stays off on purpose), so run it before every push. There is no HTML validation.
-- **Offline is not yet true on first load for the Flutter apps.** Both builds ship Flutter's self-unregistering service worker and do not load CanvasKit locally (`useLocalCanvasKit`), so the front page makes no offline promise. The fix belongs in the SurLaya build.
+- **Going back needs care.** Visitors keep a stored copy of the two Flutter apps. A build without a `sw.js` would not replace it, so release a corrected build that has one instead of putting an old build back.
 
 ## Licenses
 
